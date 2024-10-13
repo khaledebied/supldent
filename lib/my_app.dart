@@ -1,5 +1,4 @@
 import 'package:adaptive_theme/adaptive_theme.dart';
-import 'package:firebase_analytics/observer.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,7 +12,6 @@ import 'package:flutter_tdd/core/theme/themes/app_dark_theme.dart';
 import 'package:flutter_tdd/core/theme/themes/app_light_theme.dart';
 import 'package:flutter_tdd/core/widgets/network_layer/network_layer_widget.dart';
 
-import 'core/helpers/firebase_analytics_helper.dart';
 import 'core/helpers/general_providers.dart';
 import 'generated/l10n.dart';
 
@@ -25,13 +23,7 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  @override
-  void initState() {
-    getIt<FirebaseAnalyticsHelper>()
-        .analytics
-        .setConsent(adStorageConsentGranted: false, analyticsStorageConsentGranted: true);
-    super.initState();
-  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -63,13 +55,12 @@ class _MyAppState extends State<MyApp> {
                     GlobalWidgetsLocalizations.delegate,
                     GlobalCupertinoLocalizations.delegate,
                   ],
-                  routerDelegate: getIt.get<AppRouter>().delegate(navigatorObservers: () {
-                    return [
-                      FirebaseAnalyticsObserver(
-                          analytics: getIt<FirebaseAnalyticsHelper>().analytics)
-                    ];
+                  routerDelegate:
+                      getIt.get<AppRouter>().delegate(navigatorObservers: () {
+                    return [];
                   }),
-                  routeInformationParser: getIt.get<AppRouter>().defaultRouteParser(),
+                  routeInformationParser:
+                      getIt.get<AppRouter>().defaultRouteParser(),
                   builder: EasyLoading.init(builder: (ctx, child) {
                     ScreenUtil.init(ctx);
                     return NetworkLayerWidget(

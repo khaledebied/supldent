@@ -2,19 +2,12 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:flutter_tdd/core/bloc/value_state_manager/value_state_manager_import.dart';
 import 'package:flutter_tdd/core/constants/app_loader_widget.dart';
 import 'package:injectable/injectable.dart';
 
 @singleton
 class LoadingHelper {
-  ObsValue<bool> isShowObs = ObsValue.withInit(false);
 
-  LoadingHelper() {
-    EasyLoading.addStatusCallback((status) {
-      isShowObs.setValue(status == EasyLoadingStatus.show);
-    });
-  }
 
   final int _loadingTimeOutInSecond = 15;
 

@@ -11,8 +11,6 @@ class AppRouter extends $AppRouter {
     AdaptiveRoute(page: ResetPassword.page),
     AdaptiveRoute(page: ForgetPassword.page),
     AdaptiveRoute(page: Terms.page),
-    AutoRoute(page: Home.page),
-    ...baseRoute
   ];
 }
 

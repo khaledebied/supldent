@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_tdd/core/bloc/value_state_manager/value_state_manager_import.dart';
 import 'package:flutter_tdd/core/localization/translate.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
@@ -21,16 +20,18 @@ class NetworkLayerWidget extends StatefulWidget {
 }
 
 class _NetworkLayerWidgetState extends State<NetworkLayerWidget> {
-   final ObsValue<bool> _visibilityObs  = ObsValue<bool>.withInit(false);
-
+  bool _visibilityObs = false;
    @override
   void didUpdateWidget(covariant NetworkLayerWidget oldWidget) {
      if (!widget.isNetworkConnected) {
-       _visibilityObs.setValue(true);
+       setState(() {
+          _visibilityObs=true;
+       });
      }else{
        Future.delayed(const Duration(milliseconds: 1000), () {
-         _visibilityObs.setValue(false);
-       });
+         setState(() {
+           _visibilityObs=false;
+         });       });
      }
     super.didUpdateWidget(oldWidget);
   }
@@ -41,27 +42,22 @@ class _NetworkLayerWidgetState extends State<NetworkLayerWidget> {
       body: Column(
         children: [
           Expanded(child: widget.child),
-          ObsValueConsumer(
-              observable: _visibilityObs,
-              builder: (context, visible) {
-                return Visibility(
-                  visible: visible,
-                  child: Container(
-                    height: Platform.isIOS? 35 : 30,
-                    width: MediaQuery.of(context).size.width,
-                    padding: const EdgeInsets.only(top: 6),
-                    color: widget.isNetworkConnected? context.colors.green : context.colors.black,
-                    child: Text(
-                      Translate.of(context).no_internet_connection,
-                      textAlign: TextAlign.center,
-                      style: AppTextStyle.s12_w400(
-                        color: context.colors.white,
-                      ),
-                    ),
-                  ),
-                );
-              }
-          ),
+          Visibility(
+            visible: _visibilityObs,
+            child: Container(
+              height: Platform.isIOS? 35 : 30,
+              width: MediaQuery.of(context).size.width,
+              padding: const EdgeInsets.only(top: 6),
+              color: widget.isNetworkConnected? context.colors.green : context.colors.black,
+              child: Text(
+                Translate.of(context).no_internet_connection,
+                textAlign: TextAlign.center,
+                style: AppTextStyle.s12_w400(
+                  color: context.colors.white,
+                ),
+              ),
+            ),
+          )
         ],
       ),
     );
