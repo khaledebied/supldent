@@ -11,7 +11,7 @@ class BuildLoginForm extends StatelessWidget {
       key: controller.formKey,
       child: Column(
         children: [
-          const OptionFieldExample(),
+          // const OptionFieldExample(),
           GenericTextField(
             fieldTypes: FieldTypes.normal,
             type: TextInputType.phone,
