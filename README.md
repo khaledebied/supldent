@@ -1,5 +1,4 @@
-# Base Flutter Project
-This project is a starting point for a Flutter application.
+# MONEYMOON Flutter Project
 
 ## Getting Started
 
