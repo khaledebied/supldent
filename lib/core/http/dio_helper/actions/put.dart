@@ -9,6 +9,7 @@ import '../../../helpers/di.dart';
 import '../../../helpers/loading_helper.dart';
 import '../../models/request_body_model.dart';
 import '../source/dio_helper.dart';
+import '../utils/dio_header.dart';
 import '../utils/handle_errors.dart';
 import '../utils/handle_request_body.dart';
 
@@ -22,8 +23,10 @@ class Put extends DioHelper {
     //create multipart request for POST or PATCH method
 
     try {
-      var response =
-          await dio.put(params.url, data: formData ?? json.encode(params.body));
+      var header = getIt<DioHeader>().call(isMultiPart: params.isMultiPart);
+      var response = await dio.put(params.url,
+          data: params.isFormData ? FormData.fromMap(params.body) : formData ?? json.encode(params.body),
+          options: Options(headers: header));
       if (params.showLoader) getIt<LoadingHelper>().dismissDialog();
       return getIt<HandleErrors>().statusError(response, params.errorFunc);
     } on DioException catch (e) {

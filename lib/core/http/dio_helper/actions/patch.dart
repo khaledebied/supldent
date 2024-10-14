@@ -8,6 +8,7 @@ import '../../../helpers/di.dart';
 import '../../../helpers/loading_helper.dart';
 import '../../models/request_body_model.dart';
 import '../source/dio_helper.dart';
+import '../utils/dio_header.dart';
 import '../utils/handle_errors.dart';
 
 @lazySingleton
@@ -18,7 +19,10 @@ class Patch extends DioHelper{
       RequestBodyModel params) async {
     if (params.showLoader) getIt<LoadingHelper>().showLoadingDialog();
     try {
-      var response = await dio.patch(params.url, data: params.body);
+      var header = getIt<DioHeader>().call(isMultiPart: params.isMultiPart);
+      var response = await dio.patch(params.url,
+          data: params.body,
+          options: Options(headers: header));
       if (params.showLoader) getIt<LoadingHelper>().dismissDialog();
       return getIt<HandleErrors>().statusError(response,params.errorFunc);
     } on DioException catch (e) {

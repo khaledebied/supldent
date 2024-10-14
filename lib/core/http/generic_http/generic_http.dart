@@ -33,6 +33,8 @@ class GenericHttpImpl<T> extends GenericHttp<T> {
       forceRefresh: model.refresh,
       errorFunc: model.errorFunc ?? (data) => data,
       body: model.requestBody ?? {},
+      isMultiPart: model.isMultiPart ?? false,
+      isFormData: model.isFormData ?? false,
     );
 
     await _checkInternetConnection();

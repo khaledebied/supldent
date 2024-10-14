@@ -11,6 +11,8 @@ class HttpRequestModel {
   final Function(dynamic data)? toJsonFunc;
   bool? showLoader;
   bool refresh;
+  bool? isMultiPart;
+  bool? isFormData;
 
   HttpRequestModel(
       {required this.url,
@@ -21,5 +23,8 @@ class HttpRequestModel {
       this.toJsonFunc,
       this.showLoader,
       this.errorFunc,
-      this.refresh = true});
+      this.refresh = true,
+      this.isMultiPart=false,
+      this.isFormData=false
+      });
 }
