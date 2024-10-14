@@ -17,6 +17,7 @@ class Gaps {
   static Widget hGap16 = const SizedBox(width: Dimens.dp16);
   static Widget hGap22 = const SizedBox(width: Dimens.dp22);
   static Widget hGap32 = const SizedBox(width: Dimens.dp32);
+  static Widget hGap50 = const SizedBox(width: Dimens.dp50);
 
   static Widget hGap(int value) => SizedBox(width: value.w);
 
@@ -27,6 +28,7 @@ class Gaps {
   static Widget vGap12 = const SizedBox(height: Dimens.dp12);
   static Widget vGap13 = const SizedBox(height: Dimens.dp13);
   static Widget vGap14 = const SizedBox(height: Dimens.dp14);
+  static Widget vGap40 = const SizedBox(height: Dimens.dp40);
   static Widget vGap15 = const SizedBox(height: Dimens.dp15);
   static Widget vGap16 = const SizedBox(height: Dimens.dp16);
   static Widget vGap20 = const SizedBox(height: Dimens.dp20);
@@ -39,12 +41,13 @@ class Gaps {
 
   static Widget vGap(double value) => SizedBox(height: value);
 
-  static const Widget line = Divider();
+  static Widget line({Color? color, double? height}) =>
+      Divider(color: color, height: height);
 
-  static const Widget vLine = SizedBox(
-    width: 0.6,
-    height: 24.0,
-    child: VerticalDivider(),
+  static Widget vLine({Color? color, double? height}) => SizedBox(
+    width: Dimens.dp1,
+    height: height,
+    child: VerticalDivider(color: color),
   );
 
   static const Widget empty = Offstage(
