@@ -100,6 +100,7 @@ dependencies:
   pinput: ^4.0.0
   flutter_html:
   webview_flutter: ^4.7.0
+  aescryptojs: ^1.0.0
 
 
 dependency_overrides:
