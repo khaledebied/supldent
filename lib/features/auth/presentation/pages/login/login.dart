@@ -1,6 +1,6 @@
 part of 'login_imports.dart';
 
-@RoutePage()
+@RoutePage(name: "LoginRoute")
 class Login extends StatefulWidget {
   const Login({super.key});
 

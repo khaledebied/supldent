@@ -20,4 +20,7 @@ class Res {
   static const String dashboard = "assets/images/dashboard.png";
   static const String menu = "assets/images/menu.png";
   static const String profile = "assets/images/profile.png";
+  static const String backgroundFooter = "background_footer.svg";
+  static const String backgroundHeader = "background_header.png";
+  static const String splashLoadingLogo = "splashLoadingLogo.gif";
 }
