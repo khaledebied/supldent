@@ -25,6 +25,7 @@
 - use permission service to handle permissions
 - use share service to share data like (open link, call number, send email, share text, share file)
 - use AppLoaderWidget to show loader using it's factory constructor
+- use EncryptionService to encrypt and decrypt data
 
 
 # Notes for create new feature
