@@ -609,6 +609,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Your one-stop destination for financing, saving, and investing.`
+  String get yourPlaceToFinance {
+    return Intl.message(
+      'Your one-stop destination for financing, saving, and investing.',
+      name: 'yourPlaceToFinance',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

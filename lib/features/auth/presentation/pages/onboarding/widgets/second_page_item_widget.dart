@@ -3,9 +3,9 @@ part of 'onboarding_widgets_imports.dart';
 class SecondPageItemWidget extends StatelessWidget {
   final String image;
   final String title;
-
+final int index;
   const SecondPageItemWidget(
-      {super.key, required this.image, required this.title});
+      {super.key, required this.image, required this.title, required this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +13,7 @@ class SecondPageItemWidget extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 30),
       child: AnimationContainer(
         index: 1,
-        duration: const Duration(milliseconds: 400),
+        duration:  Duration(milliseconds: index ==0?400:index ==1?600:800),
         child: Row(
           children: [
             Container(

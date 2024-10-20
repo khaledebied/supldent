@@ -6,7 +6,7 @@ class OnboardingController {
 
   void nextPage(BuildContext context) {
     if(pageController.page == 1) {
-      AutoRouter.of(context).pushAndPopUntil(const EnterPhoneRoute(), predicate: (o)=>false);
+      AutoRouter.of(context).push(const EnterPhoneRoute());
     }else{
       pageController.nextPage(
           duration: const Duration(milliseconds: 400), curve: Curves.ease);

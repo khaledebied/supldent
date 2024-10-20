@@ -63,8 +63,7 @@ class _MyAppState extends State<MyApp> {
                       getIt.get<AppRouter>().defaultRouteParser(),
                   builder: EasyLoading.init(builder: (ctx, child) {
                     ScreenUtil.init(ctx);
-                    return NetworkLayerWidget(
-                      isNetworkConnected: state.model.isNetworkConnected,
+                    return NetworkBuilderView(
                       child: child!,
                     );
                   }),

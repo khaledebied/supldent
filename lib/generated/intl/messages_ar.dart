@@ -109,6 +109,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "something_went_wrong":
             MessageLookupByLibrary.simpleMessage("حدث خطأ ما"),
         "startJourney": MessageLookupByLibrary.simpleMessage("ابدأ رحلتك"),
-        "tryAgain": MessageLookupByLibrary.simpleMessage("حاول مجددا")
+        "tryAgain": MessageLookupByLibrary.simpleMessage("حاول مجددا"),
+        "yourPlaceToFinance": MessageLookupByLibrary.simpleMessage(
+            "مكانك الوحيد للتمويل والادخار والاستثمار")
       };
 }

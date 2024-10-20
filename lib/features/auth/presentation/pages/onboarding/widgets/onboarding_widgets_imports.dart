@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:flutter_tdd/core/bloc/device_cubit/device_cubit.dart';
 import 'package:flutter_tdd/core/constants/dimens.dart';
 import 'package:flutter_tdd/core/constants/gaps.dart';
+import 'package:flutter_tdd/core/helpers/di.dart';
 import 'package:flutter_tdd/core/helpers/file_service.dart';
 import 'package:flutter_tdd/core/localization/translate.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
@@ -13,6 +14,7 @@ import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
 import 'package:flutter_tdd/features/auth/presentation/pages/onboarding/onboarding_imports.dart';
 
 import '../../../../../../core/helpers/animation_container.dart';
+import '../../../../../../core/helpers/utilities.dart';
 import '../../../../../../core/routes/router_imports.gr.dart';
 import '../../../../../../res.dart';
 

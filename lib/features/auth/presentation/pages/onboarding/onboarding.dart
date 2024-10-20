@@ -13,70 +13,74 @@ class _OnboardingState extends State<Onboarding> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: BlocBuilder<GenericBloc<int>, GenericState<int>>(
-        bloc: onboardingController.currentPage,
-        builder: (context, state) {
-          return BlurredBackground(
-            child: SizedBox(
-              width: MediaQuery.of(context).size.width,
-              height: MediaQuery.of(context).size.height,
-              child: Stack(
-                alignment: AlignmentDirectional.centerStart,
-                children: [
-                  Positioned(
-                    right: 0,
-                    top: 1,
-                    bottom: 1,
-                    child: SvgPicture.asset(Res.helal, fit: BoxFit.cover),
-                  ),
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(
-                        start: 20, end: 20, top: 20, bottom: 10),
-                    child: SafeArea(
-                      child: Column(
-                        children: [
-                          OnboardingHeaderButtonsWidget(
-                            controller: onboardingController,
-                          ),
-                          Expanded(
-                            child: PageView(
-                              controller: onboardingController.pageController,
-                              children: [
-                                const OnboardingFirstPage(),
-                                OnboardingSecondPage(
-                                    controller: onboardingController),
-                              ],
-                              onPageChanged: (index) {
-                                onboardingController.currentPage
-                                    .onUpdateData(index);
-                              },
-                            ),
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              RotatedBox(
-                                quarterTurns: state.data == 1 ? 90 : 0,
-                                child: const PageIndicatorWidget(),
+    return PopScope(
+      onPopInvoked: (canPop) {
+        SystemNavigator.pop();
+      },
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        body: BlocBuilder<GenericBloc<int>, GenericState<int>>(
+          bloc: onboardingController.currentPage,
+          builder: (context, state) {
+            return BlurredBackground(
+              child: SizedBox(
+                width: MediaQuery.of(context).size.width,
+                height: MediaQuery.of(context).size.height,
+                child: Stack(
+                  alignment: AlignmentDirectional.centerStart,
+                  children: [
+                    Positioned(
+                      right: 0,
+                      top: 1,
+                      bottom: 1,
+                      child: SvgPicture.asset(Res.helal, fit: BoxFit.cover),
+                    ),
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(
+                          start: 20, end: 20, top: 20, bottom: 10),
+                      child: SafeArea(
+                        child: Column(
+                          children: [
+                            OnboardingHeaderButtonsWidget(
+                                controller: onboardingController),
+                            Expanded(
+                              child: PageView(
+                                controller: onboardingController.pageController,
+                                children: [
+                                  const OnboardingFirstPage(),
+                                  OnboardingSecondPage(
+                                      controller: onboardingController),
+                                ],
+                                onPageChanged: (index) {
+                                  onboardingController.currentPage
+                                      .onUpdateData(index);
+                                },
                               ),
-                              OnboardingFooterButtonsWidget(
-                                onTap: () =>
-                                    onboardingController.nextPage(context),
-                                isLastPage: state.data == 1,
-                              )
-                            ],
-                          ),
-                        ],
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                RotatedBox(
+                                  quarterTurns: state.data == 1 ? 90 : 0,
+                                  child: const PageIndicatorWidget(),
+                                ),
+                                OnboardingFooterButtonsWidget(
+                                  onTap: () =>
+                                      onboardingController.nextPage(context),
+                                  isLastPage: state.data == 1,
+                                )
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

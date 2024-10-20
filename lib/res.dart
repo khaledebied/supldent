@@ -35,4 +35,6 @@ class Res {
   static const String shari3a = "assets/icons/shari3a.svg";
   static const String rightArrow = "assets/icons/right_arrow.svg";
   static const String arrowBack = "assets/icons/arrowBack.png";
+  static const String warning = "assets/icons/warning.svg";
+  static const String wifiDisconnected = "assets/icons/wifi_disconnected.svg";
 }

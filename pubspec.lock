@@ -1009,10 +1009,10 @@ packages:
     dependency: "direct main"
     description:
       name: internet_connectivity_checker
-      sha256: "31e46afc7bcb616dfdd44ad8731fee003a1eb1b3dcc12202984ef5f91886771e"
+      sha256: "4d498f66d6812c6a62981e4c265ce203f5bfc8e70832c13d776fb5f70b52eb41"
       url: "https://pub.dev"
     source: hosted
-    version: "1.0.2"
+    version: "0.1.0"
   intl:
     dependency: "direct main"
     description:

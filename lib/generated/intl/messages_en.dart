@@ -111,6 +111,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Something went wrong"),
         "startJourney":
             MessageLookupByLibrary.simpleMessage("Start your journey"),
-        "tryAgain": MessageLookupByLibrary.simpleMessage("TRY AGAIN")
+        "tryAgain": MessageLookupByLibrary.simpleMessage("TRY AGAIN"),
+        "yourPlaceToFinance": MessageLookupByLibrary.simpleMessage(
+            "Your one-stop destination for financing, saving, and investing.")
       };
 }

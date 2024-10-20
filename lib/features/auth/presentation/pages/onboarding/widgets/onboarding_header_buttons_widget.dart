@@ -16,8 +16,8 @@ class OnboardingHeaderButtonsWidget extends StatelessWidget {
           child: Text(Translate.s.skip,
               style: AppTextStyle.s16_w500(color: context.colors.primary)),
         ),
-        InkWell(
-            onTap: () {},
+        GestureDetector(
+            onTap: ()=>getIt<Utilities>().changeLanguage(lang == 'en' ? 'ar' : 'en', context),
             child: Text(lang.toUpperCase(),
                 style: AppTextStyle.s16_w500(color: context.colors.primary))),
       ],

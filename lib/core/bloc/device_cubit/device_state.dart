@@ -10,6 +10,8 @@ abstract class DeviceState {
 class DeviceInitial extends DeviceState {
   DeviceInitial()
       : super(DeviceModel(
+      isDeviceRooted: false,
+      isVPNConnected: false,
       auth: false,
       isTablet: false,
       isBundle: false,
