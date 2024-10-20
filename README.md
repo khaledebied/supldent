@@ -27,6 +27,11 @@
 - use AppLoaderWidget to show loader using it's factory constructor
 
 
+# Notes for create new feature
+- use this command line to create fast new feature :
+"cd lib/features" then use "mason make moonymoon_feature" the compiler will ask you the name of the feature and creating it 
+
+
 # Localizations
 - to generate localizations run this command "dart run intl_utils:generate"
 
