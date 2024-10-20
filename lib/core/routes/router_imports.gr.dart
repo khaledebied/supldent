@@ -19,10 +19,10 @@ import 'package:flutter_tdd/features/auth/presentation/pages/reset_password/rese
     as _i5;
 import 'package:flutter_tdd/features/auth/presentation/pages/splash/splash_imports.dart'
     as _i6;
-import 'package:flutter_tdd/features/base/presentation/pages/home/home_imports.dart'
-    as _i3;
 import 'package:flutter_tdd/features/general/presentation/pages/terms/terms_imports.dart'
     as _i7;
+import 'package:flutter_tdd/features/home/presentation/pages/home/home_imports.dart'
+    as _i3;
 
 abstract class $AppRouter extends _i8.RootStackRouter {
   $AppRouter({super.navigatorKey});
