@@ -11,7 +11,7 @@ class BottomNavigationBarWidget extends StatelessWidget {
       bloc: controller.homeTabCubit,
       builder: (context, state) {
         return AnimatedBottomNavigationBar.builder(
-          itemCount: 4,
+          itemCount: 3,
           shadow: BoxShadow(
             color: context.colors.greyWhite,
             blurRadius: 7,
@@ -25,18 +25,15 @@ class BottomNavigationBarWidget extends StatelessWidget {
               controller: controller,
             );
           },
-          elevation: 1,
-          leftCornerRadius: 30,
-          rightCornerRadius: 30,
+          gapLocation: GapLocation.none,
+          elevation: 0,
           blurEffect: false,
           hideAnimationCurve: Curves.fastOutSlowIn,
-          // hideAnimationController: ,
           backgroundColor: context.colors.white,
           splashColor: context.colors.primary,
           activeIndex: state.data,
-          // gapLocation: GapLocation.none,
           splashSpeedInMilliseconds: 300,
-          height: 80,
+          height: 75,
           onTap: (index) => controller.animateTabsPages(index, context),
         );
       },

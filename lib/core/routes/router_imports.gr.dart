@@ -9,6 +9,7 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:auto_route/auto_route.dart' as _i8;
+import 'package:flutter/material.dart' as _i9;
 import 'package:flutter_tdd/features/auth/presentation/pages/active_account/active_account_imports.dart'
     as _i1;
 import 'package:flutter_tdd/features/auth/presentation/pages/forget_password/forget_password_imports.dart'
@@ -42,9 +43,13 @@ abstract class $AppRouter extends _i8.RootStackRouter {
       );
     },
     HomeRoute.name: (routeData) {
+      final args = routeData.argsAs<HomeRouteArgs>();
       return _i8.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: const _i3.Home(),
+        child: _i3.Home(
+          key: args.key,
+          index: args.index,
+        ),
       );
     },
     Login.name: (routeData) {
@@ -104,16 +109,40 @@ class ForgetPassword extends _i8.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i3.Home]
-class HomeRoute extends _i8.PageRouteInfo<void> {
-  const HomeRoute({List<_i8.PageRouteInfo>? children})
-      : super(
+class HomeRoute extends _i8.PageRouteInfo<HomeRouteArgs> {
+  HomeRoute({
+    _i9.Key? key,
+    required int index,
+    List<_i8.PageRouteInfo>? children,
+  }) : super(
           HomeRoute.name,
+          args: HomeRouteArgs(
+            key: key,
+            index: index,
+          ),
           initialChildren: children,
         );
 
   static const String name = 'HomeRoute';
 
-  static const _i8.PageInfo<void> page = _i8.PageInfo<void>(name);
+  static const _i8.PageInfo<HomeRouteArgs> page =
+      _i8.PageInfo<HomeRouteArgs>(name);
+}
+
+class HomeRouteArgs {
+  const HomeRouteArgs({
+    this.key,
+    required this.index,
+  });
+
+  final _i9.Key? key;
+
+  final int index;
+
+  @override
+  String toString() {
+    return 'HomeRouteArgs{key: $key, index: $index}';
+  }
 }
 
 /// generated route for

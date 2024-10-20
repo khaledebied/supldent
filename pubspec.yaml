@@ -100,7 +100,7 @@ dependencies:
   pinput: ^4.0.0
   flutter_html:
   webview_flutter: ^4.7.0
-  animated_bottom_navigation_bar: ^1.3.0
+  animated_bottom_navigation_bar: ^1.3.3
   aescryptojs: ^1.0.0
 
 

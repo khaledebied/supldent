@@ -17,7 +17,10 @@ class Res {
   static const String errorSnackBar = "assets/images/error_snack_bar.svg";
   static const String warningSnackBar = "assets/images/warning_snack_bar.svg";
   static const String successSnackBar = "assets/images/success_snack_bar.svg";
-  static const String dashboard = "assets/images/dashboard.png";
-  static const String menu = "assets/images/menu.png";
-  static const String profile = "assets/images/profile.png";
+  static const String activeDashboard = "assets/images/active_dashboard.svg";
+  static const String activeMenu = "assets/images/active_menu.svg";
+  static const String activeProfile = "assets/images/active_profile.svg";
+  static const String unActiveDashboard = "assets/images/un_active_dashboard.svg";
+  static const String unActiveMenu = "assets/images/un_active_menu.svg";
+  static const String unActiveProfile = "assets/images/un_active_profile.svg";
 }

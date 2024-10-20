@@ -22,17 +22,17 @@ class TabIconWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Image.asset(
-            controller.tabsData[index].image,
-            height: 22.r,
-            width: 22.r,
-            color: color,
-          ),
-          Gaps.vGap5,
-          Text(
-            controller.tabsData[index].title,
-            style: AppTextStyle.s14_w500(color: color),
-          ),
+          active
+              ? SvgPicture.asset(
+                  controller.tabsData[index].activeImage,
+                  height: 35.r,
+                  width: 35.r,
+                )
+              : SvgPicture.asset(
+                  controller.tabsData[index].unActiveImage,
+                  height: 35.r,
+                  width: 35.r,
+                )
         ],
       ),
     );

@@ -1,9 +1,13 @@
 import 'package:flutter/cupertino.dart';
 
 class HomeTabsModel {
-  final String image;
-  final String title;
+  final String activeImage;
+  final String unActiveImage;
   final Widget page;
 
-  HomeTabsModel({required this.page, required this.image, required this.title});
+  HomeTabsModel({
+    required this.page,
+    required this.activeImage,
+    required this.unActiveImage,
+  });
 }
