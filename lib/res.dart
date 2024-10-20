@@ -23,4 +23,10 @@ class Res {
   static const String unActiveDashboard = "assets/images/un_active_dashboard.svg";
   static const String unActiveMenu = "assets/images/un_active_menu.svg";
   static const String unActiveProfile = "assets/images/un_active_profile.svg";
+  static const String dashboard = "assets/images/dashboard.png";
+  static const String menu = "assets/images/menu.png";
+  static const String profile = "assets/images/profile.png";
+  static const String backgroundFooter = "background_footer.svg";
+  static const String backgroundHeader = "background_header.png";
+  static const String splashLoadingLogo = "splashLoadingLogo.gif";
 }

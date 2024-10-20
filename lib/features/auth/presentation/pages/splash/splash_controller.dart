@@ -1,12 +1,24 @@
 part of 'splash_imports.dart';
 
 class SplashController {
-  void manipulateSaveData(BuildContext context) async {
-    SharedPreferences preferences = await SharedPreferences.getInstance();
-    var userStr = preferences.getString("user");
+  late gif.GifController controller;
+
+  void manipulateSaveData(
+      BuildContext context, TickerProviderStateMixin ticker) async {
+    _initSplashLoading(ticker);
     await Future.delayed(const Duration(seconds: 4));
-    AutoRouter.of(context).push(HomeRoute(index: 1));
-    // AutoRouter.of(context).push( const Login());
+    AutoRouter.of(context).push(const LoginRoute());
   }
 
+  void _initSplashLoading(TickerProviderStateMixin ticker) {
+    controller = gif.GifController(vsync: ticker);
+    controller.repeat(
+        min: 0,
+        max: controller.upperBound,
+        period: const Duration(milliseconds: 500));
+  }
+
+  void dispose() {
+    controller.dispose();
+  }
 }

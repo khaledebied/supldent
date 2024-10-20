@@ -52,7 +52,7 @@ abstract class $AppRouter extends _i8.RootStackRouter {
         ),
       );
     },
-    Login.name: (routeData) {
+    LoginRoute.name: (routeData) {
       return _i8.AutoRoutePage<dynamic>(
         routeData: routeData,
         child: const _i4.Login(),
@@ -147,14 +147,14 @@ class HomeRouteArgs {
 
 /// generated route for
 /// [_i4.Login]
-class Login extends _i8.PageRouteInfo<void> {
-  const Login({List<_i8.PageRouteInfo>? children})
+class LoginRoute extends _i8.PageRouteInfo<void> {
+  const LoginRoute({List<_i8.PageRouteInfo>? children})
       : super(
-          Login.name,
+          LoginRoute.name,
           initialChildren: children,
         );
 
-  static const String name = 'Login';
+  static const String name = 'LoginRoute';
 
   static const _i8.PageInfo<void> page = _i8.PageInfo<void>(name);
 }

@@ -8,30 +8,45 @@ class Splash extends StatefulWidget {
   _SplashState createState() => _SplashState();
 }
 
-class _SplashState extends State<Splash> {
-  final SplashController controller = SplashController();
+class _SplashState extends State<Splash> with TickerProviderStateMixin {
+  final SplashController splashController = SplashController();
+
+  @override
+  void dispose() {
+    splashController.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
-    controller.manipulateSaveData(context);
+    splashController.manipulateSaveData(context, this);
     super.initState();
   }
 
   @override
   void didChangeDependencies() {
-    precacheImage(const AssetImage(Res.logo), context);
+    precacheImage(const AssetImage(Res.splashLoadingLogo), context);
     super.didChangeDependencies();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: context.colors.background,
-      body: Center(
-        child: Image.asset(
-          Res.logo,
-          width: 200,
-          height: 200,
+      backgroundColor: Colors.white,
+      body: BlurredBackground(
+        child: Container(
+          alignment: Alignment.center,
+          padding: const EdgeInsets.all(100),
+          child: gif.Gif(
+            image: const AssetImage(Res.splashLoadingLogo),
+            controller: splashController.controller,
+            autostart: gif.Autostart.loop,
+            placeholder: (context) => const SizedBox(),
+            onFetchCompleted: () {
+              splashController.controller.reset();
+              splashController.controller.forward();
+            },
+          ),
         ),
       ),
     );
