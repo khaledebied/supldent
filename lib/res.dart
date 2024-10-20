@@ -17,4 +17,7 @@ class Res {
   static const String errorSnackBar = "assets/images/error_snack_bar.svg";
   static const String warningSnackBar = "assets/images/warning_snack_bar.svg";
   static const String successSnackBar = "assets/images/success_snack_bar.svg";
+  static const String dashboard = "assets/images/dashboard.png";
+  static const String menu = "assets/images/menu.png";
+  static const String profile = "assets/images/profile.png";
 }
