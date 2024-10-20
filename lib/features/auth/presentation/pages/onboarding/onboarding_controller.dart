@@ -4,19 +4,24 @@ class OnboardingController {
   PageController pageController = PageController();
   GenericBloc<int> currentPage = GenericBloc<int>(0);
 
-  void nextPage() {
-    pageController.nextPage(
-        duration: const Duration(milliseconds: 400), curve: Curves.ease);
+  void nextPage(BuildContext context) {
+    if(pageController.page == 1) {
+      AutoRouter.of(context).pushAndPopUntil(const EnterPhoneRoute(), predicate: (o)=>false);
+    }else{
+      pageController.nextPage(
+          duration: const Duration(milliseconds: 400), curve: Curves.ease);
+    }
+
   }
 
   List<OnBoardingItemModel> secondOnboardingPageItems = [
     OnBoardingItemModel(
-        title: "بتنفيذ آلي وسهل وبدون إرفاق أي مستندات", image: Res.deadline),
+        title: Translate.s.autoTrans, image: Res.deadline),
     OnBoardingItemModel(
-        title: "تمويل و استثمار متوافق مع الشريعة الإسلامية 100%",
+        title: Translate.s.share3aCompliant,
         image: Res.shari3a),
     OnBoardingItemModel(
-        title: "مصرح من البنك المركزي السعودي تحت البيئة التجريبية التشريعية",
+        title: Translate.s.saudiBank,
         image: Res.centerBank),
   ];
 }

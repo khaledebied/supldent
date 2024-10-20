@@ -160,9 +160,9 @@ flutter:
   # list giving the asset and other descriptors for the font. For
   # example:
   fonts:
-    - family: NotoSans
+    - family: IBMPlexArabic
       fonts:
-       - asset: assets/fonts/NotoSans.ttf
+       - asset: assets/fonts/IBMPlexArabic-Medium.ttf
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic
   #   - family: Trajan Pro

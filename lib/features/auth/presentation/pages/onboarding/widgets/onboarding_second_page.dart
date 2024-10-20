@@ -6,11 +6,11 @@ class OnboardingSecondPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var lang = context.watch<DeviceCubit>().state.model.locale.languageCode;
     return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        SvgPicture.asset(Res.startTwo,width: 256,height: 300,),
-        Gaps.vGap20,
+        SvgPicture.asset(Res.startTwo,width: 256,height: 310,),
+        Gaps.vGap32,
         ...List.generate(controller.secondOnboardingPageItems.length, (index) => SecondPageItemWidget(
           image: controller.secondOnboardingPageItems[index].image,
           title: controller.secondOnboardingPageItems[index].title,

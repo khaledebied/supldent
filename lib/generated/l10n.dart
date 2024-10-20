@@ -1,7 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-
 import 'intl/messages_all.dart';
 
 // **************************************************************************
@@ -546,6 +545,66 @@ class S {
     return Intl.message(
       'No Results',
       name: 'noResults',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Next`
+  String get next {
+    return Intl.message(
+      'Next',
+      name: 'next',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Skip`
+  String get skip {
+    return Intl.message(
+      'Skip',
+      name: 'skip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start your journey`
+  String get startJourney {
+    return Intl.message(
+      'Start your journey',
+      name: 'startJourney',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `With automatic and easy execution without attaching any documents.`
+  String get autoTrans {
+    return Intl.message(
+      'With automatic and easy execution without attaching any documents.',
+      name: 'autoTrans',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `100% Sharia-compliant financing and investment.`
+  String get share3aCompliant {
+    return Intl.message(
+      '100% Sharia-compliant financing and investment.',
+      name: 'share3aCompliant',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Authorized by the Saudi Central Bank under the Regulatory Sandbox`
+  String get saudiBank {
+    return Intl.message(
+      'Authorized by the Saudi Central Bank under the Regulatory Sandbox',
+      name: 'saudiBank',
       desc: '',
       args: [],
     );

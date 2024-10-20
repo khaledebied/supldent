@@ -31,6 +31,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "add_new_item": MessageLookupByLibrary.simpleMessage("Add new item"),
         "app_cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
         "app_confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
+        "autoTrans": MessageLookupByLibrary.simpleMessage(
+            "With automatic and easy execution without attaching any documents."),
         "camera": MessageLookupByLibrary.simpleMessage("Camera"),
         "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
         "confirmValidation": MessageLookupByLibrary.simpleMessage(
@@ -88,6 +90,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Please enter a valid email"),
         "nameValidation": MessageLookupByLibrary.simpleMessage(
             "Should be more than 8 and less than 30"),
+        "next": MessageLookupByLibrary.simpleMessage("Next"),
         "noResults": MessageLookupByLibrary.simpleMessage("No Results"),
         "no_internet_connection":
             MessageLookupByLibrary.simpleMessage("No internet connection"),
@@ -97,10 +100,17 @@ class MessageLookup extends MessageLookupByLibrary {
             "Please enter a valid mobile phone"),
         "pick": MessageLookupByLibrary.simpleMessage("Pick"),
         "retry": MessageLookupByLibrary.simpleMessage("Retry"),
+        "saudiBank": MessageLookupByLibrary.simpleMessage(
+            "Authorized by the Saudi Central Bank under the Regulatory Sandbox"),
         "save": MessageLookupByLibrary.simpleMessage("Save"),
+        "share3aCompliant": MessageLookupByLibrary.simpleMessage(
+            "100% Sharia-compliant financing and investment."),
         "size_more_than_mg_error": m0,
+        "skip": MessageLookupByLibrary.simpleMessage("Skip"),
         "something_went_wrong":
             MessageLookupByLibrary.simpleMessage("Something went wrong"),
+        "startJourney":
+            MessageLookupByLibrary.simpleMessage("Start your journey"),
         "tryAgain": MessageLookupByLibrary.simpleMessage("TRY AGAIN")
       };
 }

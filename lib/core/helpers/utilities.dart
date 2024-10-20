@@ -1,4 +1,13 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../features/auth/presentation/pages/splash/splash_imports.dart';
+import '../bloc/device_cubit/device_cubit.dart';
+import 'di.dart';
+import 'global_context.dart';
 
 @lazySingleton
 class Utilities {
@@ -45,4 +54,21 @@ class Utilities {
     }
     return sb.toString();
   }
+  // void changeLanguage(String lang, BuildContext context) async {
+  //   context.read<DeviceCubit>().updateLanguage(Locale(lang));
+  //   AutoRouter.of(getIt<GlobalContext>().context()).pushAndPopUntil(
+  //      Splash(),
+  //     predicate: (_) => false,
+  //   );
+  //
+  //   SharedPreferences prefs = await SharedPreferences.getInstance();
+  //   prefs.setString("lang", lang);
+  // }
+  // Future<void> onChangeLang(BuildContext context, String langCode) async {
+  //   getIt<Utilities>().changeLanguage(langCode, context);
+  //   await AutoRouter.of(getIt<GlobalContext>().context()).pushAndPopUntil(
+  //     const Splash(),
+  //     predicate: (_) => false,
+  //   );
+  // }
 }

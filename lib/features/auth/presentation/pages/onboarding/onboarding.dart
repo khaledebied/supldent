@@ -1,8 +1,6 @@
 part of 'onboarding_imports.dart';
 
-@RoutePage(
-  name: 'OnboardingRoute',
-)
+@RoutePage(name: 'OnboardingRoute')
 class Onboarding extends StatefulWidget {
   const Onboarding({super.key});
 
@@ -15,78 +13,70 @@ class _OnboardingState extends State<Onboarding> {
 
   @override
   Widget build(BuildContext context) {
-    var lang = context.watch<DeviceCubit>().state.model.locale.languageCode;
     return Scaffold(
       backgroundColor: Colors.white,
-      body: BlurredBackground(
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            PositionedDirectional(
-              start: 0,
-              top: 1,
-              bottom: 1,
-              child: SvgPicture.asset(Res.helal),
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.r),
-              child: Column(
+      body: BlocBuilder<GenericBloc<int>, GenericState<int>>(
+        bloc: onboardingController.currentPage,
+        builder: (context, state) {
+          return BlurredBackground(
+            child: SizedBox(
+              width: MediaQuery.of(context).size.width,
+              height: MediaQuery.of(context).size.height,
+              child: Stack(
+                alignment: AlignmentDirectional.centerStart,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      InkWell(
-                        onTap: () {},
-                        child: Text("skip",
-                            style: AppTextStyle.s16_w500(
-                                color: context.colors.primary)),
+                  Positioned(
+                    right: 0,
+                    top: 1,
+                    bottom: 1,
+                    child: SvgPicture.asset(Res.helal, fit: BoxFit.cover),
+                  ),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                        start: 20, end: 20, top: 20, bottom: 10),
+                    child: SafeArea(
+                      child: Column(
+                        children: [
+                          OnboardingHeaderButtonsWidget(
+                            controller: onboardingController,
+                          ),
+                          Expanded(
+                            child: PageView(
+                              controller: onboardingController.pageController,
+                              children: [
+                                const OnboardingFirstPage(),
+                                OnboardingSecondPage(
+                                    controller: onboardingController),
+                              ],
+                              onPageChanged: (index) {
+                                onboardingController.currentPage
+                                    .onUpdateData(index);
+                              },
+                            ),
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              RotatedBox(
+                                quarterTurns: state.data == 1 ? 90 : 0,
+                                child: const PageIndicatorWidget(),
+                              ),
+                              OnboardingFooterButtonsWidget(
+                                onTap: () =>
+                                    onboardingController.nextPage(context),
+                                isLastPage: state.data == 1,
+                              )
+                            ],
+                          ),
+                        ],
                       ),
-                      InkWell(
-                          onTap: () {},
-                          child: Text(lang.toUpperCase(),
-                              style: AppTextStyle.s16_w500(
-                                  color: context.colors.primary))),
-                    ],
-                  ),
-                  Expanded(
-                    child: PageView(
-                      controller: onboardingController.pageController,
-                      children: [
-                        const OnboardingFirstPage(),
-                        OnboardingSecondPage(controller: onboardingController),
-                      ],
-                      onPageChanged: (index) {},
                     ),
-                  ),
-                  // Padding(
-                  //   padding: const EdgeInsets.symmetric(
-                  //     horizontal: 30,
-                  //   ),
-                  //   child: Row(
-                  //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  //     children: [
-                  //       RotatedBox(
-                  //         quarterTurns: isLastPage ? 90 : 0,
-                  //         child: _pageIndicator(),
-                  //       ),
-                  //       _nextButton(
-                  //         onTap: () => _nextButtonController(
-                  //           context: context,
-                  //           isLastPage: isLastPage,
-                  //         ),
-                  //         isLastPage: isLastPage,
-                  //       ),
-                  //     ],
-                  //   ),
-                  // ),
-                  const SizedBox(
-                    height: 20,
                   ),
                 ],
               ),
             ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

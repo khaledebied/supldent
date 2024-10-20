@@ -33,4 +33,6 @@ class Res {
   static const String centerBank = "assets/icons/centerBank.svg";
   static const String deadline = "assets/icons/deadline.svg";
   static const String shari3a = "assets/icons/shari3a.svg";
+  static const String rightArrow = "assets/icons/right_arrow.svg";
+  static const String arrowBack = "assets/icons/arrowBack.png";
 }

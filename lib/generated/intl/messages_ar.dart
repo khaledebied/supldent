@@ -31,6 +31,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "add_new_item": MessageLookupByLibrary.simpleMessage("إضافة عنصر جديد"),
         "app_cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
         "app_confirm": MessageLookupByLibrary.simpleMessage("تأكيد"),
+        "autoTrans": MessageLookupByLibrary.simpleMessage(
+            "بتنفيذ آلي وسهل وبدون إرفاق أي مستندات"),
         "camera": MessageLookupByLibrary.simpleMessage("الكاميرا"),
         "cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
         "confirmValidation": MessageLookupByLibrary.simpleMessage(
@@ -87,6 +89,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("من فضلك ادخل البريد صحيحا"),
         "nameValidation": MessageLookupByLibrary.simpleMessage(
             "يجب أن يكون أكثر من ٨ احرف واقل من ٣٠"),
+        "next": MessageLookupByLibrary.simpleMessage("التالي"),
         "noResults": MessageLookupByLibrary.simpleMessage("لا يوجد نتائج"),
         "no_internet_connection":
             MessageLookupByLibrary.simpleMessage("لا يوجد اتصال بالانترنت"),
@@ -96,10 +99,16 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("من فضلك ادخل الجوال صحيحا"),
         "pick": MessageLookupByLibrary.simpleMessage("اختيار"),
         "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
+        "saudiBank": MessageLookupByLibrary.simpleMessage(
+            "مصرح من البنك المركزي السعودي تحت البيئة التجريبية التشريعية"),
         "save": MessageLookupByLibrary.simpleMessage("حفظ"),
+        "share3aCompliant": MessageLookupByLibrary.simpleMessage(
+            "تمويل و استثمار متوافق مع الشريعة الإسلامية 100%"),
         "size_more_than_mg_error": m0,
+        "skip": MessageLookupByLibrary.simpleMessage("تخطي"),
         "something_went_wrong":
             MessageLookupByLibrary.simpleMessage("حدث خطأ ما"),
+        "startJourney": MessageLookupByLibrary.simpleMessage("ابدأ رحلتك"),
         "tryAgain": MessageLookupByLibrary.simpleMessage("حاول مجددا")
       };
 }

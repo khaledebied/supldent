@@ -9,26 +9,31 @@ class SecondPageItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AnimationContainer(
-      index: 1,
-      duration: const Duration(milliseconds: 400),
-      child: Row(
-        children: [
-          Container(
-              width: 58.w,
-              height: 58.h,
-              decoration: BoxDecoration(
-                  color: context.colors.primary,
-                  borderRadius: BorderRadius.circular(10.r)),
-              child: SvgPicture.asset(image, width: 45.w, height: 35.h)),
-          Gaps.hGap8,
-          Expanded(
-            child: Text(title,
-                style: AppTextStyle.s18_w700(color: context.colors.primary).copyWith(
-                  height: 1.5,
-                )),
-          ),
-        ],
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 30),
+      child: AnimationContainer(
+        index: 1,
+        duration: const Duration(milliseconds: 400),
+        child: Row(
+          children: [
+            Container(
+                width: 58.w,
+                height: 58.w,
+                padding: EdgeInsets.all(5.r),
+                margin: EdgeInsetsDirectional.only(end: 10.w),
+                decoration: BoxDecoration(
+                    color: context.colors.primary,
+                    borderRadius: BorderRadius.circular(10.r)),
+                child: SvgPicture.asset(image, width: 45.w, height: 35.h)),
+            Gaps.hGap8,
+            Expanded(
+              child: Text(title,
+                  style: AppTextStyle.s18_w700(color: context.colors.primary).copyWith(
+                    height: 1.5,
+                  )),
+            ),
+          ],
+        ),
       ),
     );
   }
