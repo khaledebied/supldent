@@ -6,10 +6,10 @@ class AppLightColors extends AppColors {
 
 
   @override
-  Color get primary => const Color(0xFFF9656B);
+  Color get primary => const Color(0xFF064C7D);
 
   @override
-  Color get secondary => const Color(0xff30e3a0);
+  Color get secondary => const Color(0xff3FC1CB);
 
   @override
   Color get white => Colors.white;

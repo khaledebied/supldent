@@ -20,7 +20,17 @@ class Res {
   static const String dashboard = "assets/images/dashboard.png";
   static const String menu = "assets/images/menu.png";
   static const String profile = "assets/images/profile.png";
-  static const String backgroundFooter = "background_footer.svg";
-  static const String backgroundHeader = "background_header.png";
-  static const String splashLoadingLogo = "splashLoadingLogo.gif";
+  static const String backgroundFooter = "assets/images/background_footer.svg";
+  static const String backgroundHeader = "assets/images/background_header.png";
+  static const String splashLoadingLogo = "assets/gifs/splashLoadingLogo.gif";
+  static const String startOne = "assets/images/start_one.svg";
+  static const String startOneAR = "assets/images/start_one_ar.svg";
+  static const String startOneEN = "assets/images/start_one_en.svg";
+  static const String startTwoAR = "assets/images/start_two_ar.svg";
+  static const String startTwoEN = "assets/images/start_two_en.svg";
+  static const String startTwo = "assets/images/startTwo.svg";
+  static const String helal = "assets/images/helal.svg";
+  static const String centerBank = "assets/icons/centerBank.svg";
+  static const String deadline = "assets/icons/deadline.svg";
+  static const String shari3a = "assets/icons/shari3a.svg";
 }
