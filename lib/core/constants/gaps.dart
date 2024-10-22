@@ -28,14 +28,15 @@ class Gaps {
   static Widget vGap12 = const SizedBox(height: Dimens.dp12);
   static Widget vGap13 = const SizedBox(height: Dimens.dp13);
   static Widget vGap14 = const SizedBox(height: Dimens.dp14);
-  static Widget vGap40 = const SizedBox(height: Dimens.dp40);
   static Widget vGap15 = const SizedBox(height: Dimens.dp15);
   static Widget vGap16 = const SizedBox(height: Dimens.dp16);
   static Widget vGap20 = const SizedBox(height: Dimens.dp20);
   static Widget vGap24 = const SizedBox(height: Dimens.dp24);
   static Widget vGap32 = const SizedBox(height: Dimens.dp32);
+  static Widget vGap40 = const SizedBox(height: Dimens.dp40);
   static Widget vGap50 = const SizedBox(height: Dimens.dp50);
   static Widget vGap64 = const SizedBox(height: Dimens.dp64);
+  static Widget vGap80 = const SizedBox(height: Dimens.dp80);
   static Widget vGap128 = const SizedBox(height: Dimens.dp128);
   static Widget vGap256 = const SizedBox(height: Dimens.dp256);
 

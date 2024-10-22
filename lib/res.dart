@@ -29,4 +29,23 @@ class Res {
   static const String backgroundFooter = "background_footer.svg";
   static const String backgroundHeader = "background_header.png";
   static const String splashLoadingLogo = "splashLoadingLogo.gif";
+  static const String notification = "assets/icons/notification.svg";
+  static const String arrowIcon = "assets/icons/arrow.png";
+  static const String profileCard = "assets/icons/profile_card.png";
+  static const String userInfoIcon = "assets/icons/user_info_icon.png";
+  static const String biometricIcon = "assets/icons/biometric_icon.png";
+  static const String bankAccountIcon = "assets/icons/bank_account_icon.png";
+  static const String rateAppIcon = "assets/icons/rate_app.png";
+  static const String shareAppIcon = "assets/icons/share_app.png";
+  static const String certificateIcon = "assets/icons/certificate_icon.png";
+  static const String contactUsIcon = "assets/icons/contact_us_icon.png";
+  static const String faqIcon = "assets/icons/faq_icon.png";
+  static const String moreInfoIcon = "assets/icons/more_info_icon.png";
+  static const String linkedIn = "assets/icons/linkedIn.png";
+  static const String twitter = "assets/icons/twitter.png";
+  static const String website = "assets/icons/website.png";
+  static const String whatsapp = "assets/icons/whatsapp.png";
+  static const String signOut = "assets/icons/sign_out.png";
+  static const String editIcon = "assets/icons/edit.png";
+  static const String emailBoldIcon = "assets/icons/email_bold_icon.png";
 }

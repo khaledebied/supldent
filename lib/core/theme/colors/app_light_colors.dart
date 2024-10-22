@@ -6,7 +6,10 @@ class AppLightColors extends AppColors {
 
 
   @override
-  Color get primary => const Color(0xFFF9656B);
+  Color get primary => const Color(0xFF064C7D);
+
+  @override
+  Color get primaryLight => const Color(0xFF9DB2CE);
 
   @override
   Color get secondary => const Color(0xff30e3a0);
@@ -15,7 +18,7 @@ class AppLightColors extends AppColors {
   Color get white => Colors.white;
 
   @override
-  Color get background => Colors.white;
+  Color get background => const Color(0xFFF5FCFF);
 
   @override
   Color get appBarColor => const Color(0xFFF9656B);
@@ -34,5 +37,17 @@ class AppLightColors extends AppColors {
 
   @override
   Color get green=>  Colors.green;
+
+  @override
+  Color get textColor => const Color(0xFF181D27);
+
+  @override
+  Color get textGreyColor => const Color(0xFFAFB5C5);
+
+  @override
+  Color get subTextGreyColor => const Color(0xFF777E90);
+
+  @override
+  Color get dangerColor => const Color(0xFFE04141);
 
 }

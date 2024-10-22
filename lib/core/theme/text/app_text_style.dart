@@ -27,6 +27,10 @@ class AppTextStyle extends TextStyle {
       : super(color: color, fontSize: 11, fontWeight: FontWeight.w400, height: fontHeight,);
 
   // ignore: non_constant_identifier_names
+  const AppTextStyle.s11_w500({required Color color})
+      : super(color: color, fontSize: 11, fontWeight: FontWeight.w500, height: fontHeight,);
+
+  // ignore: non_constant_identifier_names
   const AppTextStyle.s12_w400({required Color color})
       : super(color: color, fontSize: 12, fontWeight: FontWeight.w400, height: fontHeight,);
 
@@ -61,6 +65,10 @@ class AppTextStyle extends TextStyle {
   // ignore: non_constant_identifier_names
   const AppTextStyle.s14_w600({required Color color})
       : super(color: color, fontSize: 14, fontWeight: FontWeight.w600, height: fontHeight,);
+
+  // ignore: non_constant_identifier_names
+  const AppTextStyle.s14_w700({required Color color})
+      : super(color: color, fontSize: 14, fontWeight: FontWeight.w700, height: fontHeight,);
 
   // ignore: non_constant_identifier_names
   const AppTextStyle.s14_w800({required Color color})
@@ -105,6 +113,10 @@ class AppTextStyle extends TextStyle {
   // ignore: non_constant_identifier_names
   const AppTextStyle.s20_w600({required Color color})
       : super(color: color, fontSize: 20, fontWeight: FontWeight.w600, height: fontHeight,);
+
+  // ignore: non_constant_identifier_names
+  const AppTextStyle.s20_w700({required Color color})
+      : super(color: color, fontSize: 20, fontWeight: FontWeight.w700, height: fontHeight,);
 
   // ignore: non_constant_identifier_names
   const AppTextStyle.s24_w700({required Color color})

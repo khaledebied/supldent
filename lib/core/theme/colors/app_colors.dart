@@ -1,5 +1,3 @@
-
-
 import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,7 +8,6 @@ import 'package:flutter_tdd/core/theme/colors/app_dark_colors.dart';
 import 'package:flutter_tdd/core/theme/colors/app_light_colors.dart';
 
 abstract class AppColors {
-
   static final AppDarkColors _dark = AppDarkColors();
   static final AppLightColors _light = AppLightColors();
 
@@ -20,16 +17,13 @@ abstract class AppColors {
   static const Color snackBarRedError = Color(0xffBF1C00);
   static const Color snackBarYellowAlert = Color(0xfffea632);
 
-  static AppColors get noContextInstance =>
-      getIt.get<GlobalContext>().context().read<DeviceCubit>().state.model.themeMode == AdaptiveThemeMode.dark
-          ? _dark
-          : _light;
+  static AppColors get noContextInstance => getIt.get<GlobalContext>().context().read<DeviceCubit>().state.model.themeMode == AdaptiveThemeMode.dark ? _dark : _light;
 
-  static AppColors of(BuildContext context) =>
-      context.read<DeviceCubit>().state.model.themeMode == AdaptiveThemeMode.dark ? _dark : _light;
-
+  static AppColors of(BuildContext context) => context.read<DeviceCubit>().state.model.themeMode == AdaptiveThemeMode.dark ? _dark : _light;
 
   Color get primary;
+
+  Color get primaryLight;
 
   Color get secondary;
 
@@ -49,4 +43,11 @@ abstract class AppColors {
 
   Color get disableGray;
 
+  Color get textColor;
+
+  Color get textGreyColor;
+
+  Color get subTextGreyColor;
+
+  Color get dangerColor;
 }
