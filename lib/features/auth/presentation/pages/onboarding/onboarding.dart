@@ -25,7 +25,6 @@ class _OnboardingState extends State<Onboarding> {
             return BlurredBackground(
               child: SizedBox(
                 width: MediaQuery.of(context).size.width,
-                height: MediaQuery.of(context).size.height,
                 child: Stack(
                   alignment: AlignmentDirectional.centerStart,
                   children: [
@@ -43,7 +42,7 @@ class _OnboardingState extends State<Onboarding> {
                           children: [
                             OnboardingHeaderButtonsWidget(
                                 controller: onboardingController),
-                            Expanded(
+                            Flexible(
                               child: PageView(
                                 controller: onboardingController.pageController,
                                 children: [

@@ -56,7 +56,14 @@
    "autoTrans": "With automatic and easy execution without attaching any documents.",
    "share3aCompliant": "100% Sharia-compliant financing and investment.",
    "saudiBank": "Authorized by the Saudi Central Bank under the Regulatory Sandbox",
-   "yourPlaceToFinance": "Your one-stop destination for financing, saving, and investing."
+   "yourPlaceToFinance": "Your one-stop destination for financing, saving, and investing.",
+   "vpnConnection":"Sorry, you can't use the app while using a VPN",
+   "rootDeviceError": "The app cannot be used on rooted or jailbreak devices, Please install the app on the original phone OS.",
+    "internetErrorTitle": "No network connection",
+    "internetError": "No internet connection... Connect to the internet and try again.",
+    "update": "Update",
+     "newUpdate": "New update available",
+     "newUpdateDesc": "Update the app and enjoy a better and faster experience."
 
 
 

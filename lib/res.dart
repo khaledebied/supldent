@@ -37,4 +37,6 @@ class Res {
   static const String arrowBack = "assets/icons/arrowBack.png";
   static const String warning = "assets/icons/warning.svg";
   static const String wifiDisconnected = "assets/icons/wifi_disconnected.svg";
+  static const String errorLogo = "assets/icons/errorLogo.svg";
+  static const String forceUpdate = "assets/icons/forceUpdate.png";
 }

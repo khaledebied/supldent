@@ -619,6 +619,76 @@ class S {
       args: [],
     );
   }
+
+  /// `Sorry, you can't use the app while using a VPN`
+  String get vpnConnection {
+    return Intl.message(
+      'Sorry, you can\'t use the app while using a VPN',
+      name: 'vpnConnection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The app cannot be used on rooted or jailbreak devices, Please install the app on the original phone OS.`
+  String get rootDeviceError {
+    return Intl.message(
+      'The app cannot be used on rooted or jailbreak devices, Please install the app on the original phone OS.',
+      name: 'rootDeviceError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No network connection`
+  String get internetErrorTitle {
+    return Intl.message(
+      'No network connection',
+      name: 'internetErrorTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No internet connection... Connect to the internet and try again.`
+  String get internetError {
+    return Intl.message(
+      'No internet connection... Connect to the internet and try again.',
+      name: 'internetError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Update`
+  String get update {
+    return Intl.message(
+      'Update',
+      name: 'update',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New update available`
+  String get newUpdate {
+    return Intl.message(
+      'New update available',
+      name: 'newUpdate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Update the app and enjoy a better and faster experience.`
+  String get newUpdateDesc {
+    return Intl.message(
+      'Update the app and enjoy a better and faster experience.',
+      name: 'newUpdateDesc',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

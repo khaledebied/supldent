@@ -6,21 +6,23 @@ class OnboardingSecondPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        AnimationContainer(
-            index:1,
-            vertical: false,
-            duration: const Duration(milliseconds: 400),
-            child: SvgPicture.asset(Res.startTwo,width: 256,height: 310,)),
-        Gaps.vGap32,
-        ...List.generate(controller.secondOnboardingPageItems.length, (index) => SecondPageItemWidget(
-          image: controller.secondOnboardingPageItems[index].image,
-          title: controller.secondOnboardingPageItems[index].title,
-          index: index,
-        )),
-      ],
+    return SingleChildScrollView(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          AnimationContainer(
+              index:1,
+              vertical: false,
+              duration: const Duration(milliseconds: 400),
+              child: SvgPicture.asset(Res.startTwo,width: 256,height: 310,)),
+          Gaps.vGap32,
+          ...List.generate(controller.secondOnboardingPageItems.length, (index) => SecondPageItemWidget(
+            image: controller.secondOnboardingPageItems[index].image,
+            title: controller.secondOnboardingPageItems[index].title,
+            index: index,
+          )),
+        ],
+      ),
     );
   }
 }

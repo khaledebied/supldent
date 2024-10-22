@@ -65,6 +65,10 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تأكد من إتصالك بالانترنيت"),
         "failureActions": MessageLookupByLibrary.simpleMessage("إجراءات الفشل"),
         "fillField": MessageLookupByLibrary.simpleMessage("الرجاء ملء الحقل"),
+        "internetError": MessageLookupByLibrary.simpleMessage(
+            "لا يوجد اتصال بالانترنت... الرجاء الاتصال بالانترنت والمحاولة مرة أخرى."),
+        "internetErrorTitle":
+            MessageLookupByLibrary.simpleMessage("خطأ في الاتصال بالانترنت"),
         "internet_connected":
             MessageLookupByLibrary.simpleMessage("تم الاتصال بالانترنت"),
         "label_Login": MessageLookupByLibrary.simpleMessage("تسجيل دخول"),
@@ -89,6 +93,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("من فضلك ادخل البريد صحيحا"),
         "nameValidation": MessageLookupByLibrary.simpleMessage(
             "يجب أن يكون أكثر من ٨ احرف واقل من ٣٠"),
+        "newUpdate": MessageLookupByLibrary.simpleMessage("تحديث جديد متاح"),
+        "newUpdateDesc": MessageLookupByLibrary.simpleMessage(
+            "حدّث التطبيق واستمتع بتجربة أفضل و أسرع"),
         "next": MessageLookupByLibrary.simpleMessage("التالي"),
         "noResults": MessageLookupByLibrary.simpleMessage("لا يوجد نتائج"),
         "no_internet_connection":
@@ -99,6 +106,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("من فضلك ادخل الجوال صحيحا"),
         "pick": MessageLookupByLibrary.simpleMessage("اختيار"),
         "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
+        "rootDeviceError": MessageLookupByLibrary.simpleMessage(
+            "لا يمكن استخدام التطبيق على الأجهزة التي تم عمل روت لها أو كسر حمايتها (Jailbreak)، يرجى تثبيت التطبيق على نظام تشغيل الهاتف الأصلي"),
         "saudiBank": MessageLookupByLibrary.simpleMessage(
             "مصرح من البنك المركزي السعودي تحت البيئة التجريبية التشريعية"),
         "save": MessageLookupByLibrary.simpleMessage("حفظ"),
@@ -110,6 +119,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("حدث خطأ ما"),
         "startJourney": MessageLookupByLibrary.simpleMessage("ابدأ رحلتك"),
         "tryAgain": MessageLookupByLibrary.simpleMessage("حاول مجددا"),
+        "update": MessageLookupByLibrary.simpleMessage("تحديث"),
+        "vpnConnection": MessageLookupByLibrary.simpleMessage(
+            "عذراً، لا يمكنك استخدام التطبيق أثناء استخدام VPN"),
         "yourPlaceToFinance": MessageLookupByLibrary.simpleMessage(
             "مكانك الوحيد للتمويل والادخار والاستثمار")
       };

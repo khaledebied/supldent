@@ -12,7 +12,7 @@ class AppLightColors extends AppColors {
   Color get secondary => const Color(0xff3FC1CB);
 
   @override
-  Color get white => Colors.white;
+  Color get white => const Color(0xffFCFCFD);
 
   @override
   Color get background => Colors.white;
@@ -34,5 +34,8 @@ class AppLightColors extends AppColors {
 
   @override
   Color get green=>  Colors.green;
+
+  @override
+  Color get textColor => const Color(0xff3C4245);
 
 }

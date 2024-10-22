@@ -48,5 +48,6 @@ abstract class AppColors {
   Color get background;
 
   Color get disableGray;
+  Color get textColor;
 
 }
