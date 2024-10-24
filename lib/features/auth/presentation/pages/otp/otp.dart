@@ -4,6 +4,7 @@ part of 'otp_imports.dart';
 class Otp extends StatefulWidget {
   final String phone;
   final bool fromLogin;
+
   const Otp({super.key, required this.phone, required this.fromLogin});
 
   @override
@@ -11,33 +12,34 @@ class Otp extends StatefulWidget {
 }
 
 class _OtpState extends State<Otp> {
+  OtpController controller = OtpController();
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        FocusScope.of(context).unfocus();
-      },
-      child: Scaffold(
-          backgroundColor: context.colors.background,
-          body: SizedBox(
-            width: MediaQuery.of(context).size.width,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Positioned(
-                  top: 0,
-                  right: 0,
-                  child: Image.asset(Res.loginBGHeader, scale: 2),
-                ),
-                Positioned(
-                  bottom: 0,
-                  left: 0,
-                  child: Image.asset(Res.loginBGFooter, scale: 2),
-                ),
-              ],
-            ),
-          )),
-    );
-    ;
+    return AuthScaffoldWidget(
+        child: ListView(
+      children: [
+        IconButton(
+            alignment: AlignmentDirectional.topStart,
+            onPressed: () {
+              AutoRouter.of(context).push(const EnterPhoneRoute());
+            },
+            icon:
+                Icon(Icons.arrow_back, size: 30, color: context.colors.primary)),
+        Gaps.vGap50,
+        OtpHeaderWidget(phone: widget.phone),
+        Gaps.vGap32,
+        OtpPinFields(controller: controller),
+        Gaps.vGap32,
+        GestureDetector(
+          onTap: () {},
+          child: Text(
+            "أرسل الكود",
+            textAlign: TextAlign.center,
+            style: AppTextStyle.s13_w500(color: context.colors.secondary),
+          ),
+        )
+
+      ],
+    ));
   }
 }

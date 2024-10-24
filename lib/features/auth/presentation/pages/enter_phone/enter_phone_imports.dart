@@ -11,6 +11,7 @@ import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
 import 'package:flutter_tdd/core/widgets/GenericTextField.dart';
 import 'package:flutter_tdd/core/widgets/LoadingButton.dart';
+import 'package:flutter_tdd/core/widgets/auth_scaffold_widget.dart';
 import 'package:flutter_tdd/features/auth/presentation/pages/enter_phone/widgets/enter_phone_widgets_imports.dart';
 import 'package:flutter_tdd/res.dart';
 
