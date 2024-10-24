@@ -11,6 +11,7 @@ class OnboardingFooterButtonsWidget extends StatelessWidget {
       onTap:onTap ,
       child: Container(
         height: 45.h,
+        width: 200.w,
         decoration:  BoxDecoration(
           color: context.colors.primary,
           borderRadius: const BorderRadius.all(

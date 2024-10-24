@@ -15,7 +15,7 @@ class AppLightColors extends AppColors {
   Color get white => const Color(0xffFCFCFD);
 
   @override
-  Color get background => Colors.white;
+  Color get background => const Color(0xffF5FCFF);
 
   @override
   Color get appBarColor => const Color(0xFFF9656B);

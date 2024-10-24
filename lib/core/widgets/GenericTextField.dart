@@ -115,7 +115,7 @@ class GenericTextField extends StatelessWidget {
       onEditingComplete: onSubmit,
       onChanged: onChange,
       validator: (value) => validate(value),
-      style: AppTextStyle.s14_w400(color: textColor??context.colors.black).copyWith(fontFamily: fontFamily),
+      style: AppTextStyle.s16_w500(color: textColor??context.colors.black).copyWith(fontFamily: fontFamily),
       decoration: CustomInputDecoration(
         labelTxt: label,
         hint: hint,
@@ -123,7 +123,7 @@ class GenericTextField extends StatelessWidget {
         sufIcon: suffixIcon,
         enableColor: enableBorderColor,
         focsColor: focusBorderColor,
-        customFillColor: fillColor,
+        customFillColor: Colors.white,
         padding: contentPadding,
         hintColor: hintColor,
         borderRadius: radius,

@@ -5,6 +5,6 @@ import '../../../../../core/routes/router_imports.gr.dart';
 var authRoute = [
   AdaptiveRoute(page: EnterPhoneRoute.page),
   AdaptiveRoute(page: OnboardingRoute.page),
-  // AdaptiveRoute(page: ResetPassword.page),
+  AdaptiveRoute(page: OtpRoute.page),
   // AdaptiveRoute(page: ForgetPassword.page),
 ];

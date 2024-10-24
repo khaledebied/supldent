@@ -39,4 +39,9 @@ class Res {
   static const String wifiDisconnected = "assets/icons/wifi_disconnected.svg";
   static const String errorLogo = "assets/icons/errorLogo.svg";
   static const String forceUpdate = "assets/icons/forceUpdate.png";
+  static const String logoBlue = "assets/icons/logoBlue.svg";
+  static const String loginBGFooter = "assets/images/loginBGFooter.png";
+  static const String loginBGHeader = "assets/images/loginBGHeader.png";
+  static const String phone = "assets/icons/phone.svg";
+  static const String lock = "assets/images/lock.svg";
 }

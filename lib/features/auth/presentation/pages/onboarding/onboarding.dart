@@ -44,6 +44,7 @@ class _OnboardingState extends State<Onboarding> {
                                 controller: onboardingController),
                             Flexible(
                               child: PageView(
+                                physics: const NeverScrollableScrollPhysics(),
                                 controller: onboardingController.pageController,
                                 children: [
                                   const OnboardingFirstPage(),

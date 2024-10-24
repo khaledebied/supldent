@@ -17,8 +17,8 @@ final int index;
         child: Row(
           children: [
             Container(
-                width: 58.w,
-                height: 58.w,
+                width: 58.r,
+                height: 58.r,
                 padding: EdgeInsets.all(5.r),
                 margin: EdgeInsetsDirectional.only(end: 10.w),
                 decoration: BoxDecoration(
