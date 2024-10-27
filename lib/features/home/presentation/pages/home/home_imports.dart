@@ -5,6 +5,7 @@ import 'package:flutter_tdd/core/bloc/generic_cubit/generic_cubit.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/features/home/models/home_tabs_model.dart';
 import 'package:flutter_tdd/features/home/presentation/pages/home/widgets/home_widgets_imports.dart';
+import 'package:flutter_tdd/features/profile/presentation/pages/profile/profile_imports.dart';
 import 'package:flutter_tdd/res.dart';
 
 part 'home.dart';

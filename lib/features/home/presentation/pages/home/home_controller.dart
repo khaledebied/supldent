@@ -6,8 +6,8 @@ class HomeController {
   List<HomeTabsModel> tabsData = [
     HomeTabsModel(
       page: Container(color: Colors.grey),
-      activeImage: Res.activeProfile,
-      unActiveImage: Res.unActiveProfile,
+      activeImage: Res.activeDashboard,
+      unActiveImage: Res.unActiveDashboard,
     ),
     HomeTabsModel(
       page: Container(color: Colors.red),
@@ -15,9 +15,9 @@ class HomeController {
       unActiveImage: Res.unActiveMenu,
     ),
     HomeTabsModel(
-      page: Container(color: Colors.green),
-      activeImage: Res.activeDashboard,
-      unActiveImage: Res.unActiveDashboard,
+      page: const Profile(),
+      activeImage: Res.activeProfile,
+      unActiveImage: Res.unActiveProfile,
     ),
   ];
 

@@ -9,6 +9,7 @@ class AppRouter extends $AppRouter {
     AdaptiveRoute(page: Terms.page),
     ...authRoute,
     ...baseRoute,
+    ...profileRoute,
   ];
 }
 

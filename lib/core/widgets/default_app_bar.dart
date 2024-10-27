@@ -29,20 +29,20 @@ class DefaultAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       title: Text(
         title,
-        style: AppTextStyle.s18_w500(color: context.colors.black),
+        style: AppTextStyle.s20_w700(color: context.colors.primary),
       ),
-      centerTitle: centerTitle??true,
+      centerTitle: centerTitle??false,
       systemOverlayStyle: const SystemUiOverlayStyle(
         statusBarBrightness: Brightness.light
       ),
-      backgroundColor: context.colors.appBarColor,
+      backgroundColor: context.colors.background,
       elevation: 0,
       leadingWidth: showBack == true ? 55 : 10,
       leading: leading ??
           Visibility(
             visible: showBack ?? true,
             child: IconButton(
-              icon: SvgPicture.asset(Res.arrow),
+              icon: Icon(Icons.arrow_back, color: context.colors.primary, size: 25,),
               onPressed: () => Navigator.of(context).pop(),
             ),
           ),

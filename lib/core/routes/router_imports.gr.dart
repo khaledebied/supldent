@@ -8,8 +8,8 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:auto_route/auto_route.dart' as _i11;
-import 'package:flutter/material.dart' as _i12;
+import 'package:auto_route/auto_route.dart' as _i13;
+import 'package:flutter/material.dart' as _i14;
 import 'package:flutter_tdd/features/auth/presentation/pages/active_account/active_account_imports.dart'
     as _i1;
 import 'package:flutter_tdd/features/auth/presentation/pages/enter_phone/enter_phone_imports.dart'
@@ -23,58 +23,66 @@ import 'package:flutter_tdd/features/auth/presentation/pages/onboarding/onboardi
 import 'package:flutter_tdd/features/auth/presentation/pages/otp/otp_imports.dart'
     as _i7;
 import 'package:flutter_tdd/features/auth/presentation/pages/reset_password/reset_password_imports.dart'
-    as _i8;
-import 'package:flutter_tdd/features/auth/presentation/pages/splash/splash_imports.dart'
-    as _i9;
-import 'package:flutter_tdd/features/base/presentation/pages/home/home_imports.dart'
-    as _i4;
-import 'package:flutter_tdd/features/general/presentation/pages/terms/terms_imports.dart'
     as _i10;
+import 'package:flutter_tdd/features/auth/presentation/pages/splash/splash_imports.dart'
+    as _i11;
+import 'package:flutter_tdd/features/general/presentation/pages/terms/terms_imports.dart'
+    as _i12;
+import 'package:flutter_tdd/features/home/presentation/pages/home/home_imports.dart'
+    as _i4;
+import 'package:flutter_tdd/features/profile/presentation/pages/profile/profile_imports.dart'
+    as _i8;
+import 'package:flutter_tdd/features/profile/presentation/pages/profile_details/profile_details_imports.dart'
+    as _i9;
 
-abstract class $AppRouter extends _i11.RootStackRouter {
+abstract class $AppRouter extends _i13.RootStackRouter {
   $AppRouter({super.navigatorKey});
 
   @override
-  final Map<String, _i11.PageFactory> pagesMap = {
+  final Map<String, _i13.PageFactory> pagesMap = {
     ActiveAccount.name: (routeData) {
-      return _i11.AutoRoutePage<dynamic>(
+      return _i13.AutoRoutePage<dynamic>(
         routeData: routeData,
         child: const _i1.ActiveAccount(),
       );
     },
     EnterPhoneRoute.name: (routeData) {
-      return _i11.AutoRoutePage<dynamic>(
+      return _i13.AutoRoutePage<dynamic>(
         routeData: routeData,
         child: const _i2.EnterPhone(),
       );
     },
     ForgetPassword.name: (routeData) {
-      return _i11.AutoRoutePage<dynamic>(
+      return _i13.AutoRoutePage<dynamic>(
         routeData: routeData,
         child: const _i3.ForgetPassword(),
       );
     },
     HomeRoute.name: (routeData) {
-      return _i11.AutoRoutePage<dynamic>(
+      final args = routeData.argsAs<HomeRouteArgs>();
+      return _i13.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: const _i4.Home(),
+        child: _i4.Home(
+          key: args.key,
+          index: args.index,
+        ),
       );
     },
     LoginRoute.name: (routeData) {
-      return _i11.AutoRoutePage<dynamic>(
+      return _i13.AutoRoutePage<dynamic>(
         routeData: routeData,
         child: const _i5.Login(),
       );
     },
     OnboardingRoute.name: (routeData) {
-      return _i11.AutoRoutePage<dynamic>(
+      return _i13.AutoRoutePage<dynamic>(
         routeData: routeData,
         child: const _i6.Onboarding(),
       );
     },
     OtpRoute.name: (routeData) {
       final args = routeData.argsAs<OtpRouteArgs>();
-      return _i11.AutoRoutePage<dynamic>(
+      return _i13.AutoRoutePage<dynamic>(
         routeData: routeData,
         child: _i7.Otp(
           key: args.key,
@@ -83,22 +91,34 @@ abstract class $AppRouter extends _i11.RootStackRouter {
         ),
       );
     },
-    ResetPassword.name: (routeData) {
-      return _i11.AutoRoutePage<dynamic>(
+    ProfileRoute.name: (routeData) {
+      return _i13.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: const _i8.ResetPassword(),
+        child: const _i8.Profile(),
+      );
+    },
+    ProfileDetailsRoute.name: (routeData) {
+      return _i13.AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: const _i9.ProfileDetails(),
+      );
+    },
+    ResetPassword.name: (routeData) {
+      return _i13.AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: const _i10.ResetPassword(),
       );
     },
     Splash.name: (routeData) {
-      return _i11.AutoRoutePage<dynamic>(
+      return _i13.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: const _i9.Splash(),
+        child: const _i11.Splash(),
       );
     },
     Terms.name: (routeData) {
-      return _i11.AutoRoutePage<dynamic>(
+      return _i13.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: const _i10.Terms(),
+        child: const _i12.Terms(),
       );
     },
   };
@@ -106,8 +126,8 @@ abstract class $AppRouter extends _i11.RootStackRouter {
 
 /// generated route for
 /// [_i1.ActiveAccount]
-class ActiveAccount extends _i11.PageRouteInfo<void> {
-  const ActiveAccount({List<_i11.PageRouteInfo>? children})
+class ActiveAccount extends _i13.PageRouteInfo<void> {
+  const ActiveAccount({List<_i13.PageRouteInfo>? children})
       : super(
           ActiveAccount.name,
           initialChildren: children,
@@ -115,13 +135,13 @@ class ActiveAccount extends _i11.PageRouteInfo<void> {
 
   static const String name = 'ActiveAccount';
 
-  static const _i11.PageInfo<void> page = _i11.PageInfo<void>(name);
+  static const _i13.PageInfo<void> page = _i13.PageInfo<void>(name);
 }
 
 /// generated route for
 /// [_i2.EnterPhone]
-class EnterPhoneRoute extends _i11.PageRouteInfo<void> {
-  const EnterPhoneRoute({List<_i11.PageRouteInfo>? children})
+class EnterPhoneRoute extends _i13.PageRouteInfo<void> {
+  const EnterPhoneRoute({List<_i13.PageRouteInfo>? children})
       : super(
           EnterPhoneRoute.name,
           initialChildren: children,
@@ -129,13 +149,13 @@ class EnterPhoneRoute extends _i11.PageRouteInfo<void> {
 
   static const String name = 'EnterPhoneRoute';
 
-  static const _i11.PageInfo<void> page = _i11.PageInfo<void>(name);
+  static const _i13.PageInfo<void> page = _i13.PageInfo<void>(name);
 }
 
 /// generated route for
 /// [_i3.ForgetPassword]
-class ForgetPassword extends _i11.PageRouteInfo<void> {
-  const ForgetPassword({List<_i11.PageRouteInfo>? children})
+class ForgetPassword extends _i13.PageRouteInfo<void> {
+  const ForgetPassword({List<_i13.PageRouteInfo>? children})
       : super(
           ForgetPassword.name,
           initialChildren: children,
@@ -143,27 +163,51 @@ class ForgetPassword extends _i11.PageRouteInfo<void> {
 
   static const String name = 'ForgetPassword';
 
-  static const _i11.PageInfo<void> page = _i11.PageInfo<void>(name);
+  static const _i13.PageInfo<void> page = _i13.PageInfo<void>(name);
 }
 
 /// generated route for
 /// [_i4.Home]
-class HomeRoute extends _i11.PageRouteInfo<void> {
-  const HomeRoute({List<_i11.PageRouteInfo>? children})
-      : super(
+class HomeRoute extends _i13.PageRouteInfo<HomeRouteArgs> {
+  HomeRoute({
+    _i14.Key? key,
+    required int index,
+    List<_i13.PageRouteInfo>? children,
+  }) : super(
           HomeRoute.name,
+          args: HomeRouteArgs(
+            key: key,
+            index: index,
+          ),
           initialChildren: children,
         );
 
   static const String name = 'HomeRoute';
 
-  static const _i11.PageInfo<void> page = _i11.PageInfo<void>(name);
+  static const _i13.PageInfo<HomeRouteArgs> page =
+      _i13.PageInfo<HomeRouteArgs>(name);
+}
+
+class HomeRouteArgs {
+  const HomeRouteArgs({
+    this.key,
+    required this.index,
+  });
+
+  final _i14.Key? key;
+
+  final int index;
+
+  @override
+  String toString() {
+    return 'HomeRouteArgs{key: $key, index: $index}';
+  }
 }
 
 /// generated route for
 /// [_i5.Login]
-class LoginRoute extends _i11.PageRouteInfo<void> {
-  const LoginRoute({List<_i11.PageRouteInfo>? children})
+class LoginRoute extends _i13.PageRouteInfo<void> {
+  const LoginRoute({List<_i13.PageRouteInfo>? children})
       : super(
           LoginRoute.name,
           initialChildren: children,
@@ -171,13 +215,13 @@ class LoginRoute extends _i11.PageRouteInfo<void> {
 
   static const String name = 'LoginRoute';
 
-  static const _i11.PageInfo<void> page = _i11.PageInfo<void>(name);
+  static const _i13.PageInfo<void> page = _i13.PageInfo<void>(name);
 }
 
 /// generated route for
 /// [_i6.Onboarding]
-class OnboardingRoute extends _i11.PageRouteInfo<void> {
-  const OnboardingRoute({List<_i11.PageRouteInfo>? children})
+class OnboardingRoute extends _i13.PageRouteInfo<void> {
+  const OnboardingRoute({List<_i13.PageRouteInfo>? children})
       : super(
           OnboardingRoute.name,
           initialChildren: children,
@@ -185,17 +229,17 @@ class OnboardingRoute extends _i11.PageRouteInfo<void> {
 
   static const String name = 'OnboardingRoute';
 
-  static const _i11.PageInfo<void> page = _i11.PageInfo<void>(name);
+  static const _i13.PageInfo<void> page = _i13.PageInfo<void>(name);
 }
 
 /// generated route for
 /// [_i7.Otp]
-class OtpRoute extends _i11.PageRouteInfo<OtpRouteArgs> {
+class OtpRoute extends _i13.PageRouteInfo<OtpRouteArgs> {
   OtpRoute({
-    _i12.Key? key,
+    _i14.Key? key,
     required String phone,
     required bool fromLogin,
-    List<_i11.PageRouteInfo>? children,
+    List<_i13.PageRouteInfo>? children,
   }) : super(
           OtpRoute.name,
           args: OtpRouteArgs(
@@ -208,8 +252,8 @@ class OtpRoute extends _i11.PageRouteInfo<OtpRouteArgs> {
 
   static const String name = 'OtpRoute';
 
-  static const _i11.PageInfo<OtpRouteArgs> page =
-      _i11.PageInfo<OtpRouteArgs>(name);
+  static const _i13.PageInfo<OtpRouteArgs> page =
+      _i13.PageInfo<OtpRouteArgs>(name);
 }
 
 class OtpRouteArgs {
@@ -219,7 +263,7 @@ class OtpRouteArgs {
     required this.fromLogin,
   });
 
-  final _i12.Key? key;
+  final _i14.Key? key;
 
   final String phone;
 
@@ -232,9 +276,37 @@ class OtpRouteArgs {
 }
 
 /// generated route for
-/// [_i8.ResetPassword]
-class ResetPassword extends _i11.PageRouteInfo<void> {
-  const ResetPassword({List<_i11.PageRouteInfo>? children})
+/// [_i8.Profile]
+class ProfileRoute extends _i13.PageRouteInfo<void> {
+  const ProfileRoute({List<_i13.PageRouteInfo>? children})
+      : super(
+          ProfileRoute.name,
+          initialChildren: children,
+        );
+
+  static const String name = 'ProfileRoute';
+
+  static const _i13.PageInfo<void> page = _i13.PageInfo<void>(name);
+}
+
+/// generated route for
+/// [_i9.ProfileDetails]
+class ProfileDetailsRoute extends _i13.PageRouteInfo<void> {
+  const ProfileDetailsRoute({List<_i13.PageRouteInfo>? children})
+      : super(
+          ProfileDetailsRoute.name,
+          initialChildren: children,
+        );
+
+  static const String name = 'ProfileDetailsRoute';
+
+  static const _i13.PageInfo<void> page = _i13.PageInfo<void>(name);
+}
+
+/// generated route for
+/// [_i10.ResetPassword]
+class ResetPassword extends _i13.PageRouteInfo<void> {
+  const ResetPassword({List<_i13.PageRouteInfo>? children})
       : super(
           ResetPassword.name,
           initialChildren: children,
@@ -242,13 +314,13 @@ class ResetPassword extends _i11.PageRouteInfo<void> {
 
   static const String name = 'ResetPassword';
 
-  static const _i11.PageInfo<void> page = _i11.PageInfo<void>(name);
+  static const _i13.PageInfo<void> page = _i13.PageInfo<void>(name);
 }
 
 /// generated route for
-/// [_i9.Splash]
-class Splash extends _i11.PageRouteInfo<void> {
-  const Splash({List<_i11.PageRouteInfo>? children})
+/// [_i11.Splash]
+class Splash extends _i13.PageRouteInfo<void> {
+  const Splash({List<_i13.PageRouteInfo>? children})
       : super(
           Splash.name,
           initialChildren: children,
@@ -256,13 +328,13 @@ class Splash extends _i11.PageRouteInfo<void> {
 
   static const String name = 'Splash';
 
-  static const _i11.PageInfo<void> page = _i11.PageInfo<void>(name);
+  static const _i13.PageInfo<void> page = _i13.PageInfo<void>(name);
 }
 
 /// generated route for
-/// [_i10.Terms]
-class Terms extends _i11.PageRouteInfo<void> {
-  const Terms({List<_i11.PageRouteInfo>? children})
+/// [_i12.Terms]
+class Terms extends _i13.PageRouteInfo<void> {
+  const Terms({List<_i13.PageRouteInfo>? children})
       : super(
           Terms.name,
           initialChildren: children,
@@ -270,5 +342,5 @@ class Terms extends _i11.PageRouteInfo<void> {
 
   static const String name = 'Terms';
 
-  static const _i11.PageInfo<void> page = _i11.PageInfo<void>(name);
+  static const _i13.PageInfo<void> page = _i13.PageInfo<void>(name);
 }

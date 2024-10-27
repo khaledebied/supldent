@@ -42,6 +42,7 @@ class Dimens {
   static const double dp40 = 40;
   static const double dp50 = 50;
   static const double dp64 = 64;
+  static const double dp80 = 80;
   static const double dp96 = 96;
   static const double dp128 = 128;
   static const double dp256 = 256;
