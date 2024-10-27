@@ -1,4 +1,3 @@
-
 import 'package:blur/blur.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -7,7 +6,8 @@ import '../../res.dart';
 
 class BlurredBackground extends StatelessWidget {
   final Widget child;
-  const BlurredBackground({required this.child,super.key});
+
+  const BlurredBackground({required this.child, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,6 @@ class BlurredBackground extends StatelessWidget {
           ),
         ),
         child,
-
       ],
     );
   }
