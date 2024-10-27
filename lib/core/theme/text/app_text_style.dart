@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppTextStyle extends TextStyle {
   const AppTextStyle() : super();
@@ -65,6 +66,9 @@ class AppTextStyle extends TextStyle {
   // ignore: non_constant_identifier_names
   const AppTextStyle.s14_w800({required Color color})
       : super(color: color, fontSize: 14, fontWeight: FontWeight.w800, height: fontHeight,);
+// ignore: non_constant_identifier_names
+  const AppTextStyle.s15_w400({required Color color})
+      : super(color: color, fontSize: 15, fontWeight: FontWeight.w400, height: fontHeight,);
 
   // ignore: non_constant_identifier_names
   const AppTextStyle.s16_w400({required Color color})
@@ -109,6 +113,9 @@ class AppTextStyle extends TextStyle {
   // ignore: non_constant_identifier_names
   const AppTextStyle.s24_w700({required Color color})
       : super(color: color, fontSize: 24, fontWeight: FontWeight.w700, height: fontHeight,);
+  // ignore: non_constant_identifier_names
+  const AppTextStyle.s26_w700({required Color color})
+      : super(color: color, fontSize: 26, fontWeight: FontWeight.w700, height: fontHeight,);
 
   // ignore: non_constant_identifier_names
   const AppTextStyle.s32_w700({required Color color})

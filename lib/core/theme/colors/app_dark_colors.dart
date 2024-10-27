@@ -32,4 +32,7 @@ class AppDarkColors extends AppColors {
 
   @override
   Color get green=>  Colors.green;
+
+  @override
+  Color get textColor => const Color(0xff3C4245);
 }

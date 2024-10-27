@@ -13,6 +13,8 @@ class DeviceModel with _$DeviceModel {
     required bool isTablet,
     required bool isSmallPhone,
     required bool isNetworkConnected,
+    required bool isVPNConnected,
+    required bool isDeviceRooted,
     required AdaptiveThemeMode themeMode,
   }) = _DeviceModel;
 }

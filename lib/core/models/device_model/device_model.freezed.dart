@@ -22,6 +22,8 @@ mixin _$DeviceModel {
   bool get isTablet => throw _privateConstructorUsedError;
   bool get isSmallPhone => throw _privateConstructorUsedError;
   bool get isNetworkConnected => throw _privateConstructorUsedError;
+  bool get isVPNConnected => throw _privateConstructorUsedError;
+  bool get isDeviceRooted => throw _privateConstructorUsedError;
   AdaptiveThemeMode get themeMode => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
@@ -42,6 +44,8 @@ abstract class $DeviceModelCopyWith<$Res> {
       bool isTablet,
       bool isSmallPhone,
       bool isNetworkConnected,
+      bool isVPNConnected,
+      bool isDeviceRooted,
       AdaptiveThemeMode themeMode});
 }
 
@@ -64,6 +68,8 @@ class _$DeviceModelCopyWithImpl<$Res, $Val extends DeviceModel>
     Object? isTablet = null,
     Object? isSmallPhone = null,
     Object? isNetworkConnected = null,
+    Object? isVPNConnected = null,
+    Object? isDeviceRooted = null,
     Object? themeMode = null,
   }) {
     return _then(_value.copyWith(
@@ -91,6 +97,14 @@ class _$DeviceModelCopyWithImpl<$Res, $Val extends DeviceModel>
           ? _value.isNetworkConnected
           : isNetworkConnected // ignore: cast_nullable_to_non_nullable
               as bool,
+      isVPNConnected: null == isVPNConnected
+          ? _value.isVPNConnected
+          : isVPNConnected // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isDeviceRooted: null == isDeviceRooted
+          ? _value.isDeviceRooted
+          : isDeviceRooted // ignore: cast_nullable_to_non_nullable
+              as bool,
       themeMode: null == themeMode
           ? _value.themeMode
           : themeMode // ignore: cast_nullable_to_non_nullable
@@ -114,6 +128,8 @@ abstract class _$$DeviceModelImplCopyWith<$Res>
       bool isTablet,
       bool isSmallPhone,
       bool isNetworkConnected,
+      bool isVPNConnected,
+      bool isDeviceRooted,
       AdaptiveThemeMode themeMode});
 }
 
@@ -134,6 +150,8 @@ class __$$DeviceModelImplCopyWithImpl<$Res>
     Object? isTablet = null,
     Object? isSmallPhone = null,
     Object? isNetworkConnected = null,
+    Object? isVPNConnected = null,
+    Object? isDeviceRooted = null,
     Object? themeMode = null,
   }) {
     return _then(_$DeviceModelImpl(
@@ -161,6 +179,14 @@ class __$$DeviceModelImplCopyWithImpl<$Res>
           ? _value.isNetworkConnected
           : isNetworkConnected // ignore: cast_nullable_to_non_nullable
               as bool,
+      isVPNConnected: null == isVPNConnected
+          ? _value.isVPNConnected
+          : isVPNConnected // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isDeviceRooted: null == isDeviceRooted
+          ? _value.isDeviceRooted
+          : isDeviceRooted // ignore: cast_nullable_to_non_nullable
+              as bool,
       themeMode: null == themeMode
           ? _value.themeMode
           : themeMode // ignore: cast_nullable_to_non_nullable
@@ -179,6 +205,8 @@ class _$DeviceModelImpl implements _DeviceModel {
       required this.isTablet,
       required this.isSmallPhone,
       required this.isNetworkConnected,
+      required this.isVPNConnected,
+      required this.isDeviceRooted,
       required this.themeMode});
 
   @override
@@ -194,11 +222,15 @@ class _$DeviceModelImpl implements _DeviceModel {
   @override
   final bool isNetworkConnected;
   @override
+  final bool isVPNConnected;
+  @override
+  final bool isDeviceRooted;
+  @override
   final AdaptiveThemeMode themeMode;
 
   @override
   String toString() {
-    return 'DeviceModel(locale: $locale, auth: $auth, isBundle: $isBundle, isTablet: $isTablet, isSmallPhone: $isSmallPhone, isNetworkConnected: $isNetworkConnected, themeMode: $themeMode)';
+    return 'DeviceModel(locale: $locale, auth: $auth, isBundle: $isBundle, isTablet: $isTablet, isSmallPhone: $isSmallPhone, isNetworkConnected: $isNetworkConnected, isVPNConnected: $isVPNConnected, isDeviceRooted: $isDeviceRooted, themeMode: $themeMode)';
   }
 
   @override
@@ -216,13 +248,26 @@ class _$DeviceModelImpl implements _DeviceModel {
                 other.isSmallPhone == isSmallPhone) &&
             (identical(other.isNetworkConnected, isNetworkConnected) ||
                 other.isNetworkConnected == isNetworkConnected) &&
+            (identical(other.isVPNConnected, isVPNConnected) ||
+                other.isVPNConnected == isVPNConnected) &&
+            (identical(other.isDeviceRooted, isDeviceRooted) ||
+                other.isDeviceRooted == isDeviceRooted) &&
             (identical(other.themeMode, themeMode) ||
                 other.themeMode == themeMode));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, locale, auth, isBundle, isTablet,
-      isSmallPhone, isNetworkConnected, themeMode);
+  int get hashCode => Object.hash(
+      runtimeType,
+      locale,
+      auth,
+      isBundle,
+      isTablet,
+      isSmallPhone,
+      isNetworkConnected,
+      isVPNConnected,
+      isDeviceRooted,
+      themeMode);
 
   @JsonKey(ignore: true)
   @override
@@ -239,6 +284,8 @@ abstract class _DeviceModel implements DeviceModel {
       required final bool isTablet,
       required final bool isSmallPhone,
       required final bool isNetworkConnected,
+      required final bool isVPNConnected,
+      required final bool isDeviceRooted,
       required final AdaptiveThemeMode themeMode}) = _$DeviceModelImpl;
 
   @override
@@ -253,6 +300,10 @@ abstract class _DeviceModel implements DeviceModel {
   bool get isSmallPhone;
   @override
   bool get isNetworkConnected;
+  @override
+  bool get isVPNConnected;
+  @override
+  bool get isDeviceRooted;
   @override
   AdaptiveThemeMode get themeMode;
   @override

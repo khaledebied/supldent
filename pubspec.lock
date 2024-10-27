@@ -482,7 +482,7 @@ packages:
     source: hosted
     version: "3.5.18"
   firebase_remote_config:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: firebase_remote_config
       sha256: "60fc92273d1db338a6fad1839c42dedc4ad64f812043acad0cbb200702f5c9ce"
@@ -1009,10 +1009,10 @@ packages:
     dependency: "direct main"
     description:
       name: internet_connectivity_checker
-      sha256: "31e46afc7bcb616dfdd44ad8731fee003a1eb1b3dcc12202984ef5f91886771e"
+      sha256: "4d498f66d6812c6a62981e4c265ce203f5bfc8e70832c13d776fb5f70b52eb41"
       url: "https://pub.dev"
     source: hosted
-    version: "1.0.2"
+    version: "0.1.0"
   intl:
     dependency: "direct main"
     description:
@@ -1182,7 +1182,7 @@ packages:
     source: hosted
     version: "2.1.0"
   package_info_plus:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: package_info_plus
       sha256: "88bc797f44a94814f2213db1c9bd5badebafdfb8290ca9f78d4b9ee2a3db4d79"
@@ -1902,10 +1902,10 @@ packages:
     dependency: transitive
     description:
       name: win32
-      sha256: b0f37db61ba2f2e9b7a78a1caece0052564d1bc70668156cf3a29d676fe4e574
+      sha256: "464f5674532865248444b4c3daca12bd9bf2d7c47f759ce2617986e7229494a8"
       url: "https://pub.dev"
     source: hosted
-    version: "5.1.1"
+    version: "5.2.0"
   win32_registry:
     dependency: transitive
     description:

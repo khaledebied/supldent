@@ -35,5 +35,10 @@ class DeviceCubit extends Cubit<DeviceState> {
       emit(DeviceUpdateState(state.model.copyWith(isNetworkConnected: isNetworkConnected)));
 
     }
+  }void setDeviceRooted(bool isDeviceRooted) {
+    if (state.model.isDeviceRooted != isDeviceRooted) {
+      emit(DeviceUpdateState(state.model.copyWith(isDeviceRooted: isDeviceRooted)));
+
+    }
   }
 }

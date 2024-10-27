@@ -10,12 +10,14 @@ abstract class DeviceState {
 class DeviceInitial extends DeviceState {
   DeviceInitial()
       : super(DeviceModel(
+      isDeviceRooted: false,
+      isVPNConnected: false,
       auth: false,
       isTablet: false,
       isBundle: false,
       isSmallPhone: false,
       isNetworkConnected: true,
-      locale: const Locale('en', 'US'),
+      locale: const Locale('ar', 'EG'),
       themeMode: AdaptiveThemeMode.light,
   ));
 }
