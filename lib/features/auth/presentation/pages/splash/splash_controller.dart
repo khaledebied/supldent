@@ -6,8 +6,13 @@ class SplashController {
   void manipulateSaveData(
       BuildContext context, TickerProviderStateMixin ticker) async {
     _initSplashLoading(ticker);
-    await Future.delayed(const Duration(seconds: 3));
-    AutoRouter.of(context).push(const OnboardingRoute());
+    if (await _isRootedDevice()) {
+      await Future.delayed(const Duration(seconds: 3));
+      AutoRouter.of(context).push(const OnboardingRoute());
+    } else {
+      AppBottomSheets.showErrorBottomSheet(
+          context: context, errorTitle: Translate.s.rootDeviceError);
+    }
   }
 
   void _initSplashLoading(TickerProviderStateMixin ticker) {
@@ -20,5 +25,13 @@ class SplashController {
 
   void dispose() {
     controller.dispose();
+  }
+
+  Future<bool> _isRootedDevice() async {
+    if (Platform.isIOS) {
+      return await FlutterJailbreakDetection.jailbroken;
+    } else {
+      return await FlutterJailbreakDetection.developerMode;
+    }
   }
 }

@@ -29,9 +29,7 @@ class NetworkBuilderView extends StatefulWidget {
 class _NetworkBuilderViewState extends State<NetworkBuilderView>
     with WidgetsBindingObserver {
   bool isVpnConnected = false;
-  bool isDeviceRooted = false;
   bool isForceUpdate = false;
-  bool huaweiDevice = false;
 
   @override
   void initState() {
@@ -49,19 +47,6 @@ class _NetworkBuilderViewState extends State<NetworkBuilderView>
     return isVpnConnected = await VpnDetector().isVpnActive();
   }
 
-  Future<bool> isRootedDevice() async {
-    if (Platform.isIOS) {
-       isDeviceRooted = await FlutterJailbreakDetection.jailbroken;
-      context.read<DeviceCubit>().setDeviceRooted(isDeviceRooted);
-      return isDeviceRooted;
-    } else {
-       isDeviceRooted = await FlutterJailbreakDetection.developerMode;
-      context.read<DeviceCubit>().setDeviceRooted(isDeviceRooted);
-      return isDeviceRooted;
-    }
-
-
-  }
 
   Future<bool> isAppNeedForceUpdate() async {
     return isForceUpdate = await getIt<Utilities>().isAppNeedForceUpdate();
@@ -69,10 +54,8 @@ class _NetworkBuilderViewState extends State<NetworkBuilderView>
 
   @override
   Widget build(BuildContext context) {
-    isRootedDevice();
     isVpnConnection();
     isAppNeedForceUpdate();
-    var rooted =  context.watch<DeviceCubit>().state.model.isDeviceRooted;
     return internetConnectivityBuilder(
       (ConnectivityStatus status) {
         if (status == ConnectivityStatus.offine) {
@@ -94,23 +77,6 @@ class _NetworkBuilderViewState extends State<NetworkBuilderView>
             ),
             bottomSheet: ScaffoldSheetWidget(
               errorTitle: Translate.s.vpnConnection,
-            ),
-          );
-        } else if (isDeviceRooted||rooted) {
-          return PopScope(
-            canPop: false,
-            child: Scaffold(
-              body: Stack(
-                children: [
-                  widget.child,
-                  Container(
-                    color: Colors.black38.withOpacity(0.5),
-                  ),
-                ],
-              ),
-              bottomSheet: ScaffoldSheetWidget(
-                errorTitle: Translate.s.rootDeviceError,
-              ),
             ),
           );
         } else if (isForceUpdate) {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tdd/core/theme/colors/app_colors.dart';
 import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
 
@@ -201,36 +202,39 @@ class AppTextButton extends StatelessWidget {
         );
 
       case _AppTextButton.maxPrimaryColor:
-        return SizedBox(
-          width: maxWidth,
-          height: maxHeight,
-          child: BouncingWidget(
-            enable: enabled && onPressed != null,
-            child: TextButton(
-              style: Theme.of(context).textButtonTheme.style?.copyWith(
-                    padding: MaterialStateProperty.all(EdgeInsets.zero),
-                    foregroundColor: MaterialStateProperty.resolveWith(
-                      (_) {
-                        return AppColors.of(context).primary;
-                      },
-                    ),
-                    backgroundColor: MaterialStateProperty.resolveWith(
-                      (states) {
-                        if (enabled) {
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(20).r,
+          child: SizedBox(
+            width: maxWidth,
+            height: maxHeight,
+            child: BouncingWidget(
+              enable: enabled && onPressed != null,
+              child: TextButton(
+                style: Theme.of(context).textButtonTheme.style?.copyWith(
+                      padding: MaterialStateProperty.all(EdgeInsets.zero),
+                      foregroundColor: MaterialStateProperty.resolveWith(
+                        (_) {
                           return AppColors.of(context).primary;
-                        } else {
-                          return AppColors.of(context).blackOpacity;
-                        }
-                      },
+                        },
+                      ),
+                      backgroundColor: MaterialStateProperty.resolveWith(
+                        (states) {
+                          if (enabled) {
+                            return AppColors.of(context).primary;
+                          } else {
+                            return AppColors.of(context).blackOpacity;
+                          }
+                        },
+                      ),
                     ),
+                onPressed: onPressed,
+                child: Text(
+                  text,
+                  style: AppTextStyle.s16_w500(
+                    color: (enabled
+                        ? AppColors.fixedColors.white
+                        : AppColors.fixedColors.blackOpacity),
                   ),
-              onPressed: onPressed,
-              child: Text(
-                text,
-                style: AppTextStyle.s16_w500(
-                  color: (enabled
-                      ? AppColors.fixedColors.white
-                      : AppColors.fixedColors.blackOpacity),
                 ),
               ),
             ),

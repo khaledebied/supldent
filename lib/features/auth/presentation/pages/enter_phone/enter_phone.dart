@@ -20,7 +20,7 @@ class _EnterPhoneState extends State<EnterPhone> {
         child: AuthScaffoldWidget(
             child: ListView(
           padding: const EdgeInsetsDirectional.only(
-              start: 25, end: 25, bottom: 10,top: 80),
+              start: 25, end: 25, bottom: 10,top: 100),
           children: [
             const EnterPhoneHeaderWidget(),
             Gaps.vGap50,

@@ -9,22 +9,26 @@ import '../../constants/gaps.dart';
 
 class ErrorBottomSheetView extends StatelessWidget {
   final String errorTitle;
+
   const ErrorBottomSheetView({super.key, required this.errorTitle});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 200.h,
-      margin: EdgeInsets.symmetric(horizontal: 0.w),
+      width: MediaQuery.sizeOf(context).width,
+      margin: EdgeInsets.symmetric(
+        horizontal: 0.w,
+      ),
       padding: EdgeInsets.symmetric(horizontal: 20.w),
-      decoration:  BoxDecoration(
+      decoration: BoxDecoration(
         color: context.colors.white,
-        borderRadius:  BorderRadius.only(
+        borderRadius: BorderRadius.only(
           topLeft: Radius.circular(20.r),
           topRight: Radius.circular(20.r),
         ),
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           Container(
             width: 70,
@@ -36,6 +40,7 @@ class ErrorBottomSheetView extends StatelessWidget {
           ),
           Gaps.vGap20,
           Column(
+            mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               SvgPicture.asset(
@@ -50,13 +55,13 @@ class ErrorBottomSheetView extends StatelessWidget {
                   errorTitle,
                   style: AppTextStyle.s14_w600(
                     color: context.colors.textColor,
-                  ),
+                  ).copyWith(height: 1.5),
                   textAlign: TextAlign.center,
                 ),
               ),
             ],
-          )
-
+          ),
+          Gaps.vGap32
         ],
       ),
     );
