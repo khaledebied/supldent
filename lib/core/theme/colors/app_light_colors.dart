@@ -29,6 +29,7 @@ class AppLightColors extends AppColors {
   @override
   Color get greyWhite => Colors.grey.withOpacity(.2);
 
+
   @override
   Color get disableGray => const Color(0xFFCBCBCB);
 
