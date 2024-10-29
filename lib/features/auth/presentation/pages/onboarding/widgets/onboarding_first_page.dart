@@ -10,6 +10,7 @@ class OnboardingFirstPage extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          Gaps.vGap32,
           AnimationContainer(
             index: 1,
             vertical: false,

@@ -69,4 +69,13 @@ class Res {
   static const String loginBGHeader = "assets/images/loginBGHeader.png";
   static const String phone = "assets/icons/phone.svg";
   static const String lock = "assets/images/lock.svg";
+  static const String arrowBackSVG = "assets/icons/arrowBack.svg";
+  static const String email = "assets/icons/email.svg";
+  static const String iD = "assets/icons/ID.svg";
+  static const String money = "assets/icons/money.svg";
+  static const String politic = "assets/icons/politic.svg";
+  static const String toolTip = "assets/images/toolTip.png";
+  static const String nafathLogo = "assets/images/nafathLogo.png";
+  static const String nafathMobile = "assets/images/nafathMobile.png";
+  static const String whiteLogo = "assets/images/logoWhite.svg";
 }

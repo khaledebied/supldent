@@ -689,6 +689,96 @@ class S {
       args: [],
     );
   }
+
+  /// `Start your journey with`
+  String get startJourneyWith {
+    return Intl.message(
+      'Start your journey with',
+      name: 'startJourneyWith',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the mobile number`
+  String get enterPhoneNumber {
+    return Intl.message(
+      'Enter the mobile number',
+      name: 'enterPhoneNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `'registered in Absher'`
+  String get registeredInAbsher {
+    return Intl.message(
+      '\'registered in Absher\'',
+      name: 'registeredInAbsher',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start`
+  String get start {
+    return Intl.message(
+      'Start',
+      name: 'start',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter right Saudi mobile number`
+  String get phoneFormatError {
+    return Intl.message(
+      'Please enter right Saudi mobile number',
+      name: 'phoneFormatError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Login as a guest`
+  String get enterAsGuest {
+    return Intl.message(
+      'Login as a guest',
+      name: 'enterAsGuest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter OTP`
+  String get enterOtp {
+    return Intl.message(
+      'Enter OTP',
+      name: 'enterOtp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Which will be sent to the number:`
+  String get otpDesc {
+    return Intl.message(
+      'Which will be sent to the number:',
+      name: 'otpDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Resend code`
+  String get resendCode {
+    return Intl.message(
+      'Resend code',
+      name: 'resendCode',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

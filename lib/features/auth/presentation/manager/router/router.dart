@@ -6,5 +6,6 @@ var authRoute = [
   AdaptiveRoute(page: EnterPhoneRoute.page,),
   AdaptiveRoute(page: OnboardingRoute.page),
   AdaptiveRoute(page: OtpRoute.page),
-  // AdaptiveRoute(page: ForgetPassword.page),
+  AdaptiveRoute(page: RegisterRoute.page),
+  AdaptiveRoute(page: NafathRoute.page),
 ];

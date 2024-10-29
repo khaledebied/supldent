@@ -10,26 +10,26 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:auto_route/auto_route.dart' as _i13;
 import 'package:flutter/material.dart' as _i14;
-import 'package:flutter_tdd/features/auth/presentation/pages/active_account/active_account_imports.dart'
-    as _i1;
 import 'package:flutter_tdd/features/auth/presentation/pages/enter_phone/enter_phone_imports.dart'
-    as _i2;
+    as _i1;
 import 'package:flutter_tdd/features/auth/presentation/pages/forget_password/forget_password_imports.dart'
-    as _i3;
-import 'package:flutter_tdd/features/auth/presentation/pages/login/login_imports.dart'
-    as _i5;
+    as _i2;
+import 'package:flutter_tdd/features/auth/presentation/pages/nafath/nafath_imports.dart'
+    as _i4;
 import 'package:flutter_tdd/features/auth/presentation/pages/onboarding/onboarding_imports.dart'
-    as _i6;
+    as _i5;
 import 'package:flutter_tdd/features/auth/presentation/pages/otp/otp_imports.dart'
+    as _i6;
+import 'package:flutter_tdd/features/auth/presentation/pages/pin_code/pin_code_imports.dart'
     as _i7;
-import 'package:flutter_tdd/features/auth/presentation/pages/reset_password/reset_password_imports.dart'
+import 'package:flutter_tdd/features/auth/presentation/pages/register/register_imports.dart'
     as _i10;
 import 'package:flutter_tdd/features/auth/presentation/pages/splash/splash_imports.dart'
     as _i11;
 import 'package:flutter_tdd/features/general/presentation/pages/terms/terms_imports.dart'
     as _i12;
 import 'package:flutter_tdd/features/home/presentation/pages/home/home_imports.dart'
-    as _i4;
+    as _i3;
 import 'package:flutter_tdd/features/profile/presentation/pages/profile/profile_imports.dart'
     as _i8;
 import 'package:flutter_tdd/features/profile/presentation/pages/profile_details/profile_details_imports.dart'
@@ -40,54 +40,65 @@ abstract class $AppRouter extends _i13.RootStackRouter {
 
   @override
   final Map<String, _i13.PageFactory> pagesMap = {
-    ActiveAccount.name: (routeData) {
-      return _i13.AutoRoutePage<dynamic>(
-        routeData: routeData,
-        child: const _i1.ActiveAccount(),
-      );
-    },
     EnterPhoneRoute.name: (routeData) {
       return _i13.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: const _i2.EnterPhone(),
+        child: const _i1.EnterPhone(),
       );
     },
     ForgetPassword.name: (routeData) {
       return _i13.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: const _i3.ForgetPassword(),
+        child: const _i2.ForgetPassword(),
       );
     },
     HomeRoute.name: (routeData) {
       final args = routeData.argsAs<HomeRouteArgs>();
       return _i13.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: _i4.Home(
+        child: _i3.Home(
           key: args.key,
           index: args.index,
         ),
       );
     },
-    LoginRoute.name: (routeData) {
+    NafathRoute.name: (routeData) {
+      final args = routeData.argsAs<NafathRouteArgs>();
       return _i13.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: const _i5.Login(),
+        child: _i4.Nafath(
+          key: args.key,
+          phone: args.phone,
+          code: args.code,
+        ),
       );
     },
     OnboardingRoute.name: (routeData) {
       return _i13.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: const _i6.Onboarding(),
+        child: const _i5.Onboarding(),
       );
     },
     OtpRoute.name: (routeData) {
       final args = routeData.argsAs<OtpRouteArgs>();
       return _i13.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: _i7.Otp(
+        child: _i6.Otp(
           key: args.key,
           phone: args.phone,
           fromLogin: args.fromLogin,
+        ),
+      );
+    },
+    PinCodeRoute.name: (routeData) {
+      final args = routeData.argsAs<PinCodeRouteArgs>();
+      return _i13.AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: _i7.PinCode(
+          key: args.key,
+          fromLogin: args.fromLogin,
+          phone: args.phone,
+          isPolitician: args.isPolitician,
         ),
       );
     },
@@ -103,10 +114,14 @@ abstract class $AppRouter extends _i13.RootStackRouter {
         child: const _i9.ProfileDetails(),
       );
     },
-    ResetPassword.name: (routeData) {
+    RegisterRoute.name: (routeData) {
+      final args = routeData.argsAs<RegisterRouteArgs>();
       return _i13.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: const _i10.ResetPassword(),
+        child: _i10.Register(
+          key: args.key,
+          phone: args.phone,
+        ),
       );
     },
     Splash.name: (routeData) {
@@ -125,21 +140,7 @@ abstract class $AppRouter extends _i13.RootStackRouter {
 }
 
 /// generated route for
-/// [_i1.ActiveAccount]
-class ActiveAccount extends _i13.PageRouteInfo<void> {
-  const ActiveAccount({List<_i13.PageRouteInfo>? children})
-      : super(
-          ActiveAccount.name,
-          initialChildren: children,
-        );
-
-  static const String name = 'ActiveAccount';
-
-  static const _i13.PageInfo<void> page = _i13.PageInfo<void>(name);
-}
-
-/// generated route for
-/// [_i2.EnterPhone]
+/// [_i1.EnterPhone]
 class EnterPhoneRoute extends _i13.PageRouteInfo<void> {
   const EnterPhoneRoute({List<_i13.PageRouteInfo>? children})
       : super(
@@ -153,7 +154,7 @@ class EnterPhoneRoute extends _i13.PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [_i3.ForgetPassword]
+/// [_i2.ForgetPassword]
 class ForgetPassword extends _i13.PageRouteInfo<void> {
   const ForgetPassword({List<_i13.PageRouteInfo>? children})
       : super(
@@ -167,7 +168,7 @@ class ForgetPassword extends _i13.PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [_i4.Home]
+/// [_i3.Home]
 class HomeRoute extends _i13.PageRouteInfo<HomeRouteArgs> {
   HomeRoute({
     _i14.Key? key,
@@ -205,21 +206,50 @@ class HomeRouteArgs {
 }
 
 /// generated route for
-/// [_i5.Login]
-class LoginRoute extends _i13.PageRouteInfo<void> {
-  const LoginRoute({List<_i13.PageRouteInfo>? children})
-      : super(
-          LoginRoute.name,
+/// [_i4.Nafath]
+class NafathRoute extends _i13.PageRouteInfo<NafathRouteArgs> {
+  NafathRoute({
+    _i14.Key? key,
+    required String phone,
+    required String code,
+    List<_i13.PageRouteInfo>? children,
+  }) : super(
+          NafathRoute.name,
+          args: NafathRouteArgs(
+            key: key,
+            phone: phone,
+            code: code,
+          ),
           initialChildren: children,
         );
 
-  static const String name = 'LoginRoute';
+  static const String name = 'NafathRoute';
 
-  static const _i13.PageInfo<void> page = _i13.PageInfo<void>(name);
+  static const _i13.PageInfo<NafathRouteArgs> page =
+      _i13.PageInfo<NafathRouteArgs>(name);
+}
+
+class NafathRouteArgs {
+  const NafathRouteArgs({
+    this.key,
+    required this.phone,
+    required this.code,
+  });
+
+  final _i14.Key? key;
+
+  final String phone;
+
+  final String code;
+
+  @override
+  String toString() {
+    return 'NafathRouteArgs{key: $key, phone: $phone, code: $code}';
+  }
 }
 
 /// generated route for
-/// [_i6.Onboarding]
+/// [_i5.Onboarding]
 class OnboardingRoute extends _i13.PageRouteInfo<void> {
   const OnboardingRoute({List<_i13.PageRouteInfo>? children})
       : super(
@@ -233,7 +263,7 @@ class OnboardingRoute extends _i13.PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [_i7.Otp]
+/// [_i6.Otp]
 class OtpRoute extends _i13.PageRouteInfo<OtpRouteArgs> {
   OtpRoute({
     _i14.Key? key,
@@ -276,6 +306,54 @@ class OtpRouteArgs {
 }
 
 /// generated route for
+/// [_i7.PinCode]
+class PinCodeRoute extends _i13.PageRouteInfo<PinCodeRouteArgs> {
+  PinCodeRoute({
+    _i14.Key? key,
+    required bool fromLogin,
+    required String phone,
+    required bool isPolitician,
+    List<_i13.PageRouteInfo>? children,
+  }) : super(
+          PinCodeRoute.name,
+          args: PinCodeRouteArgs(
+            key: key,
+            fromLogin: fromLogin,
+            phone: phone,
+            isPolitician: isPolitician,
+          ),
+          initialChildren: children,
+        );
+
+  static const String name = 'PinCodeRoute';
+
+  static const _i13.PageInfo<PinCodeRouteArgs> page =
+      _i13.PageInfo<PinCodeRouteArgs>(name);
+}
+
+class PinCodeRouteArgs {
+  const PinCodeRouteArgs({
+    this.key,
+    required this.fromLogin,
+    required this.phone,
+    required this.isPolitician,
+  });
+
+  final _i14.Key? key;
+
+  final bool fromLogin;
+
+  final String phone;
+
+  final bool isPolitician;
+
+  @override
+  String toString() {
+    return 'PinCodeRouteArgs{key: $key, fromLogin: $fromLogin, phone: $phone, isPolitician: $isPolitician}';
+  }
+}
+
+/// generated route for
 /// [_i8.Profile]
 class ProfileRoute extends _i13.PageRouteInfo<void> {
   const ProfileRoute({List<_i13.PageRouteInfo>? children})
@@ -304,17 +382,41 @@ class ProfileDetailsRoute extends _i13.PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [_i10.ResetPassword]
-class ResetPassword extends _i13.PageRouteInfo<void> {
-  const ResetPassword({List<_i13.PageRouteInfo>? children})
-      : super(
-          ResetPassword.name,
+/// [_i10.Register]
+class RegisterRoute extends _i13.PageRouteInfo<RegisterRouteArgs> {
+  RegisterRoute({
+    _i14.Key? key,
+    required String phone,
+    List<_i13.PageRouteInfo>? children,
+  }) : super(
+          RegisterRoute.name,
+          args: RegisterRouteArgs(
+            key: key,
+            phone: phone,
+          ),
           initialChildren: children,
         );
 
-  static const String name = 'ResetPassword';
+  static const String name = 'RegisterRoute';
 
-  static const _i13.PageInfo<void> page = _i13.PageInfo<void>(name);
+  static const _i13.PageInfo<RegisterRouteArgs> page =
+      _i13.PageInfo<RegisterRouteArgs>(name);
+}
+
+class RegisterRouteArgs {
+  const RegisterRouteArgs({
+    this.key,
+    required this.phone,
+  });
+
+  final _i14.Key? key;
+
+  final String phone;
+
+  @override
+  String toString() {
+    return 'RegisterRouteArgs{key: $key, phone: $phone}';
+  }
 }
 
 /// generated route for

@@ -6,6 +6,7 @@ import 'package:flutter_tdd/core/helpers/validator.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 
 import '../../../../../../core/constants/gaps.dart';
+import '../../../../../../core/localization/translate.dart';
 import '../../../../../../core/theme/text/app_text_style.dart';
 import '../../../../../../core/widgets/GenericTextField.dart';
 import '../../../../../../res.dart';

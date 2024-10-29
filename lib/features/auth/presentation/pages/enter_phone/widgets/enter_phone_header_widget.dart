@@ -7,7 +7,7 @@ class EnterPhoneHeaderWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text("ابدأ رحلتك مع ",
+        Text(Translate.of(context).startJourneyWith,
             style: AppTextStyle.s26_w700(color: context.colors.primary),
             textAlign: TextAlign.center),
         Gaps.vGap20,

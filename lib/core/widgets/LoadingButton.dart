@@ -43,27 +43,31 @@ class LoadingButton extends StatelessWidget {
     Color border = color ??context.colors.primary;
     return Column(
       children: [
-        CustomButtonAnimation(
-          key: btnKey,
-          onTap: onTap,
-          width: width ?? MediaQuery.of(context).size.width,
-          minWidth: 45,
-          height: height??48.h,
-          color: color ?? context.colors.primary,
-          borderRadius: borderRadius ?? 20,
-          borderSide: BorderSide(color: borderColor ?? border, width: 1),
-          loader: Container(
-            padding: const EdgeInsets.all(10),
-            child: const SpinKitRotatingCircle(
-              color: Colors.white,
-              size: 20,
+        Container(
+          margin: margin ?? const EdgeInsets.symmetric(horizontal: 20),
+          child: CustomButtonAnimation(
+
+            key: btnKey,
+            onTap: onTap,
+            width: width ?? MediaQuery.of(context).size.width,
+            minWidth: 45,
+            height: height??48.h,
+            color: color ?? context.colors.primary,
+            borderRadius: borderRadius ?? 20,
+            borderSide: BorderSide(color: borderColor ?? border, width: 1),
+            loader: Container(
+              padding: const EdgeInsets.all(10),
+              child: const SpinKitRotatingCircle(
+                color: Colors.white,
+                size: 20,
+              ),
             ),
-          ),
-          child: Text(
-             title,
-            style: AppTextStyle.s20_w600(color: textColor ?? Colors.white).copyWith(
-              fontFamily: fontFamily,
-              fontWeight: fontWeight,
+            child: Text(
+               title,
+              style: AppTextStyle.s20_w600(color: textColor ?? Colors.white).copyWith(
+                fontFamily: fontFamily,
+                fontWeight: fontWeight,
+              ),
             ),
           ),
         ),

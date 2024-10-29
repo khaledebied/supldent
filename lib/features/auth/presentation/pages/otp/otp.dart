@@ -13,32 +13,32 @@ class Otp extends StatefulWidget {
 
 class _OtpState extends State<Otp> {
   OtpController controller = OtpController();
+
   @override
   Widget build(BuildContext context) {
     return AuthScaffoldWidget(
         child: ListView(
       children: [
-        IconButton(
-            alignment: AlignmentDirectional.topStart,
-            onPressed: () {
-              AutoRouter.of(context).push(const EnterPhoneRoute());
-            },
-            icon:
-                Icon(Icons.arrow_back, size: 30, color: context.colors.primary)),
+        CustomBackButtonWidget(
+            onTap: () => AutoRouter.of(context).push(const EnterPhoneRoute())),
         Gaps.vGap50,
         OtpHeaderWidget(phone: widget.phone),
         Gaps.vGap32,
-        OtpPinFields(controller: controller),
-        Gaps.vGap32,
-        GestureDetector(
-          onTap: () {},
-          child: Text(
-            "أرسل الكود",
-            textAlign: TextAlign.center,
-            style: AppTextStyle.s13_w500(color: context.colors.secondary),
-          ),
-        )
-
+        CustomOtpWidget(
+          otpCodeInput: controller.otpCodeInput,
+          phoneNumber: widget.phone,
+          lockOtpCodeReason: "",
+          otpCountDown: 10,
+          onOtpComplete: (pin) {
+            Future.delayed(const Duration(seconds: 2), () {
+              AutoRouter.of(context).push( RegisterRoute(
+                phone: widget.phone,
+              ));
+            });
+          },
+          sendOtp: () {},
+          otpError: "",
+        ),
       ],
     ));
   }

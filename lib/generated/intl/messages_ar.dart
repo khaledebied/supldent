@@ -38,6 +38,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmValidation": MessageLookupByLibrary.simpleMessage(
             "من فضلك ادخل كلمة المرورمتطابق"),
         "done": MessageLookupByLibrary.simpleMessage("تم"),
+        "enterAsGuest": MessageLookupByLibrary.simpleMessage("دخول كضيف"),
+        "enterOtp": MessageLookupByLibrary.simpleMessage("أدخل رمز التحقق"),
+        "enterPhoneNumber":
+            MessageLookupByLibrary.simpleMessage("ادخل رقم الجوال"),
         "error_BadRequest_Error":
             MessageLookupByLibrary.simpleMessage("طلب غير صالح"),
         "error_NotFound_Error":
@@ -100,11 +104,17 @@ class MessageLookup extends MessageLookupByLibrary {
         "noResults": MessageLookupByLibrary.simpleMessage("لا يوجد نتائج"),
         "no_internet_connection":
             MessageLookupByLibrary.simpleMessage("لا يوجد اتصال بالانترنت"),
+        "otpDesc": MessageLookupByLibrary.simpleMessage("المرسل على الرقم :"),
         "passValidation": MessageLookupByLibrary.simpleMessage(
             "من فضلك ادخل على الاقل 6 حروف او ارقام"),
+        "phoneFormatError": MessageLookupByLibrary.simpleMessage(
+            "من فضلك ادخل رقم جوال سعودي صحيح"),
         "phoneValidation":
             MessageLookupByLibrary.simpleMessage("من فضلك ادخل الجوال صحيحا"),
         "pick": MessageLookupByLibrary.simpleMessage("اختيار"),
+        "registeredInAbsher":
+            MessageLookupByLibrary.simpleMessage("مسجل في أبشر"),
+        "resendCode": MessageLookupByLibrary.simpleMessage("أرسل الكود"),
         "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
         "rootDeviceError": MessageLookupByLibrary.simpleMessage(
             "لا يمكن استخدام التطبيق على الأجهزة التي تم عمل روت لها أو كسر حمايتها (Jailbreak)، يرجى تثبيت التطبيق على نظام تشغيل الهاتف الأصلي"),
@@ -117,7 +127,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "skip": MessageLookupByLibrary.simpleMessage("تخطي"),
         "something_went_wrong":
             MessageLookupByLibrary.simpleMessage("حدث خطأ ما"),
+        "start": MessageLookupByLibrary.simpleMessage("ابدأ"),
         "startJourney": MessageLookupByLibrary.simpleMessage("ابدأ رحلتك"),
+        "startJourneyWith":
+            MessageLookupByLibrary.simpleMessage("ابدأ رحلتك مع"),
         "tryAgain": MessageLookupByLibrary.simpleMessage("حاول مجددا"),
         "update": MessageLookupByLibrary.simpleMessage("تحديث"),
         "vpnConnection": MessageLookupByLibrary.simpleMessage(

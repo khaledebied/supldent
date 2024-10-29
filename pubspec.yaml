@@ -105,6 +105,8 @@ dependencies:
   blur: ^3.1.0
   package_info_plus:
   firebase_remote_config:
+  sms_autofill: ^2.3.1
+  dropdown_button2:
 
 
 dependency_overrides:

@@ -132,6 +132,9 @@ class AppTextStyle extends TextStyle {
   // ignore: non_constant_identifier_names
   const AppTextStyle.s32_w700({required Color color})
       : super(color: color, fontSize: 32, fontWeight: FontWeight.w700, height: fontHeight,);
+// ignore: non_constant_identifier_names
+  const AppTextStyle.s45_w700({required Color color})
+      : super(color: color, fontSize: 45, fontWeight: FontWeight.w700, height: fontHeight,);
 
   const AppTextStyle.h1({required Color color})
       : super(color: color, fontSize: 40, fontWeight: FontWeight.w600, height: fontHeight,);

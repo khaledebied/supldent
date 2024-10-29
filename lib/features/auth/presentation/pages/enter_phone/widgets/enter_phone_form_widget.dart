@@ -27,7 +27,7 @@ class EnterPhoneFormWidget extends StatelessWidget {
           ],
           suffixIcon: Padding(
             padding: const EdgeInsetsDirectional.only(
-                end: 10, top: 18, start: 8),
+                end: 10, top: 17, start: 8),
             child: Text(
               "966+",
               style: AppTextStyle.s14_w800(

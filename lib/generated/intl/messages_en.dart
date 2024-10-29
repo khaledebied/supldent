@@ -38,6 +38,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmValidation": MessageLookupByLibrary.simpleMessage(
             "Please enter the password identical"),
         "done": MessageLookupByLibrary.simpleMessage("Done"),
+        "enterAsGuest":
+            MessageLookupByLibrary.simpleMessage("Login as a guest"),
+        "enterOtp": MessageLookupByLibrary.simpleMessage("Enter OTP"),
+        "enterPhoneNumber":
+            MessageLookupByLibrary.simpleMessage("Enter the mobile number"),
         "error_BadRequest_Error":
             MessageLookupByLibrary.simpleMessage("BAD REQUEST"),
         "error_NotFound_Error":
@@ -102,11 +107,18 @@ class MessageLookup extends MessageLookupByLibrary {
         "noResults": MessageLookupByLibrary.simpleMessage("No Results"),
         "no_internet_connection":
             MessageLookupByLibrary.simpleMessage("No internet connection"),
+        "otpDesc": MessageLookupByLibrary.simpleMessage(
+            "Which will be sent to the number:"),
         "passValidation": MessageLookupByLibrary.simpleMessage(
             "Should have Upper and Lower case, numbers and special characters"),
+        "phoneFormatError": MessageLookupByLibrary.simpleMessage(
+            "Please enter right Saudi mobile number"),
         "phoneValidation": MessageLookupByLibrary.simpleMessage(
             "Please enter a valid mobile phone"),
         "pick": MessageLookupByLibrary.simpleMessage("Pick"),
+        "registeredInAbsher":
+            MessageLookupByLibrary.simpleMessage("\'registered in Absher\'"),
+        "resendCode": MessageLookupByLibrary.simpleMessage("Resend code"),
         "retry": MessageLookupByLibrary.simpleMessage("Retry"),
         "rootDeviceError": MessageLookupByLibrary.simpleMessage(
             "The app cannot be used on rooted or jailbreak devices, Please install the app on the original phone OS."),
@@ -119,8 +131,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "skip": MessageLookupByLibrary.simpleMessage("Skip"),
         "something_went_wrong":
             MessageLookupByLibrary.simpleMessage("Something went wrong"),
+        "start": MessageLookupByLibrary.simpleMessage("Start"),
         "startJourney":
             MessageLookupByLibrary.simpleMessage("Start your journey"),
+        "startJourneyWith":
+            MessageLookupByLibrary.simpleMessage("Start your journey with"),
         "tryAgain": MessageLookupByLibrary.simpleMessage("TRY AGAIN"),
         "update": MessageLookupByLibrary.simpleMessage("Update"),
         "vpnConnection": MessageLookupByLibrary.simpleMessage(

@@ -32,9 +32,9 @@ class OnboardingFooterButtonsWidget extends StatelessWidget {
             Gaps.hGap10,
             Transform.flip(
               flipX: lang == 'en'
-                  ? true
-                  : false,
-              child: Image.asset(Res.arrowBack,width: 16.w,height: 16.w,),
+                  ? false
+                  : true,
+              child: SvgPicture.asset(Res.arrowBackSVG, width: 16.r, height: 16.r, color: context.colors.white),
             ),
           ],
         ),

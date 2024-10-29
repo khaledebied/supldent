@@ -24,18 +24,18 @@ class _EnterPhoneState extends State<EnterPhone> {
           children: [
             const EnterPhoneHeaderWidget(),
             Gaps.vGap50,
-            const CustomFieldHeaderText(title: "أدخل رقم الجوال"),
+             CustomFieldHeaderText(title: Translate.of(context).enterPhoneNumber),
             EnterPhoneFormWidget(controller: controller),
             Gaps.vGap20,
             LoadingButton(
-                title: "ابدأ",
+                title: Translate.of(context).start,
                 btnKey: controller.btnKey,
                 onTap: () => controller.onEnterPhone(context)),
             Gaps.vGap20,
             GestureDetector(
               onTap: () {},
               child: Text(
-                "دخول كضيف",
+                Translate.of(context).enterAsGuest,
                 textAlign: TextAlign.center,
                 style: AppTextStyle.s13_w500(color: context.colors.secondary),
               ),

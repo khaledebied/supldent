@@ -50,4 +50,5 @@ abstract class AppColors {
   Color get subTextGreyColor;
 
   Color get dangerColor;
+  Color get tealColor;
 }

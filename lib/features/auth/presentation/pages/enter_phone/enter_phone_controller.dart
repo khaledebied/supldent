@@ -4,9 +4,6 @@ class EnterPhoneController {
   final TextEditingController phoneController = TextEditingController();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final GlobalKey<CustomButtonState> btnKey = GlobalKey<CustomButtonState>();
-  final FocusNode phoneFocusNode = FocusNode();
-  final FocusNode submitFocusNode = FocusNode();
-  final FocusNode nextFocusNode = FocusNode();
 
   Future<void> onEnterPhone(BuildContext context) async {
     if (formKey.currentState!.validate()) {

@@ -5,7 +5,8 @@ import '../../res.dart';
 
 class AuthScaffoldWidget extends StatelessWidget {
   final Widget child;
-  const AuthScaffoldWidget({super.key, required this.child});
+  final bool? showLoginBGHeader;
+  const AuthScaffoldWidget({super.key, required this.child,  this.showLoginBGHeader=true});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +21,7 @@ class AuthScaffoldWidget extends StatelessWidget {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                Positioned(
+                if(showLoginBGHeader==true)Positioned(
                   top: 0,
                   right: 0,
                   child: Image.asset(Res.loginBGHeader, scale: 2),

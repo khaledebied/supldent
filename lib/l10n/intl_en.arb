@@ -63,7 +63,17 @@
     "internetError": "No internet connection... Connect to the internet and try again.",
     "update": "Update",
      "newUpdate": "New update available",
-     "newUpdateDesc": "Update the app and enjoy a better and faster experience."
+     "newUpdateDesc": "Update the app and enjoy a better and faster experience.",
+     "startJourneyWith": "Start your journey with",
+     "enterPhoneNumber":"Enter the mobile number",
+     "registeredInAbsher":"'registered in Absher'",
+     "start": "Start",
+     "phoneFormatError":"Please enter right Saudi mobile number",
+     "enterAsGuest": "Login as a guest",
+     "enterOtp": "Enter OTP",
+     "otpDesc": "sent to the number:",
+     "resendCode":"Resend code"
+
 
 
 

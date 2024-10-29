@@ -17,8 +17,8 @@ final int index;
         child: Row(
           children: [
             Container(
-                width: 58.r,
-                height: 58.r,
+                width: 55.r,
+                height: 55.r,
                 padding: EdgeInsets.all(5.r),
                 margin: EdgeInsetsDirectional.only(end: 10.w),
                 decoration: BoxDecoration(
@@ -28,7 +28,7 @@ final int index;
             Gaps.hGap8,
             Expanded(
               child: Text(title,
-                  style: AppTextStyle.s18_w700(color: context.colors.primary).copyWith(
+                  style: AppTextStyle.s16_w700(color: context.colors.primary).copyWith(
                     height: 1.5,
                   )),
             ),

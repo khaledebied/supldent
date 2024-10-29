@@ -46,4 +46,6 @@ class AppLightColors extends AppColors {
 
   @override
   Color get dangerColor => const Color(0xFFE04141);
+  @override
+  Color get tealColor => const Color(0xFF319795);
 }

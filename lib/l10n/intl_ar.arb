@@ -63,7 +63,16 @@
     "internetError": "لا يوجد اتصال بالانترنت... الرجاء الاتصال بالانترنت والمحاولة مرة أخرى.",
     "update": "تحديث",
     "newUpdate": "تحديث جديد متاح",
-    "newUpdateDesc": "حدّث التطبيق واستمتع بتجربة أفضل و أسرع"
+    "newUpdateDesc": "حدّث التطبيق واستمتع بتجربة أفضل و أسرع",
+    "startJourneyWith": "ابدأ رحلتك مع",
+    "enterPhoneNumber":"ادخل رقم الجوال",
+    "registeredInAbsher":"مسجل في أبشر",
+    "start": "ابدأ",
+    "phoneFormatError":"من فضلك ادخل رقم جوال سعودي صحيح",
+    "enterAsGuest": "دخول كضيف",
+     "enterOtp": "أدخل رمز التحقق",
+     "otpDesc": "المرسل على الرقم :",
+     "resendCode":"أرسل الكود"
 
 
 
