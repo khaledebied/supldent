@@ -1,6 +1,8 @@
-part of'profile_details_widgets_imports.dart';
+part of 'profile_details_widgets_imports.dart';
+
 class ChangePassWidget extends StatelessWidget {
-  const ChangePassWidget({super.key});
+  final ProfileDetailsController controller;
+  const ChangePassWidget({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -14,10 +16,16 @@ class ChangePassWidget extends StatelessWidget {
                 "تغيير الرمز السري",
                 style: AppTextStyle.s12_w500(color: context.colors.textGreyColor),
               ),
-              Image.asset(
-                Res.editIcon,
-                width: 16,
-                height: 16,
+              InkWell(
+                onTap: () => AppBottomSheets.showBasicSheet(
+                  context: context,
+                  child: ChangePassSheetWidget(controller: controller),
+                ),
+                child: Image.asset(
+                  Res.editIcon,
+                  width: 16,
+                  height: 16,
+                ),
               ),
             ],
           ),

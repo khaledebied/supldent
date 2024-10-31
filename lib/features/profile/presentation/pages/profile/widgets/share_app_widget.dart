@@ -1,4 +1,5 @@
-part of'profile_widgets_imports.dart';
+part of 'profile_widgets_imports.dart';
+
 class ShareAppWidget extends StatelessWidget {
   const ShareAppWidget({super.key});
 
@@ -7,7 +8,15 @@ class ShareAppWidget extends StatelessWidget {
     return CustomCardWidget(
       icon: Res.shareAppIcon,
       text: "شارك التطبيق",
-      onTap: () {},
+      onTap: () {
+        if (Platform.isAndroid) {
+          Share.share("""
+                                  هل تريد طريقة سهلة لإدارة احتياجاتك المالية؟ MONEYMOON هو التطبيق المناسب لك. قم بتنزيله اليوم: https://onelink.to/agez3k""");
+        } else {
+          Share.share("""
+                                  هل تريد طريقة سهلة لإدارة احتياجاتك المالية؟ MONEYMOON  هو التطبيق المناسب لك. قم بتنزيله اليوم:  https://onelink.to/agez3k""");
+        }
+      },
     );
   }
 }

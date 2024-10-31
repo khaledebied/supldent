@@ -15,10 +15,16 @@ class ChangeEmailWidget extends StatelessWidget {
                 "البريد الإلكتروني",
                 style: AppTextStyle.s12_w500(color: context.colors.textGreyColor),
               ),
-              Image.asset(
-                Res.editIcon,
-                width: 16,
-                height: 16,
+              InkWell(
+                onTap: () => AppBottomSheets.showBasicSheet(
+                  child: const ChangeEmailSheetWidget(),
+                  context: context,
+                ),
+                child: Image.asset(
+                  Res.editIcon,
+                  width: 16,
+                  height: 16,
+                ),
               ),
             ],
           ),

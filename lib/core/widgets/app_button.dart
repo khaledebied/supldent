@@ -26,7 +26,7 @@ class AppTextButton extends StatelessWidget {
       : _appTextButton = appTextButton,
         _textColor = txtColor,
         _bgColor = bgColor,
-        maxHeight = maxHeight ?? 52,
+        maxHeight = maxHeight ?? 55,
         _textSize = textSize;
 
   final _AppTextButton _appTextButton;
@@ -222,7 +222,7 @@ class AppTextButton extends StatelessWidget {
                           if (enabled) {
                             return AppColors.of(context).primary;
                           } else {
-                            return AppColors.of(context).blackOpacity;
+                            return AppColors.of(context).disableButton;
                           }
                         },
                       ),
@@ -233,7 +233,7 @@ class AppTextButton extends StatelessWidget {
                   style: AppTextStyle.s16_w500(
                     color: (enabled
                         ? AppColors.fixedColors.white
-                        : AppColors.fixedColors.blackOpacity),
+                        : AppColors.fixedColors.white),
                   ),
                 ),
               ),

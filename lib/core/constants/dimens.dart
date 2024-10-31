@@ -54,4 +54,10 @@ class Dimens {
 
   static const BorderRadius sheetBorderRadius = BorderRadius.vertical(top: Radius.circular(20));
   static const BorderRadius borderRadius5PX = BorderRadius.all(Radius.circular(10));
+  static const BorderRadius borderRadius10PX = BorderRadius.all(Radius.circular(10));
+  static const BorderRadius borderRadius15PX = BorderRadius.all(Radius.circular(15));
+  static const BorderRadius borderRadius25PX = BorderRadius.all(Radius.circular(25));
+
+  static EdgeInsets listViewPadding = const EdgeInsets.symmetric(horizontal: 16, vertical: 10).w;
+
 }

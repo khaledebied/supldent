@@ -105,6 +105,8 @@ dependencies:
   blur: ^3.1.0
   package_info_plus:
   firebase_remote_config:
+  share_plus: ^10.1.1
+  easy_image_viewer: ^1.5.1
 
 
 dependency_overrides:

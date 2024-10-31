@@ -69,4 +69,17 @@ class Res {
   static const String loginBGHeader = "assets/images/loginBGHeader.png";
   static const String phone = "assets/icons/phone.svg";
   static const String lock = "assets/images/lock.svg";
+  static const String noBankAccount = "assets/images/no_bank_accounts.png";
+  static const String bankOneIcon = "assets/icons/bank_one_icon.png";
+  static const String bankTwoIcon = "assets/icons/bank_two_icon.png";
+  static const String deleteBankIcon = "assets/icons/delete_bank_icon.svg";
+  static const String ahlyBank = "assets/images/ahly_bank.png";
+  static const String otpFooter = "assets/images/otp_footer.png";
+  static const String otpHeader = "assets/images/otp_header.png";
+  static const String billIcon = "assets/icons/bill_icon.png";
+  static const String clearIcon = "assets/icons/clear_icon.png";
+  static const String dataIcon = "assets/icons/data_icon.png";
+  static const String nationalIdIcon = "assets/icons/national_id_icon.png";
+  static const String phoneIcon = "assets/icons/phone_icon.png";
+  static const String certificate = "assets/images/Certificate.png";
 }

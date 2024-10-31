@@ -42,12 +42,18 @@ abstract class AppColors {
   Color get background;
 
   Color get disableGray;
+
   Color get textColor;
 
+  Color get profileTextColor;
 
   Color get textGreyColor;
 
   Color get subTextGreyColor;
 
   Color get dangerColor;
+
+  Color get disableButton;
+
+  Color get answerColor;
 }
