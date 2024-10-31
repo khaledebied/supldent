@@ -2,12 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_tdd/core/bloc/generic_cubit/generic_cubit.dart';
-
 import 'package:flutter_tdd/core/localization/translate.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
-
 import 'package:pinput/pinput.dart';
 import 'package:sms_autofill/sms_autofill.dart';
+
 import '../../../../../core/constants/gaps.dart';
 import '../../../../../core/theme/text/app_text_style.dart';
 import 'countdown_timer/countdown_timer.dart';
@@ -56,34 +55,37 @@ class _CustomOtpWidgetState extends State<CustomOtpWidget> {
         var countdown = state.data;
         return Column(
           children: [
-            Pinput(
-              controller: widget.otpCodeInput,
-              androidSmsAutofillMethod:
-                  AndroidSmsAutofillMethod.smsUserConsentApi,
-              listenForMultipleSmsOnAndroid: true,
-              autofillHints: const [
-                AutofillHints.oneTimeCode,
-              ],
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-                // Allows only digits (0-9)
-                FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
-                // Restrict input to English digits
-              ],
-              defaultPinTheme: PinTheme(
-                width: 53,
-                height: 60,
-                textStyle:
-                    AppTextStyle.s20_w600(color: context.colors.textColor),
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.white),
-                  borderRadius: BorderRadius.circular(10),
-                  color: Colors.white,
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: Pinput(
+                controller: widget.otpCodeInput,
+                androidSmsAutofillMethod:
+                    AndroidSmsAutofillMethod.smsUserConsentApi,
+                listenForMultipleSmsOnAndroid: true,
+                autofillHints: const [
+                  AutofillHints.oneTimeCode,
+                ],
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                  // Allows only digits (0-9)
+                  FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                  // Restrict input to English digits
+                ],
+                defaultPinTheme: PinTheme(
+                  width: 53,
+                  height: 60,
+                  textStyle:
+                      AppTextStyle.s20_w600(color: context.colors.textColor),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.white),
+                    borderRadius: BorderRadius.circular(10),
+                    color: Colors.white,
+                  ),
                 ),
+                enabled: true,
+                onChanged: (pin) {},
+                onCompleted: (pin) => widget.onOtpComplete(pin),
               ),
-              enabled: true,
-              onChanged: (pin) {},
-              onCompleted: (pin) => widget.onOtpComplete(pin),
             ),
             if(countdown != 0)Gaps.vGap32,
             if(countdown != 0)Text(

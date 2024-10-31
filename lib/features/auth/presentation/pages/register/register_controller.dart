@@ -35,6 +35,7 @@ class RegisterController {
         AutoRouter.of(context).push(NafathRoute(
           phone: phone??"",
           code: "80",
+          isPolitician: selectedPoliticalType?.value == "yes"?true:false,
         ));
       });
     }

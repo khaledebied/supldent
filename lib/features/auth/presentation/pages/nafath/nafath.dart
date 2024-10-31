@@ -4,7 +4,8 @@ part of 'nafath_imports.dart';
 class Nafath extends StatefulWidget {
   final String phone;
   final String code;
-  const Nafath({super.key, required this.phone, required this.code});
+  final bool isPolitician;
+  const Nafath({super.key, required this.phone, required this.code, required this.isPolitician});
 
   @override
   State<Nafath> createState() => _NafathState();
@@ -29,10 +30,10 @@ class _NafathState extends State<Nafath> {
                     Gaps.vGap(80),
                     InkWell(
                         onTap: () {
-                          Navigator.of(context).push( MaterialPageRoute(builder: (context) => PinCode(
-                            fromLogin: false,
+                          Navigator.of(context).push( MaterialPageRoute(builder: (context) => PinCodeRegister(
                             phone: widget.phone,
-                            isPolitician: false,
+                            isPolitician: widget.isPolitician,
+                            fromRegister: true
                           )));
                         },
                         child: const NafathHeaderImage()),

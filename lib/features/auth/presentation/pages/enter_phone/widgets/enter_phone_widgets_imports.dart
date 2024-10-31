@@ -12,5 +12,5 @@ import '../../../../../../core/widgets/GenericTextField.dart';
 import '../../../../../../res.dart';
 import '../enter_phone_imports.dart';
 
-part 'enter_phone_header_widget.dart';
 part 'enter_phone_form_widget.dart';
+part 'enter_phone_header_widget.dart';

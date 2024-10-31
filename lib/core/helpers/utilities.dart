@@ -13,8 +13,6 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../env/app_env_type.dart';
 import '../bloc/device_cubit/device_cubit.dart';
-import 'di.dart';
-import 'global_context.dart';
 
 @lazySingleton
 class Utilities {

@@ -9,6 +9,7 @@ import 'package:flutter_tdd/core/localization/translate.dart';
 import 'package:flutter_tdd/core/routes/router_imports.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/widgets/app_button.dart';
+import 'package:flutter_tdd/core/widgets/bottom_sheet_views/success_bottom_sheet_view.dart';
 import 'package:get_it/get_it.dart';
 
 import '../../../res.dart';
@@ -48,6 +49,31 @@ abstract class AppBottomSheets {
             borderRadius: Dimens.sheetBorderRadius),
         builder: (context) {
           return ErrorBottomSheetView(errorTitle: errorTitle);
+        }).then((value) {
+      if (onDismiss != null) {
+        SchedulerBinding.instance.addPostFrameCallback((_) {
+          onDismiss;
+        });
+      }
+      return null;
+    });
+  }
+  static Future<T?> showSuccessBottomSheet<T>({
+    required BuildContext context,
+    required String message,
+    bool isDismissible = false,
+    Function()? onDismiss,
+  }) {
+    return showModalBottomSheet<T>(
+        context: context,
+        backgroundColor: Colors.transparent,
+        isDismissible: isDismissible,
+        isScrollControlled: false,
+        enableDrag: false,
+        shape: const RoundedRectangleBorder(
+            borderRadius: Dimens.sheetBorderRadius),
+        builder: (context) {
+          return SuccessBottomSheetView(message: message);
         }).then((value) {
       if (onDismiss != null) {
         SchedulerBinding.instance.addPostFrameCallback((_) {

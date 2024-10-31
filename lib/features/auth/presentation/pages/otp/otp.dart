@@ -30,11 +30,17 @@ class _OtpState extends State<Otp> {
           lockOtpCodeReason: "",
           otpCountDown: 10,
           onOtpComplete: (pin) {
-            Future.delayed(const Duration(seconds: 2), () {
-              AutoRouter.of(context).push( RegisterRoute(
-                phone: widget.phone,
-              ));
-            });
+            if(widget.fromLogin){
+              /// route for pin login
+
+            }else{
+              Future.delayed(const Duration(seconds: 2), () {
+                AutoRouter.of(context).push( RegisterRoute(
+                  phone: widget.phone,
+                ));
+              });
+            }
+
           },
           sendOtp: () {},
           otpError: "",

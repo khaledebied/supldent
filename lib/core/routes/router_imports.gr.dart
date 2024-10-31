@@ -20,7 +20,7 @@ import 'package:flutter_tdd/features/auth/presentation/pages/onboarding/onboardi
     as _i5;
 import 'package:flutter_tdd/features/auth/presentation/pages/otp/otp_imports.dart'
     as _i6;
-import 'package:flutter_tdd/features/auth/presentation/pages/pin_code/pin_code_imports.dart'
+import 'package:flutter_tdd/features/auth/presentation/pages/pin_code_register/pin_code_register_imports.dart'
     as _i7;
 import 'package:flutter_tdd/features/auth/presentation/pages/register/register_imports.dart'
     as _i10;
@@ -46,10 +46,14 @@ abstract class $AppRouter extends _i13.RootStackRouter {
         child: const _i1.EnterPhone(),
       );
     },
-    ForgetPassword.name: (routeData) {
+    ForgetPasswordRoute.name: (routeData) {
+      final args = routeData.argsAs<ForgetPasswordRouteArgs>();
       return _i13.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: const _i2.ForgetPassword(),
+        child: _i2.ForgetPassword(
+          key: args.key,
+          phone: args.phone,
+        ),
       );
     },
     HomeRoute.name: (routeData) {
@@ -70,6 +74,7 @@ abstract class $AppRouter extends _i13.RootStackRouter {
           key: args.key,
           phone: args.phone,
           code: args.code,
+          isPolitician: args.isPolitician,
         ),
       );
     },
@@ -90,15 +95,15 @@ abstract class $AppRouter extends _i13.RootStackRouter {
         ),
       );
     },
-    PinCodeRoute.name: (routeData) {
-      final args = routeData.argsAs<PinCodeRouteArgs>();
+    PinCodeRegisterRoute.name: (routeData) {
+      final args = routeData.argsAs<PinCodeRegisterRouteArgs>();
       return _i13.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: _i7.PinCode(
+        child: _i7.PinCodeRegister(
           key: args.key,
-          fromLogin: args.fromLogin,
           phone: args.phone,
           isPolitician: args.isPolitician,
+          fromRegister: args.fromRegister,
         ),
       );
     },
@@ -155,16 +160,40 @@ class EnterPhoneRoute extends _i13.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i2.ForgetPassword]
-class ForgetPassword extends _i13.PageRouteInfo<void> {
-  const ForgetPassword({List<_i13.PageRouteInfo>? children})
-      : super(
-          ForgetPassword.name,
+class ForgetPasswordRoute extends _i13.PageRouteInfo<ForgetPasswordRouteArgs> {
+  ForgetPasswordRoute({
+    _i14.Key? key,
+    required String phone,
+    List<_i13.PageRouteInfo>? children,
+  }) : super(
+          ForgetPasswordRoute.name,
+          args: ForgetPasswordRouteArgs(
+            key: key,
+            phone: phone,
+          ),
           initialChildren: children,
         );
 
-  static const String name = 'ForgetPassword';
+  static const String name = 'ForgetPasswordRoute';
 
-  static const _i13.PageInfo<void> page = _i13.PageInfo<void>(name);
+  static const _i13.PageInfo<ForgetPasswordRouteArgs> page =
+      _i13.PageInfo<ForgetPasswordRouteArgs>(name);
+}
+
+class ForgetPasswordRouteArgs {
+  const ForgetPasswordRouteArgs({
+    this.key,
+    required this.phone,
+  });
+
+  final _i14.Key? key;
+
+  final String phone;
+
+  @override
+  String toString() {
+    return 'ForgetPasswordRouteArgs{key: $key, phone: $phone}';
+  }
 }
 
 /// generated route for
@@ -212,6 +241,7 @@ class NafathRoute extends _i13.PageRouteInfo<NafathRouteArgs> {
     _i14.Key? key,
     required String phone,
     required String code,
+    required bool isPolitician,
     List<_i13.PageRouteInfo>? children,
   }) : super(
           NafathRoute.name,
@@ -219,6 +249,7 @@ class NafathRoute extends _i13.PageRouteInfo<NafathRouteArgs> {
             key: key,
             phone: phone,
             code: code,
+            isPolitician: isPolitician,
           ),
           initialChildren: children,
         );
@@ -234,6 +265,7 @@ class NafathRouteArgs {
     this.key,
     required this.phone,
     required this.code,
+    required this.isPolitician,
   });
 
   final _i14.Key? key;
@@ -242,9 +274,11 @@ class NafathRouteArgs {
 
   final String code;
 
+  final bool isPolitician;
+
   @override
   String toString() {
-    return 'NafathRouteArgs{key: $key, phone: $phone, code: $code}';
+    return 'NafathRouteArgs{key: $key, phone: $phone, code: $code, isPolitician: $isPolitician}';
   }
 }
 
@@ -306,50 +340,51 @@ class OtpRouteArgs {
 }
 
 /// generated route for
-/// [_i7.PinCode]
-class PinCodeRoute extends _i13.PageRouteInfo<PinCodeRouteArgs> {
-  PinCodeRoute({
+/// [_i7.PinCodeRegister]
+class PinCodeRegisterRoute
+    extends _i13.PageRouteInfo<PinCodeRegisterRouteArgs> {
+  PinCodeRegisterRoute({
     _i14.Key? key,
-    required bool fromLogin,
     required String phone,
     required bool isPolitician,
+    required bool fromRegister,
     List<_i13.PageRouteInfo>? children,
   }) : super(
-          PinCodeRoute.name,
-          args: PinCodeRouteArgs(
+          PinCodeRegisterRoute.name,
+          args: PinCodeRegisterRouteArgs(
             key: key,
-            fromLogin: fromLogin,
             phone: phone,
             isPolitician: isPolitician,
+            fromRegister: fromRegister,
           ),
           initialChildren: children,
         );
 
-  static const String name = 'PinCodeRoute';
+  static const String name = 'PinCodeRegisterRoute';
 
-  static const _i13.PageInfo<PinCodeRouteArgs> page =
-      _i13.PageInfo<PinCodeRouteArgs>(name);
+  static const _i13.PageInfo<PinCodeRegisterRouteArgs> page =
+      _i13.PageInfo<PinCodeRegisterRouteArgs>(name);
 }
 
-class PinCodeRouteArgs {
-  const PinCodeRouteArgs({
+class PinCodeRegisterRouteArgs {
+  const PinCodeRegisterRouteArgs({
     this.key,
-    required this.fromLogin,
     required this.phone,
     required this.isPolitician,
+    required this.fromRegister,
   });
 
   final _i14.Key? key;
-
-  final bool fromLogin;
 
   final String phone;
 
   final bool isPolitician;
 
+  final bool fromRegister;
+
   @override
   String toString() {
-    return 'PinCodeRouteArgs{key: $key, fromLogin: $fromLogin, phone: $phone, isPolitician: $isPolitician}';
+    return 'PinCodeRegisterRouteArgs{key: $key, phone: $phone, isPolitician: $isPolitician, fromRegister: $fromRegister}';
   }
 }
 

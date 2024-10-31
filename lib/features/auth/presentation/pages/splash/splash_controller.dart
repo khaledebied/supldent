@@ -6,7 +6,7 @@ class SplashController {
   void manipulateSaveData(
       BuildContext context, TickerProviderStateMixin ticker) async {
     _initSplashLoading(ticker);
-    if (await _isRootedDevice()) {
+    if (!await _isRootedDevice()) {
       await Future.delayed(const Duration(seconds: 3));
       AutoRouter.of(context).push(const OnboardingRoute());
     } else {

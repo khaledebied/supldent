@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter_tdd/core/helpers/encrypt_services.dart';
 
 class ForgetPasswordEntity {

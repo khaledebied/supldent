@@ -28,6 +28,7 @@ class _EnterPhoneState extends State<EnterPhone> {
             EnterPhoneFormWidget(controller: controller),
             Gaps.vGap20,
             LoadingButton(
+              margin:  EdgeInsets.zero,
                 title: Translate.of(context).start,
                 btnKey: controller.btnKey,
                 onTap: () => controller.onEnterPhone(context)),
