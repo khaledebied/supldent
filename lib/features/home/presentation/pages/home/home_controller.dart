@@ -9,11 +9,13 @@ class HomeController {
       activeImage: Res.activeDashboard,
       unActiveImage: Res.unActiveDashboard,
     ),
+
     HomeTabsModel(
       page: Container(color: Colors.red),
       activeImage: Res.activeMenu,
       unActiveImage: Res.unActiveMenu,
     ),
+
     HomeTabsModel(
       page: const Profile(),
       activeImage: Res.activeProfile,
