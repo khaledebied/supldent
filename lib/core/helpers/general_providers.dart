@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_tdd/core/bloc/device_cubit/device_cubit.dart';
+import 'package:flutter_tdd/core/bloc/notify_cubit/notify_cubit.dart';
+import 'package:flutter_tdd/core/bloc/notify_cubit/notify_cubit.dart';
 import 'package:flutter_tdd/features/auth/presentation/manager/auth_cubit/auth_cubit.dart';
 import 'package:flutter_tdd/features/auth/presentation/manager/user_cubit/user_cubit.dart';
 
@@ -20,6 +22,9 @@ class GeneralProviders{
     ),
     BlocProvider<UserCubit>(
       create: (BuildContext context)=> UserCubit(),
+    ),
+    BlocProvider<NotifyCubit>(
+      create: (BuildContext context)=> NotifyCubit(),
     ),
   ];
 

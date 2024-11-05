@@ -8,4 +8,5 @@ var profileRoute = [
   AutoRoute(page: BankAccountRoute.page),
   AutoRoute(page: FaqRoute.page),
   AutoRoute(page: ContactUsRoute.page),
+  AutoRoute(page: NotificationsRoute.page),
 ];

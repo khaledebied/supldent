@@ -107,6 +107,7 @@ dependencies:
   firebase_remote_config:
   share_plus: ^10.1.1
   easy_image_viewer: ^1.5.1
+  flutter_app_badger:
 
 
 dependency_overrides:
