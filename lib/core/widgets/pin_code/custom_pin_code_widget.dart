@@ -25,8 +25,7 @@ class _CustomPinCodeWidgetState extends State<CustomPinCodeWidget> {
     return Scaffold(
       backgroundColor: context.colors.primary,
       body: SafeArea(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+        child: ListView(
           children: [
             CustomPinCodeHeader(
                 confirmPin: confirmPin,
@@ -34,50 +33,52 @@ class _CustomPinCodeWidgetState extends State<CustomPinCodeWidget> {
                 isConfirming: isConfirming,
                 fromLogin: widget.fromLogin),
             Gaps.vGap32,
-            Expanded(
-              child: Directionality(
-                textDirection: TextDirection.ltr,
-                child: GridView.builder(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 32.r, vertical: 16.r),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    childAspectRatio: 1.1,
-                    crossAxisCount: 3,
-                    mainAxisSpacing: 16.r,
-                    crossAxisSpacing: 16.r,
-                  ),
-                  itemCount: 12,
-                  itemBuilder: (context, index) {
-                    if (index == 11) {
-                      return const SizedBox.shrink();
-                    } else if (index == 10) {
-                      return CustomPinCodeButton(
-                          number: "0",
-                          fromLogin: widget.fromLogin,
-                          onEnterPinLogin: onEnterPinLogin,
-                          onEnterPinRegister: onEnterPinRegister);
-                    } else if (index == 9) {
-                      // Delete button
-                      return CustomPinCodeDeleteButton(
-                          fromLogin: widget.fromLogin,
-                          onDeletePinLogin: onDeletePinLogin,
-                          onDeletePinRegister: onDeletePinRegister);
-                    } else {
-                      return CustomPinCodeButton(
-                          number: "${index + 1}",
-                          fromLogin: widget.fromLogin,
-                          onEnterPinLogin: onEnterPinLogin,
-                          onEnterPinRegister: onEnterPinRegister);
-                    }
-                  },
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: GridView.builder(
+                shrinkWrap: true,
+                padding:
+                    EdgeInsets.symmetric(horizontal: 32.r, vertical: 16.r),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  childAspectRatio: 1.1,
+                  crossAxisCount: 3,
+                  mainAxisSpacing: 16.r,
+                  crossAxisSpacing: 16.r,
                 ),
+                itemCount: 12,
+                itemBuilder: (context, index) {
+                  if (index == 11) {
+                    return const SizedBox.shrink();
+                  } else if (index == 10) {
+                    return CustomPinCodeButton(
+                        number: "0",
+                        fromLogin: widget.fromLogin,
+                        onEnterPinLogin: onEnterPinLogin,
+                        onEnterPinRegister: onEnterPinRegister);
+                  } else if (index == 9) {
+                    // Delete button
+                    return CustomPinCodeDeleteButton(
+                        fromLogin: widget.fromLogin,
+                        onDeletePinLogin: onDeletePinLogin,
+                        onDeletePinRegister: onDeletePinRegister);
+                  } else {
+                    return CustomPinCodeButton(
+                        number: "${index + 1}",
+                        fromLogin: widget.fromLogin,
+                        onEnterPinLogin: onEnterPinLogin,
+                        onEnterPinRegister: onEnterPinRegister);
+                  }
+                },
               ),
             ),
-            if(widget.fromLogin)InkWell(
-              onTap: ()=>AutoRouter.of(context).push( ForgetPasswordRoute(phone: widget.phone)),
-              child: Text(
-                "نسيت الرمز السري ؟",
-                style: AppTextStyle.s14_w600(color: context.colors.secondary),
+            if(widget.fromLogin)Align(
+              alignment: Alignment.center,
+              child: InkWell(
+                onTap: ()=>AutoRouter.of(context).push( ForgetPasswordRoute(phone: widget.phone)),
+                child: Text(
+                  "نسيت الرمز السري ؟",
+                  style: AppTextStyle.s14_w600(color: context.colors.secondary),
+                ),
               ),
             ),
             Gaps.vGap20,

@@ -46,6 +46,7 @@ class _RegisterState extends State<Register> {
                     RegisterFieldsWidget(controller: controller),
                     Gaps.vGap50,
                     RegisterButtonWidget(controller: controller),
+                    Gaps.vGap20,
                   ],
                 ),
               ),

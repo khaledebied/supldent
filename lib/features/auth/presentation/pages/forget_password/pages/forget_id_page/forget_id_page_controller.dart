@@ -4,4 +4,15 @@ class ForgetIdPageController{
   final TextEditingController expireController = TextEditingController();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final GlobalKey<CustomButtonState> btnKey = GlobalKey<CustomButtonState>();
+
+
+  void showDatePicker(BuildContext context) {
+    DateHelper.iosDatePicker(context,
+         (date) {
+           expireController.text= DateHelper.getFormattedDate(date!);
+         },
+        "تاريخ الانتهاء",);
+  }
+
+
 }

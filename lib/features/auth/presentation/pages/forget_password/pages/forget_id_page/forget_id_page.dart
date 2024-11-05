@@ -47,9 +47,10 @@ class _ForgetIdPageState extends State<ForgetIdPage> {
             controller: controller.expireController,
             contentPadding: const EdgeInsets.all(20).r,
             enableBorderColor: Colors.transparent,
-            fieldTypes: FieldTypes.normal,
+            fieldTypes: FieldTypes.clickable,
             type: TextInputType.datetime,
             action: TextInputAction.done,
+            onTab: ()=>controller.showDatePicker(context),
             validate: (val) => val?.validateEmpty(),
             prefixIcon: Padding(
               padding: const EdgeInsets.all(10.0),

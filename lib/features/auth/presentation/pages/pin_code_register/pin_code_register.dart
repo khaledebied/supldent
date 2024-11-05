@@ -28,7 +28,7 @@ class _PinCodeRegisterState extends State<PinCodeRegister> {
   Widget build(BuildContext context) {
     return CustomPinCodeWidget(
       phone: widget.phone,
-      fromLogin: false,
+      fromLogin: true,
       onFinishEnterPinCode: (String pinCode) {
         if(widget.fromRegister){
           return controller.onSetRegisterPin(pinCode,context);
