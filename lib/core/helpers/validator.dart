@@ -90,4 +90,30 @@ String? validateDropDown(dynamic model, {String? message}) {
     return message ?? Translate.s.fillField;
   }
   return null;
+
+
+}
+
+bool validatePin(String pin) {
+  // Check if the pin is exactly 6 digits long
+  if (pin.length != 6) return false;
+
+  // Check if all characters are digits
+  if (!RegExp(r'^\d{6}$').hasMatch(pin)) return false;
+
+  // Check for sequential numbers (e.g., 123456 or 654321)
+  final sequentialPatterns = ['012345', '123456', '234567', '345678', '456789', '567890', '987654', '876543', '765432', '654321', '543210'];
+  if (sequentialPatterns.any((pattern) => pin.contains(pattern))) {
+    return false;
+  }
+
+  // Check for repeated digits more than 3 times (e.g., 111222)
+  for (var i = 0; i <= 9; i++) {
+    String repeatedPattern = '$i$i$i';
+    if (pin.contains(repeatedPattern)) {
+      return false;
+    }
+  }
+
+  return true;
 }

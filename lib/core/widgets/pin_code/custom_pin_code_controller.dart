@@ -11,4 +11,15 @@ class CustomPinCodeController {
       },
     );
   }
+
+  Future<void> showValidationPinCodeErrorSheet(BuildContext context) async {
+    AppBottomSheets.showErrorBottomSheet(
+        isDismissible: true,
+        onDismiss: () => AutoRouter.of(context).pop(),
+        context: context,
+        title: 'الرمز السري ضعيف\nلحمايتك .. جرب رمز سري أكثر صعوبة',
+        errorTitle: '• يتكون من 6 أرقام.\n'
+            '• لا يتبع نمطًا متسلسلاً من الأرقام.\n'
+            '• لا يحتوي على أرقام متكررة أكثر من ٣ مرات.');
+  }
 }

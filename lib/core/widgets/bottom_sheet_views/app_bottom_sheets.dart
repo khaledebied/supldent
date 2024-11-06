@@ -9,7 +9,10 @@ import 'package:flutter_tdd/core/localization/translate.dart';
 import 'package:flutter_tdd/core/routes/router_imports.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/widgets/app_button.dart';
+import 'package:flutter_tdd/core/widgets/bottom_sheet_views/new_device_login_sheet_view.dart';
+import 'package:flutter_tdd/core/widgets/bottom_sheet_views/political_bottom_sheet_view.dart';
 import 'package:flutter_tdd/core/widgets/bottom_sheet_views/success_bottom_sheet_view.dart';
+import 'package:flutter_tdd/core/widgets/bottom_sheet_views/waiting_list_bottom_sheet_view.dart';
 import 'package:get_it/get_it.dart';
 
 import '../../../res.dart';
@@ -36,6 +39,7 @@ abstract class AppBottomSheets {
   static Future<T?> showErrorBottomSheet<T>({
     required BuildContext context,
     required String errorTitle,
+     String? title,
     bool isDismissible = false,
     Function()? onDismiss,
   }) {
@@ -48,7 +52,7 @@ abstract class AppBottomSheets {
         shape: const RoundedRectangleBorder(
             borderRadius: Dimens.sheetBorderRadius),
         builder: (context) {
-          return ErrorBottomSheetView(errorTitle: errorTitle);
+          return ErrorBottomSheetView(errorTitle: errorTitle,title: title,);
         }).then((value) {
       if (onDismiss != null) {
         SchedulerBinding.instance.addPostFrameCallback((_) {
@@ -74,6 +78,81 @@ abstract class AppBottomSheets {
             borderRadius: Dimens.sheetBorderRadius),
         builder: (context) {
           return SuccessBottomSheetView(message: message);
+        }).then((value) {
+      if (onDismiss != null) {
+        SchedulerBinding.instance.addPostFrameCallback((_) {
+          onDismiss;
+        });
+      }
+      return null;
+    });
+  }
+  static Future<T?> showPoliticalBottomSheet<T>({
+    required BuildContext context,
+    bool isDismissible = false,
+    Function()? onDismiss,
+  }) {
+    return showModalBottomSheet<T>(
+        context: context,
+        backgroundColor: Colors.transparent,
+        isDismissible: isDismissible,
+        isScrollControlled: false,
+        enableDrag: false,
+        shape: const RoundedRectangleBorder(
+            borderRadius: Dimens.sheetBorderRadius),
+        builder: (context) {
+          return const PoliticalBottomSheetView();
+        }).then((value) {
+      if (onDismiss != null) {
+        SchedulerBinding.instance.addPostFrameCallback((_) {
+          onDismiss;
+        });
+      }
+      return null;
+    });
+  }
+  static Future<T?> showWaitingListBottomSheet<T>({
+    required BuildContext context,
+    required String errorTitle,
+    bool isDismissible = false,
+    Function()? onDismiss,
+  }) {
+    return showModalBottomSheet<T>(
+        context: context,
+        backgroundColor: Colors.transparent,
+        isDismissible: isDismissible,
+        isScrollControlled: false,
+        enableDrag: false,
+        shape: const RoundedRectangleBorder(
+            borderRadius: Dimens.sheetBorderRadius),
+        builder: (context) {
+          return  WaitingListBottomSheetView(errorTitle: errorTitle);
+        }).then((value) {
+      if (onDismiss != null) {
+        SchedulerBinding.instance.addPostFrameCallback((_) {
+          onDismiss;
+        });
+      }
+      return null;
+    });
+  }
+  static Future<T?> showNewDeviceLoginBottomSheet<T>({
+    required BuildContext context,
+    required String errorTitle,
+    required Function() onTap,
+    bool isDismissible = false,
+    Function()? onDismiss,
+  }) {
+    return showModalBottomSheet<T>(
+        context: context,
+        backgroundColor: Colors.transparent,
+        isDismissible: isDismissible,
+        isScrollControlled: false,
+        enableDrag: false,
+        shape: const RoundedRectangleBorder(
+            borderRadius: Dimens.sheetBorderRadius),
+        builder: (context) {
+          return  NewDeviceLoginSheetView(errorTitle: errorTitle, onTap:onTap,);
         }).then((value) {
       if (onDismiss != null) {
         SchedulerBinding.instance.addPostFrameCallback((_) {

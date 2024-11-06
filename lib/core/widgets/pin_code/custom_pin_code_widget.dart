@@ -5,10 +5,13 @@ class CustomPinCodeWidget extends StatefulWidget {
   final Function(String) onFinishEnterPinCode;
   final bool? clearPinCode;
   final String phone;
+
   const CustomPinCodeWidget(
       {super.key,
       required this.fromLogin,
-      required this.onFinishEnterPinCode,this.clearPinCode, required this.phone});
+      required this.onFinishEnterPinCode,
+      this.clearPinCode,
+      required this.phone});
 
   @override
   State<CustomPinCodeWidget> createState() => _CustomPinCodeWidgetState();
@@ -37,13 +40,12 @@ class _CustomPinCodeWidgetState extends State<CustomPinCodeWidget> {
               textDirection: TextDirection.ltr,
               child: GridView.builder(
                 shrinkWrap: true,
-                padding:
-                    EdgeInsets.symmetric(horizontal: 32.r, vertical: 16.r),
+                padding: EdgeInsets.symmetric(horizontal: 32.r, vertical: 16.r),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   childAspectRatio: 1.1,
                   crossAxisCount: 3,
-                  mainAxisSpacing: 16.r,
-                  crossAxisSpacing: 16.r,
+                  mainAxisSpacing: 30.r,
+                  crossAxisSpacing: 30.r,
                 ),
                 itemCount: 12,
                 itemBuilder: (context, index) {
@@ -71,16 +73,20 @@ class _CustomPinCodeWidgetState extends State<CustomPinCodeWidget> {
                 },
               ),
             ),
-            if(widget.fromLogin)Align(
-              alignment: Alignment.center,
-              child: InkWell(
-                onTap: ()=>AutoRouter.of(context).push( ForgetPasswordRoute(phone: widget.phone)),
-                child: Text(
-                  "نسيت الرمز السري ؟",
-                  style: AppTextStyle.s14_w600(color: context.colors.secondary),
+            if (widget.fromLogin) Gaps.vGap50,
+            if (widget.fromLogin)
+              Align(
+                alignment: Alignment.center,
+                child: InkWell(
+                  onTap: () => AutoRouter.of(context)
+                      .push(ForgetPasswordRoute(phone: widget.phone)),
+                  child: Text(
+                    "نسيت الرمز السري ؟",
+                    style:
+                        AppTextStyle.s14_w600(color: context.colors.secondary),
+                  ),
                 ),
               ),
-            ),
             Gaps.vGap20,
           ],
         ),
@@ -101,7 +107,13 @@ class _CustomPinCodeWidgetState extends State<CustomPinCodeWidget> {
       }
 
       if (enteredPin.length == 6 && !isConfirming) {
-        isConfirming = true;
+        if (validatePin(enteredPin)) {
+          isConfirming = true;
+        } else {
+          enteredPin = "";
+         controller.showValidationPinCodeErrorSheet(context);
+        }
+
       }
 
       if (confirmPin.length == 6 && isConfirming) {
@@ -143,7 +155,6 @@ class _CustomPinCodeWidgetState extends State<CustomPinCodeWidget> {
           widget.onFinishEnterPinCode(enteredPin);
         }
       });
-
     }
   }
 

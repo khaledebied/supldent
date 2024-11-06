@@ -30,7 +30,7 @@ class _RegisterState extends State<Register> {
             children: [
               CustomBackButtonWidget(
                   onTap: () =>
-                      AutoRouter.of(context).push(const EnterPhoneRoute())),
+                      AutoRouter.of(context).push( EnterPhoneRoute())),
               Flexible(
                 child: ListView(
                   children: [

@@ -79,4 +79,5 @@ class Res {
   static const String nafathMobile = "assets/images/nafathMobile.png";
   static const String whiteLogo = "assets/images/logoWhite.svg";
   static const String successLogo = "assets/images/successLogo.svg";
+  static const String planning = "assets/icons/planning.png";
 }

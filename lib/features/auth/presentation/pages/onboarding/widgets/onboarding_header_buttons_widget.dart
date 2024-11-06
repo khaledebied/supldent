@@ -12,7 +12,7 @@ class OnboardingHeaderButtonsWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         InkWell(
-          onTap: ()=>AutoRouter.of(context).push(const EnterPhoneRoute()),
+          onTap: ()=>AutoRouter.of(context).push( EnterPhoneRoute()),
           child: Text(Translate.s.skip,
               style: AppTextStyle.s16_w500(color: context.colors.primary)),
         ),

@@ -8,8 +8,8 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:auto_route/auto_route.dart' as _i13;
-import 'package:flutter/material.dart' as _i14;
+import 'package:auto_route/auto_route.dart' as _i14;
+import 'package:flutter/material.dart' as _i15;
 import 'package:flutter_tdd/features/auth/presentation/pages/enter_phone/enter_phone_imports.dart'
     as _i1;
 import 'package:flutter_tdd/features/auth/presentation/pages/forget_password/forget_password_imports.dart'
@@ -20,35 +20,43 @@ import 'package:flutter_tdd/features/auth/presentation/pages/onboarding/onboardi
     as _i5;
 import 'package:flutter_tdd/features/auth/presentation/pages/otp/otp_imports.dart'
     as _i6;
-import 'package:flutter_tdd/features/auth/presentation/pages/pin_code_register/pin_code_register_imports.dart'
+import 'package:flutter_tdd/features/auth/presentation/pages/pin_code_login/pin_code_login_imports.dart'
     as _i7;
+import 'package:flutter_tdd/features/auth/presentation/pages/pin_code_register/pin_code_register_imports.dart'
+    as _i8;
 import 'package:flutter_tdd/features/auth/presentation/pages/register/register_imports.dart'
-    as _i10;
-import 'package:flutter_tdd/features/auth/presentation/pages/splash/splash_imports.dart'
     as _i11;
-import 'package:flutter_tdd/features/general/presentation/pages/terms/terms_imports.dart'
+import 'package:flutter_tdd/features/auth/presentation/pages/splash/splash_imports.dart'
     as _i12;
+import 'package:flutter_tdd/features/general/presentation/pages/terms/terms_imports.dart'
+    as _i13;
 import 'package:flutter_tdd/features/home/presentation/pages/home/home_imports.dart'
     as _i3;
 import 'package:flutter_tdd/features/profile/presentation/pages/profile/profile_imports.dart'
-    as _i8;
-import 'package:flutter_tdd/features/profile/presentation/pages/profile_details/profile_details_imports.dart'
     as _i9;
+import 'package:flutter_tdd/features/profile/presentation/pages/profile_details/profile_details_imports.dart'
+    as _i10;
 
-abstract class $AppRouter extends _i13.RootStackRouter {
+abstract class $AppRouter extends _i14.RootStackRouter {
   $AppRouter({super.navigatorKey});
 
   @override
-  final Map<String, _i13.PageFactory> pagesMap = {
+  final Map<String, _i14.PageFactory> pagesMap = {
     EnterPhoneRoute.name: (routeData) {
-      return _i13.AutoRoutePage<dynamic>(
+      final args = routeData.argsAs<EnterPhoneRouteArgs>(
+          orElse: () => const EnterPhoneRouteArgs());
+      return _i14.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: const _i1.EnterPhone(),
+        child: _i1.EnterPhone(
+          key: args.key,
+          isWaitingList: args.isWaitingList,
+          isForceUpdate: args.isForceUpdate,
+        ),
       );
     },
     ForgetPasswordRoute.name: (routeData) {
       final args = routeData.argsAs<ForgetPasswordRouteArgs>();
-      return _i13.AutoRoutePage<dynamic>(
+      return _i14.AutoRoutePage<dynamic>(
         routeData: routeData,
         child: _i2.ForgetPassword(
           key: args.key,
@@ -58,7 +66,7 @@ abstract class $AppRouter extends _i13.RootStackRouter {
     },
     HomeRoute.name: (routeData) {
       final args = routeData.argsAs<HomeRouteArgs>();
-      return _i13.AutoRoutePage<dynamic>(
+      return _i14.AutoRoutePage<dynamic>(
         routeData: routeData,
         child: _i3.Home(
           key: args.key,
@@ -68,7 +76,7 @@ abstract class $AppRouter extends _i13.RootStackRouter {
     },
     NafathRoute.name: (routeData) {
       final args = routeData.argsAs<NafathRouteArgs>();
-      return _i13.AutoRoutePage<dynamic>(
+      return _i14.AutoRoutePage<dynamic>(
         routeData: routeData,
         child: _i4.Nafath(
           key: args.key,
@@ -79,14 +87,14 @@ abstract class $AppRouter extends _i13.RootStackRouter {
       );
     },
     OnboardingRoute.name: (routeData) {
-      return _i13.AutoRoutePage<dynamic>(
+      return _i14.AutoRoutePage<dynamic>(
         routeData: routeData,
         child: const _i5.Onboarding(),
       );
     },
     OtpRoute.name: (routeData) {
       final args = routeData.argsAs<OtpRouteArgs>();
-      return _i13.AutoRoutePage<dynamic>(
+      return _i14.AutoRoutePage<dynamic>(
         routeData: routeData,
         child: _i6.Otp(
           key: args.key,
@@ -95,11 +103,21 @@ abstract class $AppRouter extends _i13.RootStackRouter {
         ),
       );
     },
+    PinCodeLoginRoute.name: (routeData) {
+      final args = routeData.argsAs<PinCodeLoginRouteArgs>();
+      return _i14.AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: _i7.PinCodeLogin(
+          key: args.key,
+          phone: args.phone,
+        ),
+      );
+    },
     PinCodeRegisterRoute.name: (routeData) {
       final args = routeData.argsAs<PinCodeRegisterRouteArgs>();
-      return _i13.AutoRoutePage<dynamic>(
+      return _i14.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: _i7.PinCodeRegister(
+        child: _i8.PinCodeRegister(
           key: args.key,
           phone: args.phone,
           isPolitician: args.isPolitician,
@@ -108,37 +126,37 @@ abstract class $AppRouter extends _i13.RootStackRouter {
       );
     },
     ProfileRoute.name: (routeData) {
-      return _i13.AutoRoutePage<dynamic>(
+      return _i14.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: const _i8.Profile(),
+        child: const _i9.Profile(),
       );
     },
     ProfileDetailsRoute.name: (routeData) {
-      return _i13.AutoRoutePage<dynamic>(
+      return _i14.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: const _i9.ProfileDetails(),
+        child: const _i10.ProfileDetails(),
       );
     },
     RegisterRoute.name: (routeData) {
       final args = routeData.argsAs<RegisterRouteArgs>();
-      return _i13.AutoRoutePage<dynamic>(
+      return _i14.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: _i10.Register(
+        child: _i11.Register(
           key: args.key,
           phone: args.phone,
         ),
       );
     },
     Splash.name: (routeData) {
-      return _i13.AutoRoutePage<dynamic>(
+      return _i14.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: const _i11.Splash(),
+        child: const _i12.Splash(),
       );
     },
     Terms.name: (routeData) {
-      return _i13.AutoRoutePage<dynamic>(
+      return _i14.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: const _i12.Terms(),
+        child: const _i13.Terms(),
       );
     },
   };
@@ -146,25 +164,54 @@ abstract class $AppRouter extends _i13.RootStackRouter {
 
 /// generated route for
 /// [_i1.EnterPhone]
-class EnterPhoneRoute extends _i13.PageRouteInfo<void> {
-  const EnterPhoneRoute({List<_i13.PageRouteInfo>? children})
-      : super(
+class EnterPhoneRoute extends _i14.PageRouteInfo<EnterPhoneRouteArgs> {
+  EnterPhoneRoute({
+    _i15.Key? key,
+    bool? isWaitingList = false,
+    bool? isForceUpdate = false,
+    List<_i14.PageRouteInfo>? children,
+  }) : super(
           EnterPhoneRoute.name,
+          args: EnterPhoneRouteArgs(
+            key: key,
+            isWaitingList: isWaitingList,
+            isForceUpdate: isForceUpdate,
+          ),
           initialChildren: children,
         );
 
   static const String name = 'EnterPhoneRoute';
 
-  static const _i13.PageInfo<void> page = _i13.PageInfo<void>(name);
+  static const _i14.PageInfo<EnterPhoneRouteArgs> page =
+      _i14.PageInfo<EnterPhoneRouteArgs>(name);
+}
+
+class EnterPhoneRouteArgs {
+  const EnterPhoneRouteArgs({
+    this.key,
+    this.isWaitingList = false,
+    this.isForceUpdate = false,
+  });
+
+  final _i15.Key? key;
+
+  final bool? isWaitingList;
+
+  final bool? isForceUpdate;
+
+  @override
+  String toString() {
+    return 'EnterPhoneRouteArgs{key: $key, isWaitingList: $isWaitingList, isForceUpdate: $isForceUpdate}';
+  }
 }
 
 /// generated route for
 /// [_i2.ForgetPassword]
-class ForgetPasswordRoute extends _i13.PageRouteInfo<ForgetPasswordRouteArgs> {
+class ForgetPasswordRoute extends _i14.PageRouteInfo<ForgetPasswordRouteArgs> {
   ForgetPasswordRoute({
-    _i14.Key? key,
+    _i15.Key? key,
     required String phone,
-    List<_i13.PageRouteInfo>? children,
+    List<_i14.PageRouteInfo>? children,
   }) : super(
           ForgetPasswordRoute.name,
           args: ForgetPasswordRouteArgs(
@@ -176,8 +223,8 @@ class ForgetPasswordRoute extends _i13.PageRouteInfo<ForgetPasswordRouteArgs> {
 
   static const String name = 'ForgetPasswordRoute';
 
-  static const _i13.PageInfo<ForgetPasswordRouteArgs> page =
-      _i13.PageInfo<ForgetPasswordRouteArgs>(name);
+  static const _i14.PageInfo<ForgetPasswordRouteArgs> page =
+      _i14.PageInfo<ForgetPasswordRouteArgs>(name);
 }
 
 class ForgetPasswordRouteArgs {
@@ -186,7 +233,7 @@ class ForgetPasswordRouteArgs {
     required this.phone,
   });
 
-  final _i14.Key? key;
+  final _i15.Key? key;
 
   final String phone;
 
@@ -198,11 +245,11 @@ class ForgetPasswordRouteArgs {
 
 /// generated route for
 /// [_i3.Home]
-class HomeRoute extends _i13.PageRouteInfo<HomeRouteArgs> {
+class HomeRoute extends _i14.PageRouteInfo<HomeRouteArgs> {
   HomeRoute({
-    _i14.Key? key,
+    _i15.Key? key,
     required int index,
-    List<_i13.PageRouteInfo>? children,
+    List<_i14.PageRouteInfo>? children,
   }) : super(
           HomeRoute.name,
           args: HomeRouteArgs(
@@ -214,8 +261,8 @@ class HomeRoute extends _i13.PageRouteInfo<HomeRouteArgs> {
 
   static const String name = 'HomeRoute';
 
-  static const _i13.PageInfo<HomeRouteArgs> page =
-      _i13.PageInfo<HomeRouteArgs>(name);
+  static const _i14.PageInfo<HomeRouteArgs> page =
+      _i14.PageInfo<HomeRouteArgs>(name);
 }
 
 class HomeRouteArgs {
@@ -224,7 +271,7 @@ class HomeRouteArgs {
     required this.index,
   });
 
-  final _i14.Key? key;
+  final _i15.Key? key;
 
   final int index;
 
@@ -236,13 +283,13 @@ class HomeRouteArgs {
 
 /// generated route for
 /// [_i4.Nafath]
-class NafathRoute extends _i13.PageRouteInfo<NafathRouteArgs> {
+class NafathRoute extends _i14.PageRouteInfo<NafathRouteArgs> {
   NafathRoute({
-    _i14.Key? key,
+    _i15.Key? key,
     required String phone,
     required String code,
     required bool isPolitician,
-    List<_i13.PageRouteInfo>? children,
+    List<_i14.PageRouteInfo>? children,
   }) : super(
           NafathRoute.name,
           args: NafathRouteArgs(
@@ -256,8 +303,8 @@ class NafathRoute extends _i13.PageRouteInfo<NafathRouteArgs> {
 
   static const String name = 'NafathRoute';
 
-  static const _i13.PageInfo<NafathRouteArgs> page =
-      _i13.PageInfo<NafathRouteArgs>(name);
+  static const _i14.PageInfo<NafathRouteArgs> page =
+      _i14.PageInfo<NafathRouteArgs>(name);
 }
 
 class NafathRouteArgs {
@@ -268,7 +315,7 @@ class NafathRouteArgs {
     required this.isPolitician,
   });
 
-  final _i14.Key? key;
+  final _i15.Key? key;
 
   final String phone;
 
@@ -284,8 +331,8 @@ class NafathRouteArgs {
 
 /// generated route for
 /// [_i5.Onboarding]
-class OnboardingRoute extends _i13.PageRouteInfo<void> {
-  const OnboardingRoute({List<_i13.PageRouteInfo>? children})
+class OnboardingRoute extends _i14.PageRouteInfo<void> {
+  const OnboardingRoute({List<_i14.PageRouteInfo>? children})
       : super(
           OnboardingRoute.name,
           initialChildren: children,
@@ -293,17 +340,17 @@ class OnboardingRoute extends _i13.PageRouteInfo<void> {
 
   static const String name = 'OnboardingRoute';
 
-  static const _i13.PageInfo<void> page = _i13.PageInfo<void>(name);
+  static const _i14.PageInfo<void> page = _i14.PageInfo<void>(name);
 }
 
 /// generated route for
 /// [_i6.Otp]
-class OtpRoute extends _i13.PageRouteInfo<OtpRouteArgs> {
+class OtpRoute extends _i14.PageRouteInfo<OtpRouteArgs> {
   OtpRoute({
-    _i14.Key? key,
+    _i15.Key? key,
     required String phone,
     required bool fromLogin,
-    List<_i13.PageRouteInfo>? children,
+    List<_i14.PageRouteInfo>? children,
   }) : super(
           OtpRoute.name,
           args: OtpRouteArgs(
@@ -316,8 +363,8 @@ class OtpRoute extends _i13.PageRouteInfo<OtpRouteArgs> {
 
   static const String name = 'OtpRoute';
 
-  static const _i13.PageInfo<OtpRouteArgs> page =
-      _i13.PageInfo<OtpRouteArgs>(name);
+  static const _i14.PageInfo<OtpRouteArgs> page =
+      _i14.PageInfo<OtpRouteArgs>(name);
 }
 
 class OtpRouteArgs {
@@ -327,7 +374,7 @@ class OtpRouteArgs {
     required this.fromLogin,
   });
 
-  final _i14.Key? key;
+  final _i15.Key? key;
 
   final String phone;
 
@@ -340,15 +387,53 @@ class OtpRouteArgs {
 }
 
 /// generated route for
-/// [_i7.PinCodeRegister]
+/// [_i7.PinCodeLogin]
+class PinCodeLoginRoute extends _i14.PageRouteInfo<PinCodeLoginRouteArgs> {
+  PinCodeLoginRoute({
+    _i15.Key? key,
+    required String phone,
+    List<_i14.PageRouteInfo>? children,
+  }) : super(
+          PinCodeLoginRoute.name,
+          args: PinCodeLoginRouteArgs(
+            key: key,
+            phone: phone,
+          ),
+          initialChildren: children,
+        );
+
+  static const String name = 'PinCodeLoginRoute';
+
+  static const _i14.PageInfo<PinCodeLoginRouteArgs> page =
+      _i14.PageInfo<PinCodeLoginRouteArgs>(name);
+}
+
+class PinCodeLoginRouteArgs {
+  const PinCodeLoginRouteArgs({
+    this.key,
+    required this.phone,
+  });
+
+  final _i15.Key? key;
+
+  final String phone;
+
+  @override
+  String toString() {
+    return 'PinCodeLoginRouteArgs{key: $key, phone: $phone}';
+  }
+}
+
+/// generated route for
+/// [_i8.PinCodeRegister]
 class PinCodeRegisterRoute
-    extends _i13.PageRouteInfo<PinCodeRegisterRouteArgs> {
+    extends _i14.PageRouteInfo<PinCodeRegisterRouteArgs> {
   PinCodeRegisterRoute({
-    _i14.Key? key,
+    _i15.Key? key,
     required String phone,
     required bool isPolitician,
     required bool fromRegister,
-    List<_i13.PageRouteInfo>? children,
+    List<_i14.PageRouteInfo>? children,
   }) : super(
           PinCodeRegisterRoute.name,
           args: PinCodeRegisterRouteArgs(
@@ -362,8 +447,8 @@ class PinCodeRegisterRoute
 
   static const String name = 'PinCodeRegisterRoute';
 
-  static const _i13.PageInfo<PinCodeRegisterRouteArgs> page =
-      _i13.PageInfo<PinCodeRegisterRouteArgs>(name);
+  static const _i14.PageInfo<PinCodeRegisterRouteArgs> page =
+      _i14.PageInfo<PinCodeRegisterRouteArgs>(name);
 }
 
 class PinCodeRegisterRouteArgs {
@@ -374,7 +459,7 @@ class PinCodeRegisterRouteArgs {
     required this.fromRegister,
   });
 
-  final _i14.Key? key;
+  final _i15.Key? key;
 
   final String phone;
 
@@ -389,9 +474,9 @@ class PinCodeRegisterRouteArgs {
 }
 
 /// generated route for
-/// [_i8.Profile]
-class ProfileRoute extends _i13.PageRouteInfo<void> {
-  const ProfileRoute({List<_i13.PageRouteInfo>? children})
+/// [_i9.Profile]
+class ProfileRoute extends _i14.PageRouteInfo<void> {
+  const ProfileRoute({List<_i14.PageRouteInfo>? children})
       : super(
           ProfileRoute.name,
           initialChildren: children,
@@ -399,13 +484,13 @@ class ProfileRoute extends _i13.PageRouteInfo<void> {
 
   static const String name = 'ProfileRoute';
 
-  static const _i13.PageInfo<void> page = _i13.PageInfo<void>(name);
+  static const _i14.PageInfo<void> page = _i14.PageInfo<void>(name);
 }
 
 /// generated route for
-/// [_i9.ProfileDetails]
-class ProfileDetailsRoute extends _i13.PageRouteInfo<void> {
-  const ProfileDetailsRoute({List<_i13.PageRouteInfo>? children})
+/// [_i10.ProfileDetails]
+class ProfileDetailsRoute extends _i14.PageRouteInfo<void> {
+  const ProfileDetailsRoute({List<_i14.PageRouteInfo>? children})
       : super(
           ProfileDetailsRoute.name,
           initialChildren: children,
@@ -413,16 +498,16 @@ class ProfileDetailsRoute extends _i13.PageRouteInfo<void> {
 
   static const String name = 'ProfileDetailsRoute';
 
-  static const _i13.PageInfo<void> page = _i13.PageInfo<void>(name);
+  static const _i14.PageInfo<void> page = _i14.PageInfo<void>(name);
 }
 
 /// generated route for
-/// [_i10.Register]
-class RegisterRoute extends _i13.PageRouteInfo<RegisterRouteArgs> {
+/// [_i11.Register]
+class RegisterRoute extends _i14.PageRouteInfo<RegisterRouteArgs> {
   RegisterRoute({
-    _i14.Key? key,
+    _i15.Key? key,
     required String phone,
-    List<_i13.PageRouteInfo>? children,
+    List<_i14.PageRouteInfo>? children,
   }) : super(
           RegisterRoute.name,
           args: RegisterRouteArgs(
@@ -434,8 +519,8 @@ class RegisterRoute extends _i13.PageRouteInfo<RegisterRouteArgs> {
 
   static const String name = 'RegisterRoute';
 
-  static const _i13.PageInfo<RegisterRouteArgs> page =
-      _i13.PageInfo<RegisterRouteArgs>(name);
+  static const _i14.PageInfo<RegisterRouteArgs> page =
+      _i14.PageInfo<RegisterRouteArgs>(name);
 }
 
 class RegisterRouteArgs {
@@ -444,7 +529,7 @@ class RegisterRouteArgs {
     required this.phone,
   });
 
-  final _i14.Key? key;
+  final _i15.Key? key;
 
   final String phone;
 
@@ -455,9 +540,9 @@ class RegisterRouteArgs {
 }
 
 /// generated route for
-/// [_i11.Splash]
-class Splash extends _i13.PageRouteInfo<void> {
-  const Splash({List<_i13.PageRouteInfo>? children})
+/// [_i12.Splash]
+class Splash extends _i14.PageRouteInfo<void> {
+  const Splash({List<_i14.PageRouteInfo>? children})
       : super(
           Splash.name,
           initialChildren: children,
@@ -465,13 +550,13 @@ class Splash extends _i13.PageRouteInfo<void> {
 
   static const String name = 'Splash';
 
-  static const _i13.PageInfo<void> page = _i13.PageInfo<void>(name);
+  static const _i14.PageInfo<void> page = _i14.PageInfo<void>(name);
 }
 
 /// generated route for
-/// [_i12.Terms]
-class Terms extends _i13.PageRouteInfo<void> {
-  const Terms({List<_i13.PageRouteInfo>? children})
+/// [_i13.Terms]
+class Terms extends _i14.PageRouteInfo<void> {
+  const Terms({List<_i14.PageRouteInfo>? children})
       : super(
           Terms.name,
           initialChildren: children,
@@ -479,5 +564,5 @@ class Terms extends _i13.PageRouteInfo<void> {
 
   static const String name = 'Terms';
 
-  static const _i13.PageInfo<void> page = _i13.PageInfo<void>(name);
+  static const _i14.PageInfo<void> page = _i14.PageInfo<void>(name);
 }

@@ -5,8 +5,12 @@ class PinCodeRegisterController {
   String? phone;
 
   Future<void> onSetRegisterPin(String pinCode, BuildContext context) async {
-    print("PinCode: $pinCode");
-    showSuccessPinCodeSheet(context);
+    print("PinCode: $isPolitician");
+    if (isPolitician == true) {
+      await showPoliticalSheet(context);
+    } else {
+     await  showSuccessPinCodeSheet(context);
+    }
   }
 
   Future<void> onSetForgetPasswordPin(
@@ -24,6 +28,14 @@ class PinCodeRegisterController {
       onDismiss: () {
         Navigator.of(context).pop();
       },
+    );
+  }
+
+  Future<void> showPoliticalSheet(BuildContext context) async {
+    AppBottomSheets.showPoliticalBottomSheet(
+      context: context,
+      isDismissible: false,
+      onDismiss: () {},
     );
   }
 }

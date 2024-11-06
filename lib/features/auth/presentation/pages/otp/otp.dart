@@ -20,7 +20,7 @@ class _OtpState extends State<Otp> {
         child: ListView(
       children: [
         CustomBackButtonWidget(
-            onTap: () => AutoRouter.of(context).push(const EnterPhoneRoute())),
+            onTap: () => AutoRouter.of(context).push( EnterPhoneRoute())),
         Gaps.vGap50,
         OtpHeaderWidget(phone: widget.phone),
         Gaps.vGap32,
@@ -31,8 +31,9 @@ class _OtpState extends State<Otp> {
           otpCountDown: 10,
           onOtpComplete: (pin) {
             if(widget.fromLogin){
-              /// route for pin login
-
+              Future.delayed(const Duration(seconds: 2), () {
+                AppSnackBar.showWarningSnackBar(message: "please wait for the next update");
+              });
             }else{
               Future.delayed(const Duration(seconds: 2), () {
                 AutoRouter.of(context).push( RegisterRoute(

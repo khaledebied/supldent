@@ -13,11 +13,11 @@ class CustomPinCodeButton extends StatelessWidget {
           ? onEnterPinLogin(number)
           : onEnterPinRegister(number),
       child: Container(
-        height: 70.r,
-        width: 70.r,
+        height: 65.r,
+        width: 65.r,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: Colors.white, width: .5),
+          border: Border.all(color: context.colors.secondary, width: .5),
         ),
         child: Center(
           child: Text(

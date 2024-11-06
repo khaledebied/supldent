@@ -9,8 +9,9 @@ import '../../constants/gaps.dart';
 
 class ErrorBottomSheetView extends StatelessWidget {
   final String errorTitle;
+  final String? title;
 
-  const ErrorBottomSheetView({super.key, required this.errorTitle});
+  const ErrorBottomSheetView({super.key, required this.errorTitle, this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -49,13 +50,24 @@ class ErrorBottomSheetView extends StatelessWidget {
                 width: 55.w,
               ),
               Gaps.vGap20,
+              if(title!=null)SizedBox(
+                width: 300.w,
+                child: Text(
+                  title??"",
+                  style: AppTextStyle.s16_w700(
+                    color: context.colors.textColor,
+                  ).copyWith(height: 1.5),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+             if(title !=null) Gaps.vGap20,
               SizedBox(
                 width: 300.w,
                 child: Text(
                   errorTitle,
                   style: AppTextStyle.s14_w600(
                     color: context.colors.textColor,
-                  ).copyWith(height: 1.5),
+                  ).copyWith(height: 2),
                   textAlign: TextAlign.center,
                 ),
               ),

@@ -203,7 +203,7 @@ class AppTextButton extends StatelessWidget {
 
       case _AppTextButton.maxPrimaryColor:
         return ClipRRect(
-          borderRadius: BorderRadius.circular(20).r,
+          borderRadius: BorderRadius.circular(15).r,
           child: SizedBox(
             width: maxWidth,
             height: maxHeight,

@@ -9,4 +9,5 @@ var authRoute = [
   AdaptiveRoute(page: RegisterRoute.page),
   AdaptiveRoute(page: NafathRoute.page),
   AdaptiveRoute(page: ForgetPasswordRoute.page),
+  AdaptiveRoute(page: PinCodeLoginRoute.page),
 ];

@@ -12,7 +12,7 @@ class CustomPinCodeDeleteButton extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: Colors.white, width: .5),
+          border: Border.all(color:context.colors.secondary, width: .5),
         ),
         child: const Center(
           child: Icon(Icons.backspace, color: Colors.white),
