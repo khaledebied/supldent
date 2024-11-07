@@ -17,6 +17,7 @@ class _RegisterState extends State<Register> {
     controller.phone = widget.phone;
     controller.userTypesCubit.onUpdateData(controller.userTypes);
     controller.politicalCubit.onUpdateData(controller.political);
+
     super.initState();
   }
 

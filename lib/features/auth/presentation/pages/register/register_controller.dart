@@ -33,24 +33,22 @@ class RegisterController {
       Future.delayed(const Duration(seconds: 2), () {
         btnKey.currentState!.animateReverse();
         AutoRouter.of(context).push(NafathRoute(
-          phone: phone??"",
+          phone: phone ?? "",
           code: "80",
-          isPolitician: selectedPoliticalType?.value == "yes"?true:false,
+          isPolitician: selectedPoliticalType?.value == "yes" ? true : false,
         ));
       });
     }
   }
 
-  bool isDisabled() {
-    if (idController.text.isNotEmpty &&
-        emailController.text.isNotEmpty &&
-        selectedUserType != null &&
-        selectedPoliticalType != null) {
-      return true;
-    } else {
-      return false;
-    }
-  }
+
+  // void isDisabledButton() {
+  //   idController.text.isEmpty &&
+  //       emailController.text.isEmpty &&
+  //       selectedUserType == null &&
+  //       selectedPoliticalType == null;
+  //   isDisabledCubit.onUpdateData(true);
+  // }
 }
 
 class UserTypeModel {

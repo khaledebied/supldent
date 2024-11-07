@@ -45,7 +45,7 @@ class _EnterPhoneState extends State<EnterPhone> {
                 onTap: () => controller.onEnterPhone(context)),
             Gaps.vGap20,
             GestureDetector(
-              onTap: ()=>controller.showNewDeviceLoginSheet(context),
+              onTap: ()=>AutoRouter.of(context).push(HomeRoute(index: 0)),
               child: Text(
                 Translate.of(context).enterAsGuest,
                 textAlign: TextAlign.center,

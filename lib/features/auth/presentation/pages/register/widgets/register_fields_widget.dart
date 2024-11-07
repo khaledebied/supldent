@@ -22,8 +22,7 @@ class RegisterFieldsWidget extends StatelessWidget {
               fieldTypes: FieldTypes.normal,
               type: TextInputType.number,
               action: TextInputAction.next,
-
-              validate: (val) => val?.noValidate(),
+              validate: (val) => val?.validateEmpty(),
               inputFormatters: [
                 LengthLimitingTextInputFormatter(9),
                 FilteringTextInputFormatter.digitsOnly,

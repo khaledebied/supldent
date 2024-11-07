@@ -2,10 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>$(APP_APP_NAME_EN)</string>
+	<string>$(BUNDLE_DISPLAY_NAME)</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -13,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>flutter_tdd</string>
+	<string>$(BUNDLE_NAME)</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -22,12 +24,35 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>FLTEnableImpeller</key>
+	<false/>
+	<key>FirebaseAppDelegateProxyEnabled</key>
+	<false/>
+	<key>FlutterDeepLinkingEnabled</key>
+	<true/>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSFaceIDUsageDescription</key>
+	<string>"Your Privacy and Security Matter! To provide you with a seamless and secure registration experience, MONEYMOON uses advanced biometric technology, such as Face ID or Fingerprint Recognition.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>MONEYMOON uses photos library to send support tickets</string>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+		<string>remote-notification</string>
+	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
+	<key>FLTEnableImpeller</key>
+    <false/>
+	<key>UIStatusBarHidden</key>
+	<false/>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
@@ -41,36 +66,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<key>CADisableMinimumFrameDurationOnPhone</key>
-	<true/>
-	<key>UIApplicationSupportsIndirectInputEvents</key>
-	<true/>
-		<key>NSAppleMusicUsageDescription</key>
-    	<string>Used to demonstrate file picker plugin</string>
-    	<key>NSCameraUsageDescription</key>
-    	<string>Camera permissions are necessary to capture images</string>
-    	<key>NSDocumentDirectory</key>
-    	<string>permissions are necessary to save file in document</string>
-    	<key>NSFaceIDUsageDescription</key>
-    	<string>Why is my app authenticating using face id?</string>
-    	<key>NSLocationAlwaysUsageDescription</key>
-    	<string>Application needs to access your current location</string>
-    	<key>NSLocationWhenInUseUsageDescription</key>
-    	<string>Application needs to access your current location</string>
-    	<key>NSPhotoLibraryAddUsageDescription</key>
-    	<string>Add photo permissions are necessary if you want to save images</string>
-    	<key>NSPhotoLibraryUsageDescription</key>
-    	<string>Photo library permissions are necessary to select images</string>
-    	<key>UIApplicationSupportsIndirectInputEvents</key>
-    	<true/>
-    	<key>UIBackgroundModes</key>
-    	<array>
-    		<string>fetch</string>
-    		<string>remote-notification</string>
-    	</array>
-    	<key>UIFileSharingEnabled</key>
-    	<true/>
-    	<key>UIViewControllerBasedStatusBarAppearance</key>
-    	<false/>
+	<key>UITextInputPasswordRules</key>
+	<string>minlength: 4; maxlength: 4; required: lower; required: digit;</string>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<false/>
 </dict>
 </plist>

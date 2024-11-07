@@ -22,6 +22,8 @@ class _PinCodeRegisterState extends State<PinCodeRegister> {
   void initState() {
     controller.isPolitician = widget.isPolitician;
     controller.phone = widget.phone;
+    controller.checkIfUserHasEnableBiometricOnHisDevice(context);
+    controller.getAvailableBiometricType(context);
     super.initState();
   }
   @override

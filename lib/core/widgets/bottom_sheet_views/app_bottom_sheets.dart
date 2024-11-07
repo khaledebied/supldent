@@ -12,6 +12,7 @@ import 'package:flutter_tdd/core/widgets/app_button.dart';
 import 'package:flutter_tdd/core/widgets/bottom_sheet_views/new_device_login_sheet_view.dart';
 import 'package:flutter_tdd/core/widgets/bottom_sheet_views/political_bottom_sheet_view.dart';
 import 'package:flutter_tdd/core/widgets/bottom_sheet_views/success_bottom_sheet_view.dart';
+import 'package:flutter_tdd/core/widgets/bottom_sheet_views/use_biometric_sheet_view.dart';
 import 'package:flutter_tdd/core/widgets/bottom_sheet_views/waiting_list_bottom_sheet_view.dart';
 import 'package:get_it/get_it.dart';
 
@@ -153,6 +154,32 @@ abstract class AppBottomSheets {
             borderRadius: Dimens.sheetBorderRadius),
         builder: (context) {
           return  NewDeviceLoginSheetView(errorTitle: errorTitle, onTap:onTap,);
+        }).then((value) {
+      if (onDismiss != null) {
+        SchedulerBinding.instance.addPostFrameCallback((_) {
+          onDismiss;
+        });
+      }
+      return null;
+    });
+  }
+static Future<T?> showUseBiometricSheet<T>({
+    required BuildContext context,
+    required Function() onUserSelectBiometricPressed,
+    required Function() onUserSelectDisablePressed,
+    bool isDismissible = false,
+    Function()? onDismiss,
+  }) {
+    return showModalBottomSheet<T>(
+        context: context,
+        backgroundColor: Colors.transparent,
+        isDismissible: isDismissible,
+        isScrollControlled: false,
+        enableDrag: false,
+        shape: const RoundedRectangleBorder(
+            borderRadius: Dimens.sheetBorderRadius),
+        builder: (context) {
+          return  UseBiometricSheetView(onUserSelectBiometricPressed: onUserSelectBiometricPressed, onUserSelectDisablePressed: onUserSelectDisablePressed,);
         }).then((value) {
       if (onDismiss != null) {
         SchedulerBinding.instance.addPostFrameCallback((_) {

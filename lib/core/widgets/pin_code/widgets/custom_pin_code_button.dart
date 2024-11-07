@@ -17,7 +17,7 @@ class CustomPinCodeButton extends StatelessWidget {
         width: 65.r,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: context.colors.secondary, width: .5),
+          border: Border.all(color: context.colors.white, width: .5),
         ),
         child: Center(
           child: Text(

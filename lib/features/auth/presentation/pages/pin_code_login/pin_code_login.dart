@@ -11,14 +11,31 @@ class PinCodeLogin extends StatefulWidget {
 }
 
 class _PinCodeLoginState extends State<PinCodeLogin> {
+  PinCodeLoginController controller = PinCodeLoginController();
+  @override
+  void initState() {
+    /// Do not forget to call storage to know if the user has stored biometric
+    /// after handling it
+    controller.checkIfUserHasEnableBiometricOnHisDevice(context);
+    controller.getAvailableBiometricType(context);
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return CustomPinCodeWidget(
-      phone: widget.phone,
-      fromLogin: true,
-      onFinishEnterPinCode: (String pinCode) {
-        AutoRouter.of(context)
-            .push(OtpRoute(phone: widget.phone, fromLogin: true));
+    return BlocBuilder<GenericBloc, GenericState>(
+      bloc: controller.isBiometricAllowedCubit,
+      builder: (context, state) {
+        return CustomPinCodeWidget(
+          phone: widget.phone,
+          fromLogin: true,
+          isBioMetricActive: state.data,
+          onClickBioMetric: ()=>controller.onUserClickBioMetric(context),
+          onFinishEnterPinCode: (String pinCode) {
+            AutoRouter.of(context)
+                .push(OtpRoute(phone: widget.phone, fromLogin: true));
+          },
+        );
       },
     );
   }

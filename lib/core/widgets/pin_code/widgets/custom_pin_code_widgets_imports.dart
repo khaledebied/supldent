@@ -11,3 +11,4 @@ import 'package:flutter_tdd/res.dart';
 part 'custom_pin_code_button.dart';
 part 'custom_pin_code_delete_button.dart';
 part 'custom_pin_code_header.dart';
+part 'biometric_pin_code_button.dart';

@@ -3,15 +3,18 @@ part of 'custom_pin_code_imports.dart';
 class CustomPinCodeWidget extends StatefulWidget {
   final bool fromLogin;
   final Function(String) onFinishEnterPinCode;
+  final Function()? onClickBioMetric;
   final bool? clearPinCode;
   final String phone;
+  final bool? isBioMetricActive;
 
   const CustomPinCodeWidget(
       {super.key,
       required this.fromLogin,
       required this.onFinishEnterPinCode,
       this.clearPinCode,
-      required this.phone});
+      this.isBioMetricActive,
+      required this.phone, this.onClickBioMetric});
 
   @override
   State<CustomPinCodeWidget> createState() => _CustomPinCodeWidgetState();
@@ -50,7 +53,8 @@ class _CustomPinCodeWidgetState extends State<CustomPinCodeWidget> {
                 itemCount: 12,
                 itemBuilder: (context, index) {
                   if (index == 11) {
-                    return const SizedBox.shrink();
+                    return widget.isBioMetricActive==true?BiometricPinCodeButton(
+                        onClickBioMetric: widget.onClickBioMetric!,):const SizedBox.shrink();
                   } else if (index == 10) {
                     return CustomPinCodeButton(
                         number: "0",

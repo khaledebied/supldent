@@ -36,7 +36,7 @@ class RegisterButtonWidget extends StatelessWidget {
           bloc: controller.isDisabledCubit,
           builder: (context, state) {
             return DisableWidget(
-              isDisable: state.data,
+              isDisable: false,
               child: LoadingButton(
                 title: "تأكيد",
                 btnKey: controller.btnKey,

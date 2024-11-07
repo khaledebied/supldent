@@ -80,4 +80,7 @@ class Res {
   static const String whiteLogo = "assets/images/logoWhite.svg";
   static const String successLogo = "assets/images/successLogo.svg";
   static const String planning = "assets/icons/planning.png";
+  static const String faceid = "assets/images/faceid.svg";
+  static const String fingerprint = "assets/images/fingerprint.svg";
+  static const String clear = "assets/images/clear.png";
 }

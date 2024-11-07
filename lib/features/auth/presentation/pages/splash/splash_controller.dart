@@ -2,11 +2,12 @@ part of 'splash_imports.dart';
 
 class SplashController {
   late gif.GifController controller;
-
+bool isRootedDevice = false;
   void manipulateSaveData(
       BuildContext context, TickerProviderStateMixin ticker) async {
     _initSplashLoading(ticker);
-    if (!await _isRootedDevice()) {
+    await _isRootedDevice();
+    if (isRootedDevice) {
       await Future.delayed(const Duration(seconds: 3));
       AutoRouter.of(context).push(const OnboardingRoute());
     } else {
@@ -29,9 +30,11 @@ class SplashController {
 
   Future<bool> _isRootedDevice() async {
     if (Platform.isIOS) {
-      return await FlutterJailbreakDetection.jailbroken;
+      isRootedDevice =  await FlutterJailbreakDetection.jailbroken;
+      return isRootedDevice;
     } else {
-      return await FlutterJailbreakDetection.developerMode;
+      isRootedDevice =  await FlutterJailbreakDetection.developerMode;
+      return isRootedDevice;
     }
   }
 }
