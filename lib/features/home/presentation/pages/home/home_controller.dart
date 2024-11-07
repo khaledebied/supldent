@@ -11,7 +11,7 @@ class HomeController {
     ),
 
     HomeTabsModel(
-      page: Container(color: Colors.red),
+      page: const HomeInvestmentScreen(),
       activeImage: Res.activeMenu,
       unActiveImage: Res.unActiveMenu,
     ),

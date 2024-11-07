@@ -33,7 +33,7 @@ class _EnterPhoneState extends State<EnterPhone> {
                 onTap: () => controller.onEnterPhone(context)),
             Gaps.vGap20,
             GestureDetector(
-              onTap: () {},
+              onTap: () => AutoRouter.of(context).push(HomeRoute(index: 1)),
               child: Text(
                 "دخول كضيف",
                 textAlign: TextAlign.center,
