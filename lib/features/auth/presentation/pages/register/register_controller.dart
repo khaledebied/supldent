@@ -41,7 +41,6 @@ class RegisterController {
     }
   }
 
-
   // void isDisabledButton() {
   //   idController.text.isEmpty &&
   //       emailController.text.isEmpty &&
@@ -49,6 +48,14 @@ class RegisterController {
   //       selectedPoliticalType == null;
   //   isDisabledCubit.onUpdateData(true);
   // }
+
+  Future<void> onClickTermsAndConditions(BuildContext context) async {
+
+    await AppBottomSheets.showScrollableBodyFixedHeaderSheet(
+        context: context,
+        builder: (context) => const  TermsAndConditionsSheetView(data: "",));
+
+  }
 }
 
 class UserTypeModel {

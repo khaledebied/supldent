@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_tdd/core/localization/translate.dart';
 
 extension Validator on String {
@@ -59,6 +60,8 @@ extension Validator on String {
       return message ?? Translate.s.fillField;
     } else if (length < 9) {
       return message ?? Translate.s.phoneValidation;
+    }else if (!trim().startsWith("5")) {
+      return "رقم الهاتف يجب أن يبدأ بـ 5";
     }
     return null;
   }
@@ -83,6 +86,17 @@ extension Validator on String {
     }
     return null;
   }
+
+  String? validateNationalId() {
+    if (trim().isEmpty) {
+      return "من فضلك أدخل الرقم الوطني";
+    } else if (length == 10 && !trim().startsWith("1")) {
+      return "التسجيل حالياً متاح فقط للمواطنين السعوديين ";
+    }else if (length < 10) {
+      return "تأكد من الرقم المدخل.";
+    }
+    return null;
+  }
 }
 
 String? validateDropDown(dynamic model, {String? message}) {
@@ -90,8 +104,6 @@ String? validateDropDown(dynamic model, {String? message}) {
     return message ?? Translate.s.fillField;
   }
   return null;
-
-
 }
 
 bool validatePin(String pin) {
@@ -102,7 +114,19 @@ bool validatePin(String pin) {
   if (!RegExp(r'^\d{6}$').hasMatch(pin)) return false;
 
   // Check for sequential numbers (e.g., 123456 or 654321)
-  final sequentialPatterns = ['012345', '123456', '234567', '345678', '456789', '567890', '987654', '876543', '765432', '654321', '543210'];
+  final sequentialPatterns = [
+    '012345',
+    '123456',
+    '234567',
+    '345678',
+    '456789',
+    '567890',
+    '987654',
+    '876543',
+    '765432',
+    '654321',
+    '543210'
+  ];
   if (sequentialPatterns.any((pattern) => pin.contains(pattern))) {
     return false;
   }

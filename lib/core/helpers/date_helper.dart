@@ -38,11 +38,12 @@ class DateHelper {
       BuildContext context, Function(DateTime? date) onConfirm, String title) {
     DateTime maxDate = DateTime(2050, 12, 31);
     DateTime _date = DateTime.now();
-    return Container(
+    return
+      Container(
       height: 370,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
-        color: context.colors.white,
+        color: context.colors.primary,
         borderRadius: BorderRadius.only(
           topLeft: const Radius.circular(20).r,
           topRight: const Radius.circular(20).r,
@@ -58,7 +59,7 @@ class DateHelper {
                 alignment: Alignment.topRight,
                 child: Icon(
                   Icons.clear,
-                  color: Colors.black,
+                  color: Colors.white,
                 )),
           ),
           Text(
@@ -66,15 +67,16 @@ class DateHelper {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w700,
-              color: context.colors.textColor,
+              color: context.colors.white,
             ),
           ),
           Gaps.vGap20,
           Expanded(
             child: CupertinoDatePicker(
+
               maximumDate: maxDate,
               minimumDate:  DateTime.now(),
-              initialDateTime:  DateTime.now(),
+              initialDateTime: DateTime.now(),
               onDateTimeChanged: (DateTime newDateTime) {
                 _date = newDateTime;
               },

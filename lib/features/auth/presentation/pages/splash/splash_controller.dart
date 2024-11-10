@@ -7,7 +7,7 @@ bool isRootedDevice = false;
       BuildContext context, TickerProviderStateMixin ticker) async {
     _initSplashLoading(ticker);
     await _isRootedDevice();
-    if (isRootedDevice) {
+    if (isRootedDevice==false) {
       await Future.delayed(const Duration(seconds: 3));
       AutoRouter.of(context).push(const OnboardingRoute());
     } else {

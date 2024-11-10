@@ -31,9 +31,11 @@ abstract class AppBottomSheets {
     return showModalBottomSheet<T>(
         context: context,
         backgroundColor: Colors.transparent,
-        isDismissible: true,
+        isDismissible: false,
         isScrollControlled: true,
-        enableDrag: true,
+        shape: const RoundedRectangleBorder(
+            borderRadius: Dimens.sheetBorderRadius),
+        enableDrag: false,
         builder: builder);
   }
 

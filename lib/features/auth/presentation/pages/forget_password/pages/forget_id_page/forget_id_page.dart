@@ -26,9 +26,9 @@ class _ForgetIdPageState extends State<ForgetIdPage> {
             type: TextInputType.number,
             action: TextInputAction.next,
 
-            validate: (val) => val?.validateEmpty(),
+            validate: (val) => val?.validateNationalId(),
             inputFormatters: [
-              LengthLimitingTextInputFormatter(9),
+              LengthLimitingTextInputFormatter(10),
               FilteringTextInputFormatter.digitsOnly,
               FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
             ],

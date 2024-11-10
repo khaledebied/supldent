@@ -19,13 +19,16 @@ class RegisterButtonWidget extends StatelessWidget {
                 "بالضغط على تأكيد فأنت توافق على ",
                 style: AppTextStyle.s11_w500(color: context.colors.textColor),
               ),
-              Text(
-                " الشروط والأحكام وسياسة الخصوصية ",
-                style: AppTextStyle.s11_w500(color: context.colors.textColor)
-                    .copyWith(
-                  decoration: TextDecoration.underline,
-                  decorationColor: context.colors.textColor,
-                  height: 1.5,
+              InkWell(
+                onTap: () => controller.onClickTermsAndConditions(context),
+                child: Text(
+                  " الشروط والأحكام وسياسة الخصوصية ",
+                  style: AppTextStyle.s11_w500(color: context.colors.textColor)
+                      .copyWith(
+                    decoration: TextDecoration.underline,
+                    decorationColor: context.colors.textColor,
+                    height: 1.5,
+                  ),
                 ),
               ),
             ],

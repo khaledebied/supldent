@@ -22,9 +22,9 @@ class RegisterFieldsWidget extends StatelessWidget {
               fieldTypes: FieldTypes.normal,
               type: TextInputType.number,
               action: TextInputAction.next,
-              validate: (val) => val?.validateEmpty(),
+              validate: (val) => val!.validateNationalId(),
               inputFormatters: [
-                LengthLimitingTextInputFormatter(9),
+                LengthLimitingTextInputFormatter(10),
                 FilteringTextInputFormatter.digitsOnly,
                 FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
               ],
@@ -124,7 +124,7 @@ class RegisterFieldsWidget extends StatelessWidget {
                     controller.politicalCubit
                         .onUpdateData(controller.political);
                   },
-                  icon: Res.money,
+                  icon: Res.politic,
                     validate: (val) => val
 
                 );
