@@ -52,6 +52,47 @@ class Dimens {
   static const double appBarHeight = 62;
   static const double searchBarHeight = 56;
 
+  static EdgeInsets marginH15V10 = const EdgeInsets.symmetric(horizontal: 15, vertical: 10).r;
+  static EdgeInsets marginH15 = const EdgeInsets.symmetric(horizontal: 15).r;
+  static EdgeInsets marginH15V8 = const EdgeInsets.symmetric(horizontal: 15, vertical: 8).r;
+  static EdgeInsets margiH10V15 = const EdgeInsets.symmetric(horizontal: 10, vertical: 15).r;
+  static EdgeInsets margiH10V10 = const EdgeInsets.symmetric(horizontal: 10, vertical: 10).r;
+  static EdgeInsets margiH10V5 = const EdgeInsets.symmetric(horizontal: 10, vertical: 5).r;
+  static EdgeInsets paddingH8V11 = const EdgeInsets.symmetric(horizontal: 8, vertical: 11).r;
+  static EdgeInsets paddingH5V12 = const EdgeInsets.symmetric(horizontal: 5, vertical: 12).r;
+
+  static EdgeInsets paddingH5V8 = const EdgeInsets.symmetric(horizontal: 5, vertical: 8).r;
+  static EdgeInsets paddingH20V15 = const EdgeInsets.symmetric(horizontal: 20, vertical: 15).r;
+  static EdgeInsets paddingH20V10 = const EdgeInsets.symmetric(horizontal: 20, vertical: 10).r;
+  static EdgeInsets paddingH15V20 = const EdgeInsets.symmetric(horizontal: 15, vertical: 20).r;
+  static EdgeInsets paddingH6V11 = const EdgeInsets.symmetric(horizontal: 6, vertical: 11).r;
+  static EdgeInsets paddingOnlyTop5 = const EdgeInsets.only(top: 8).r;
+  static EdgeInsets paddingOnlyBottom15 = const EdgeInsets.only(bottom: 15).r;
+  static EdgeInsets paddingT10B20 = const EdgeInsets.only(top: 10,bottom: 20).r;
+  static EdgeInsets paddingT20B10 = const EdgeInsets.only(top: 20,bottom: 10).r;
+  static EdgeInsets paddingAll30 = const EdgeInsets.all(30).r;
+
+
+  static EdgeInsets marginBottom30 = const EdgeInsets.only(bottom: 30).r;
+  static EdgeInsets marginV5 = const EdgeInsets.symmetric( vertical: 5).r;
+  static EdgeInsets marginH20 = const EdgeInsets.symmetric( horizontal: 20).r;
+  static EdgeInsets marginV10 = const EdgeInsets.symmetric( vertical: 10).r;
+  static EdgeInsets marginV20 = const EdgeInsets.symmetric( vertical: 20).r;
+  static EdgeInsets paddingV15 = const EdgeInsets.symmetric(vertical: 15).r;
+  static EdgeInsets paddingV20 = const EdgeInsets.symmetric(vertical: 20).r;
+
+  static EdgeInsets paddingV11 = const EdgeInsets.symmetric(vertical: 11).r;
+  static EdgeInsets paddingV25 = const EdgeInsets.symmetric(vertical: 25).r;
+  static EdgeInsets paddingV30 = const EdgeInsets.symmetric(vertical: 30).r;
+  static EdgeInsets paddingV10 = const EdgeInsets.symmetric(vertical: 10).r;
+  static EdgeInsets paddingH10 = const EdgeInsets.symmetric(horizontal: 10).r;
+  static EdgeInsets paddingH15 = const EdgeInsets.symmetric(horizontal: 15).r;
+  static EdgeInsets paddingH5 = const EdgeInsets.symmetric(horizontal: 5).r;
+
   static const BorderRadius sheetBorderRadius = BorderRadius.vertical(top: Radius.circular(20));
   static const BorderRadius borderRadius5PX = BorderRadius.all(Radius.circular(10));
+  static const BorderRadius borderRadius30PX = BorderRadius.all(Radius.circular(30));
+  static const BorderRadius borderRadius50PX = BorderRadius.all(Radius.circular(50));
+  static const BorderRadius bottomSheetRadius = BorderRadius.only(topRight: Radius.circular(25), topLeft: Radius.circular(25));
+  static  BorderRadius cirBorderRadius(double radius) =>  BorderRadius.all(Radius.circular(radius)).r;
 }

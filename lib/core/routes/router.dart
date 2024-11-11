@@ -10,6 +10,7 @@ class AppRouter extends $AppRouter {
     ...authRoute,
     ...baseRoute,
     ...profileRoute,
+    ...homeInvestmentRoute,
   ];
 }
 

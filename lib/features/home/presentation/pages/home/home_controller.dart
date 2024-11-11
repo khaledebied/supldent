@@ -10,7 +10,11 @@ class HomeController {
       unActiveImage: Res.unActiveDashboard,
     ),
     HomeTabsModel(
-      page: Container(color: Colors.red),
+      page: CustomTapBarPages(
+        tabsBloc: GenericBloc(0),
+        firstTab: const HomeLoanScreen(),
+        secondTab: const HomeInvestmentScreen(),
+      ),
       activeImage: Res.activeMenu,
       unActiveImage: Res.unActiveMenu,
     ),
