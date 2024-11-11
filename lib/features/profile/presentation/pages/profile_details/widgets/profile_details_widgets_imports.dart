@@ -15,9 +15,11 @@ import 'package:flutter_tdd/core/widgets/custom_empty_card.dart';
 import 'package:flutter_tdd/features/profile/presentation/pages/profile_details/profile_details_imports.dart';
 import 'package:flutter_tdd/res.dart';
 
+
 part 'change_email_widget.dart';
 part 'change_pass_widget.dart';
 part 'delete_account_widget.dart';
 part 'change_email_sheet_widget.dart';
 part 'change_pass_sheet_widget.dart';
 part 'profile_details_widget.dart';
+part 'custom_profile_details_card.dart';

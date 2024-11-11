@@ -13,7 +13,7 @@ class LogoutBtnWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 InkWell(
-                  onTap: () => AutoRouter.of(context).push(const EnterPhoneRoute()),
+                  onTap: () => AutoRouter.of(context).push( EnterPhoneRoute()),
                   child: Text(
                     "نعم",
                     style: AppTextStyle.s17_w700(
