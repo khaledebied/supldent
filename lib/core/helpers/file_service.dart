@@ -171,5 +171,18 @@ class AppFileService {
     }
   }
 
+  Future<File?> getImageFile(BuildContext context) async {
+    FocusScope.of(context).requestFocus(FocusNode());
+    FilePickerResult? result = await FilePicker.platform.pickFiles(
+      type: FileType.image,
+      allowMultiple: false,
+    );
+    if (result != null) {
+      File imageFile = File(result.files.single.path!);
+      return imageFile;
+    }
+    return null;
+  }
+
 }
 

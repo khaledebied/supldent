@@ -7,7 +7,7 @@ class BankAccountWidget extends StatelessWidget {
     return CustomCardWidget(
       icon: Res.bankAccountIcon,
       text: "الحساب البنكي",
-      onTap: () {},
+      onTap: () => AutoRouter.of(context).push(const BankAccountRoute()),
     );
   }
 }

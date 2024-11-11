@@ -10,8 +10,9 @@ import '../../constants/gaps.dart';
 class ErrorBottomSheetView extends StatelessWidget {
   final String errorTitle;
   final String? title;
+  final Widget? actionButtons;
 
-  const ErrorBottomSheetView({super.key, required this.errorTitle, this.title});
+  const ErrorBottomSheetView({super.key, required this.errorTitle, this.actionButtons,this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +74,8 @@ class ErrorBottomSheetView extends StatelessWidget {
               ),
             ],
           ),
-          Gaps.vGap32
+          Gaps.vGap32,
+          actionButtons ?? Gaps.empty,
         ],
       ),
     );

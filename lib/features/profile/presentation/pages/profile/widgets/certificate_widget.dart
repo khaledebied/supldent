@@ -7,7 +7,12 @@ class CertificateWidget extends StatelessWidget {
     return CustomCardWidget(
       icon: Res.certificateIcon,
       text: "شهاده اللجنه الشرعيه",
-      onTap: () {},
+      onTap: () async{
+        showImageViewer(
+            context,
+            const AssetImage(Res.certificate),
+            onViewerDismissed: () {});
+      },
     );
   }
 }

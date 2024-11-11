@@ -7,7 +7,7 @@ class FaqWidget extends StatelessWidget {
     return CustomCardWidget(
       icon: Res.faqIcon,
       text: "الاسئله الشائعه",
-      onTap: () {},
+      onTap: () => AutoRouter.of(context).push(const FaqRoute()),
     );
   }
 }

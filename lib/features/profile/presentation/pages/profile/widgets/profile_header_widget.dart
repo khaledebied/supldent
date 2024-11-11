@@ -14,13 +14,9 @@ class ProfileHeaderWidget extends StatelessWidget {
             color: context.colors.primary,
           ),
         ),
-        Container(
-          padding: const EdgeInsets.all(6).h,
-          decoration: BoxDecoration(
-            color: context.colors.white,
-            borderRadius: BorderRadius.circular(24).r,
-          ),
-          child: SvgPicture.asset(Res.notification),
+        InkWell(
+          onTap: () => AutoRouter.of(context).push(const NotificationsRoute()),
+          child: const NotifyIconWidget(),
         ),
       ],
     );

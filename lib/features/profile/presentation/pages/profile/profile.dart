@@ -16,7 +16,7 @@ class _ProfileState extends State<Profile> {
     return Container(
       color: context.colors.background,
       child: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10).w,
+        padding: Dimens.listViewPadding,
         children: [
           Gaps.vGap40,
           const ProfileHeaderWidget(),

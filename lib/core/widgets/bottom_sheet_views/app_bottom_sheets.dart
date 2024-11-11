@@ -28,15 +28,11 @@ abstract class AppBottomSheets {
     required BuildContext context,
     required WidgetBuilder builder,
   }) {
-    return showModalBottomSheet<T>(
-        context: context,
-        backgroundColor: Colors.transparent,
-        isDismissible: false,
+    return showModalBottomSheet<T>(context: context, backgroundColor: Colors.transparent, isDismissible: false,
         isScrollControlled: true,
         shape: const RoundedRectangleBorder(
             borderRadius: Dimens.sheetBorderRadius),
-        enableDrag: false,
-        builder: builder);
+        enableDrag: false, builder: builder);
   }
 
   static Future<T?> showErrorBottomSheet<T>({
@@ -52,8 +48,7 @@ abstract class AppBottomSheets {
         isDismissible: isDismissible,
         isScrollControlled: false,
         enableDrag: false,
-        shape: const RoundedRectangleBorder(
-            borderRadius: Dimens.sheetBorderRadius),
+        shape: const RoundedRectangleBorder(borderRadius: Dimens.sheetBorderRadius),
         builder: (context) {
           return ErrorBottomSheetView(errorTitle: errorTitle,title: title,);
         }).then((value) {
@@ -192,10 +187,7 @@ static Future<T?> showUseBiometricSheet<T>({
     });
   }
 
-  static Future<T?> showScrollableBody<T>(
-      {required BuildContext context,
-      required WidgetBuilder builder,
-      BoxConstraints? constraints}) {
+  static Future<T?> showScrollableBody<T>({required BuildContext context, required WidgetBuilder builder, BoxConstraints? constraints}) {
     return showModalBottomSheet<T>(
       context: context,
       backgroundColor: context.colors.white,
@@ -210,6 +202,54 @@ static Future<T?> showUseBiometricSheet<T>({
       builder: builder,
     );
   }
+
+  static Future<T?> showCustomErrorSheet<T>(
+    Widget? actionButtons, {
+    required BuildContext context,
+    required String errorTitle,
+    bool isDismissible = false,
+  }) {
+    return showModalBottomSheet<T>(
+        context: context,
+        backgroundColor: Colors.transparent,
+        isDismissible: true,
+        isScrollControlled: false,
+        enableDrag: false,
+        shape: const RoundedRectangleBorder(borderRadius: Dimens.sheetBorderRadius),
+        builder: (context) {
+          return ErrorBottomSheetView(
+            errorTitle: errorTitle,
+            actionButtons: actionButtons,
+          );
+        });
+  }
+
+  static Future<T?> showBasicSheet<T>({required Widget child, required BuildContext context}) {
+    return showModalBottomSheet<T>(
+        context: context,
+        backgroundColor: Colors.transparent,
+        isDismissible: true,
+        isScrollControlled: true,
+        enableDrag: false,
+        shape: const RoundedRectangleBorder(borderRadius: Dimens.sheetBorderRadius),
+        builder: (context) {
+          return Container(
+            width: MediaQuery.sizeOf(context).width,
+            margin: EdgeInsets.symmetric(
+              horizontal: 0.w,
+            ),
+            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.w),
+            decoration: BoxDecoration(
+              color: context.colors.white,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(20.r),
+                topRight: Radius.circular(20.r),
+              ),
+            ),
+            child: child,
+          );
+        });
+  }
 }
 
 class SheetActionButton {
@@ -219,9 +259,7 @@ class SheetActionButton {
   const SheetActionButton({required this.title, required this.onPressed});
 
   factory SheetActionButton.cancel() {
-    return SheetActionButton(
-        title: Translate.s.cancel,
-        onPressed: () => GetIt.instance<AppRouter>().pop());
+    return SheetActionButton(title: Translate.s.cancel, onPressed: () => GetIt.instance<AppRouter>().pop());
   }
 }
 
@@ -252,9 +290,7 @@ class _ScaffoldSheetWidgetState extends State<ScaffoldSheetWidget> {
                   width: 70,
                   height: 4,
                   margin: EdgeInsets.only(top: 10.h),
-                  decoration: const BoxDecoration(
-                      color: Color(0xffD9D9D9),
-                      borderRadius: BorderRadius.all(Radius.circular(10))),
+                  decoration: const BoxDecoration(color: Color(0xffD9D9D9), borderRadius: BorderRadius.all(Radius.circular(10))),
                 ),
                 Gaps.vGap20,
                 Column(
@@ -308,9 +344,7 @@ class ForceUpdateSheet extends StatelessWidget {
                   Container(
                     width: 70,
                     height: 4,
-                    decoration: const BoxDecoration(
-                        color: Color(0xffD9D9D9),
-                        borderRadius: BorderRadius.all(Radius.circular(10))),
+                    decoration: const BoxDecoration(color: Color(0xffD9D9D9), borderRadius: BorderRadius.all(Radius.circular(10))),
                   ),
                   Gaps.vGap20,
                   Image.asset(
@@ -321,23 +355,18 @@ class ForceUpdateSheet extends StatelessWidget {
                   Gaps.vGap12,
                   Text(
                     Translate.s.newUpdate,
-                    style: AppTextStyle.s20_w600(color: context.colors.primary)
-                        .copyWith(height: 1.5),
+                    style: AppTextStyle.s20_w600(color: context.colors.primary).copyWith(height: 1.5),
                     textAlign: TextAlign.center,
                   ),
                   Gaps.vGap12,
                   Text(
                     Translate.s.newUpdateDesc,
-                    style:
-                        AppTextStyle.s16_w500(color: context.colors.textColor)
-                            .copyWith(height: 1.5),
+                    style: AppTextStyle.s16_w500(color: context.colors.textColor).copyWith(height: 1.5),
                   ),
                   Gaps.vGap12,
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 30),
-                    child: AppTextButton.maxPrimary(
-                        text: Translate.s.update,
-                        onPressed: () => getIt<Utilities>().redirectToStore()),
+                    child: AppTextButton.maxPrimary(text: Translate.s.update, onPressed: () => getIt<Utilities>().redirectToStore()),
                   ),
                 ],
               ),

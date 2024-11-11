@@ -9,13 +9,14 @@ class ProfileDetails extends StatefulWidget {
 }
 
 class _ProfileDetailsState extends State<ProfileDetails> {
+  final ProfileDetailsController controller = ProfileDetailsController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: context.colors.background,
       appBar: const DefaultAppBar(title: "البيانات الشخصية"),
       body: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10).w,
+        padding: Dimens.listViewPadding,
         children: [
           const UserInfoWidget(),
           Gaps.vGap24,
@@ -23,7 +24,7 @@ class _ProfileDetailsState extends State<ProfileDetails> {
           Gaps.vGap24,
           const ChangeEmailWidget(),
           Gaps.vGap24,
-          const ChangePassWidget(),
+          ChangePassWidget(controller: controller),
           Gaps.vGap40,
           const DeleteAccountWidget(),
         ],

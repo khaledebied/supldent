@@ -1,4 +1,5 @@
-part of'profile_widgets_imports.dart';
+part of 'profile_widgets_imports.dart';
+
 class ContactUsWidget extends StatelessWidget {
   const ContactUsWidget({super.key});
 
@@ -7,7 +8,7 @@ class ContactUsWidget extends StatelessWidget {
     return CustomCardWidget(
       icon: Res.contactUsIcon,
       text: "تواصل معنا",
-      onTap: () {},
+      onTap: () => AutoRouter.of(context).push(const ContactUsRoute()),
     );
   }
 }

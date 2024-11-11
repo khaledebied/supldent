@@ -7,7 +7,11 @@ class RateAppWidget extends StatelessWidget {
     return CustomCardWidget(
       icon: Res.rateAppIcon,
       text: "قيم التطبيق",
-      onTap: () {},
+      onTap: () async{
+        final inAppReview = InAppReview.instance;
+        await inAppReview.openStoreListing(
+            appStoreId: "6451109474");
+      },
     );
   }
 }

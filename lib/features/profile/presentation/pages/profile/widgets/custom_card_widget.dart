@@ -23,7 +23,7 @@ class CustomCardWidget extends StatelessWidget {
               Text(
                 text,
                 style: AppTextStyle.s13_w500(
-                  color: context.colors.textColor,
+                  color: context.colors.profileTextColor,
                 ),
               ),
             ],

@@ -7,7 +7,9 @@ class AboutAppWidget extends StatelessWidget {
     return CustomCardWidget(
       icon: Res.moreInfoIcon,
       text: "عن MONEYMOON",
-      onTap: () {},
+      onTap: () async{
+        await ShareServices().launchURL(url: 'http://moneymoon.sa/');
+      },
     );
   }
 }

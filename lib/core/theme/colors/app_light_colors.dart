@@ -39,6 +39,9 @@ class AppLightColors extends AppColors {
   Color get textColor => const Color(0xff3C4245);
 
   @override
+  Color get profileTextColor => const Color(0xff181D27);
+
+  @override
   Color get textGreyColor => const Color(0xFFAFB5C5);
 
   @override
@@ -46,6 +49,12 @@ class AppLightColors extends AppColors {
 
   @override
   Color get dangerColor => const Color(0xFFE04141);
+
+  @override
+  Color get disableButton => const Color(0xFFC5D9E7);
+
+  @override
+  Color get answerColor => const Color(0xFF777E90);
   @override
   Color get tealColor => const Color(0xFF319795);
 }
