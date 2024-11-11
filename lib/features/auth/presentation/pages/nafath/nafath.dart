@@ -12,6 +12,13 @@ class Nafath extends StatefulWidget {
 }
 
 class _NafathState extends State<Nafath> {
+  NafathController controller = NafathController();
+
+  @override
+  void initState() {
+    controller.showSuccessNafathSheet(context, widget.isPolitician, widget.phone);
+    super.initState();
+  }
 
 
   @override
@@ -28,15 +35,7 @@ class _NafathState extends State<Nafath> {
                   padding: const EdgeInsets.symmetric(horizontal: 70),
                   children: [
                     Gaps.vGap(80),
-                    InkWell(
-                        onTap: () {
-                          Navigator.of(context).push( MaterialPageRoute(builder: (context) => PinCodeRegister(
-                            phone: widget.phone,
-                            isPolitician: widget.isPolitician,
-                            fromRegister: true
-                          )));
-                        },
-                        child: const NafathHeaderImage()),
+                    const NafathHeaderImage(),
                     Gaps.vGap50,
                     const NafathTitleTextWidget(),
                     Gaps.vGap16,

@@ -71,8 +71,18 @@
      "phoneFormatError":"Please enter right Saudi mobile number",
      "enterAsGuest": "Login as a guest",
      "enterOtp": "Enter OTP",
-     "otpDesc": "sent to the number:",
-     "resendCode":"Resend code"
+     "otpDesc": "Sent to the number:",
+     "resendCode":"Resend code",
+     "register":"Register",
+     "nationalId":"National ID or Iqama",
+     "email":"Email",
+     "inComeSource":"Source of income",
+     "political":"Are you politically exposed?",
+     "byClickYouAccept":"By clicking confirm, you agree to ",
+     "termsAndConditions":" Terms and Conditions and Privacy policy"
+
+
+
 
 
 

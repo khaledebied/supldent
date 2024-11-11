@@ -33,11 +33,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "app_confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
         "autoTrans": MessageLookupByLibrary.simpleMessage(
             "With automatic and easy execution without attaching any documents."),
+        "byClickYouAccept": MessageLookupByLibrary.simpleMessage(
+            "By clicking confirm, you agree to "),
         "camera": MessageLookupByLibrary.simpleMessage("Camera"),
         "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
         "confirmValidation": MessageLookupByLibrary.simpleMessage(
             "Please enter the password identical"),
         "done": MessageLookupByLibrary.simpleMessage("Done"),
+        "email": MessageLookupByLibrary.simpleMessage("Email"),
         "enterAsGuest":
             MessageLookupByLibrary.simpleMessage("Login as a guest"),
         "enterOtp": MessageLookupByLibrary.simpleMessage("Enter OTP"),
@@ -72,6 +75,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Failure Actions"),
         "fillField":
             MessageLookupByLibrary.simpleMessage("Please enter this field"),
+        "inComeSource":
+            MessageLookupByLibrary.simpleMessage("source of income"),
         "internetError": MessageLookupByLibrary.simpleMessage(
             "No internet connection... Connect to the internet and try again."),
         "internetErrorTitle":
@@ -99,6 +104,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Please enter a valid email"),
         "nameValidation": MessageLookupByLibrary.simpleMessage(
             "Should be more than 8 and less than 30"),
+        "nationalId":
+            MessageLookupByLibrary.simpleMessage("National ID or Iqama"),
         "newUpdate":
             MessageLookupByLibrary.simpleMessage("New update available"),
         "newUpdateDesc": MessageLookupByLibrary.simpleMessage(
@@ -107,8 +114,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "noResults": MessageLookupByLibrary.simpleMessage("No Results"),
         "no_internet_connection":
             MessageLookupByLibrary.simpleMessage("No internet connection"),
-        "otpDesc": MessageLookupByLibrary.simpleMessage(
-            "Which will be sent to the number:"),
+        "otpDesc": MessageLookupByLibrary.simpleMessage("sent to the number:"),
         "passValidation": MessageLookupByLibrary.simpleMessage(
             "Should have Upper and Lower case, numbers and special characters"),
         "phoneFormatError": MessageLookupByLibrary.simpleMessage(
@@ -116,6 +122,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "phoneValidation": MessageLookupByLibrary.simpleMessage(
             "Please enter a valid mobile phone"),
         "pick": MessageLookupByLibrary.simpleMessage("Pick"),
+        "political": MessageLookupByLibrary.simpleMessage(
+            "Are you politically exposed?"),
+        "register": MessageLookupByLibrary.simpleMessage("Register"),
         "registeredInAbsher":
             MessageLookupByLibrary.simpleMessage("\'registered in Absher\'"),
         "resendCode": MessageLookupByLibrary.simpleMessage("Resend code"),
@@ -136,6 +145,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Start your journey"),
         "startJourneyWith":
             MessageLookupByLibrary.simpleMessage("Start your journey with"),
+        "termsAndConditions": MessageLookupByLibrary.simpleMessage(
+            " terms and conditions and privacy policy"),
         "tryAgain": MessageLookupByLibrary.simpleMessage("TRY AGAIN"),
         "update": MessageLookupByLibrary.simpleMessage("Update"),
         "vpnConnection": MessageLookupByLibrary.simpleMessage(

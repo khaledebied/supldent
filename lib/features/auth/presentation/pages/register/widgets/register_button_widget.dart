@@ -9,29 +9,31 @@ class RegisterButtonWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        InkWell(
-          onTap: () => controller.getTermsAndConditions(),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text(
-                "بالضغط على تأكيد فأنت توافق على ",
-                style: AppTextStyle.s11_w500(color: context.colors.textColor),
-              ),
-              InkWell(
-                onTap: () => controller.onClickTermsAndConditions(context),
-                child: Text(
-                  " الشروط والأحكام وسياسة الخصوصية ",
-                  style: AppTextStyle.s11_w500(color: context.colors.textColor)
-                      .copyWith(
-                    decoration: TextDecoration.underline,
-                    decorationColor: context.colors.textColor,
-                    height: 1.5,
+        FittedBox(
+          child: InkWell(
+            onTap: () => controller.getTermsAndConditions(),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  Translate.s.byClickYouAccept,
+                  style: AppTextStyle.s11_w500(color: context.colors.textColor),
+                ),
+                InkWell(
+                  onTap: () => controller.onClickTermsAndConditions(context),
+                  child: Text(
+                   Translate.s.termsAndConditions,
+                    style: AppTextStyle.s11_w500(color: context.colors.textColor)
+                        .copyWith(
+                      decoration: TextDecoration.underline,
+                      decorationColor: context.colors.textColor,
+                      height: 1.5,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
         Gaps.vGap20,
@@ -41,7 +43,7 @@ class RegisterButtonWidget extends StatelessWidget {
             return DisableWidget(
               isDisable: false,
               child: LoadingButton(
-                title: "تأكيد",
+                title: Translate.s.app_confirm,
                 btnKey: controller.btnKey,
                 onTap: () => controller.onConfirmRegister(context),
               ),

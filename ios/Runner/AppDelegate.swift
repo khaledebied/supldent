@@ -1,6 +1,5 @@
 import UIKit
 import Flutter
-import GoogleMaps
 
 @main
 @objc class AppDelegate: FlutterAppDelegate {
@@ -9,8 +8,6 @@ import GoogleMaps
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-      GMSServices.provideAPIKey("AIzaSyBMt1gYV4ebnSmvdMTJlPsuKznmuMZ0Mik")
-
       let controller : FlutterViewController = window?.rootViewController as! FlutterViewController
           displayLink = CADisplayLink(target: self, selector: #selector(displayLinkCallback))
           displayLink!.add(to: .current, forMode: .default)

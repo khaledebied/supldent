@@ -33,11 +33,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "app_confirm": MessageLookupByLibrary.simpleMessage("تأكيد"),
         "autoTrans": MessageLookupByLibrary.simpleMessage(
             "بتنفيذ آلي وسهل وبدون إرفاق أي مستندات"),
+        "byClickYouAccept": MessageLookupByLibrary.simpleMessage(
+            " بالضغط على تأكيد فأنت توافق على "),
         "camera": MessageLookupByLibrary.simpleMessage("الكاميرا"),
         "cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
         "confirmValidation": MessageLookupByLibrary.simpleMessage(
             "من فضلك ادخل كلمة المرورمتطابق"),
         "done": MessageLookupByLibrary.simpleMessage("تم"),
+        "email": MessageLookupByLibrary.simpleMessage("البريد الإلكتروني"),
         "enterAsGuest": MessageLookupByLibrary.simpleMessage("دخول كضيف"),
         "enterOtp": MessageLookupByLibrary.simpleMessage("أدخل رمز التحقق"),
         "enterPhoneNumber":
@@ -69,6 +72,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تأكد من إتصالك بالانترنيت"),
         "failureActions": MessageLookupByLibrary.simpleMessage("إجراءات الفشل"),
         "fillField": MessageLookupByLibrary.simpleMessage("الرجاء ملء الحقل"),
+        "inComeSource": MessageLookupByLibrary.simpleMessage("مصدر الدخل"),
         "internetError": MessageLookupByLibrary.simpleMessage(
             "لا يوجد اتصال بالانترنت... الرجاء الاتصال بالانترنت والمحاولة مرة أخرى."),
         "internetErrorTitle":
@@ -97,6 +101,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("من فضلك ادخل البريد صحيحا"),
         "nameValidation": MessageLookupByLibrary.simpleMessage(
             "يجب أن يكون أكثر من ٨ احرف واقل من ٣٠"),
+        "nationalId":
+            MessageLookupByLibrary.simpleMessage("رقم الهوية أو الإقامة"),
         "newUpdate": MessageLookupByLibrary.simpleMessage("تحديث جديد متاح"),
         "newUpdateDesc": MessageLookupByLibrary.simpleMessage(
             "حدّث التطبيق واستمتع بتجربة أفضل و أسرع"),
@@ -112,6 +118,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "phoneValidation":
             MessageLookupByLibrary.simpleMessage("من فضلك ادخل الجوال صحيحا"),
         "pick": MessageLookupByLibrary.simpleMessage("اختيار"),
+        "political":
+            MessageLookupByLibrary.simpleMessage("هل أنت شخص معرّض سياسياً ؟"),
+        "register": MessageLookupByLibrary.simpleMessage("تسجيل"),
         "registeredInAbsher":
             MessageLookupByLibrary.simpleMessage("مسجل في أبشر"),
         "resendCode": MessageLookupByLibrary.simpleMessage("أرسل الكود"),
@@ -131,6 +140,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "startJourney": MessageLookupByLibrary.simpleMessage("ابدأ رحلتك"),
         "startJourneyWith":
             MessageLookupByLibrary.simpleMessage("ابدأ رحلتك مع"),
+        "termsAndConditions": MessageLookupByLibrary.simpleMessage(
+            " الشروط والأحكام وسياسة الخصوصية "),
         "tryAgain": MessageLookupByLibrary.simpleMessage("حاول مجددا"),
         "update": MessageLookupByLibrary.simpleMessage("تحديث"),
         "vpnConnection": MessageLookupByLibrary.simpleMessage(

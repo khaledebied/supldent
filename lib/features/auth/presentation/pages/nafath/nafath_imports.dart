@@ -5,6 +5,7 @@ import 'package:flutter_tdd/features/auth/presentation/pages/nafath/widgets/nafa
 import 'package:flutter_tdd/features/auth/presentation/pages/pin_code_register/pin_code_register_imports.dart';
 
 import '../../../../../core/constants/gaps.dart';
+import '../../../../../core/widgets/bottom_sheet_views/app_bottom_sheets.dart';
 import '../../../../../core/widgets/custom_back_button_widget.dart';
 
 part 'nafath.dart';

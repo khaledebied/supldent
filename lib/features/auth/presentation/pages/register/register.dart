@@ -38,7 +38,7 @@ class _RegisterState extends State<Register> {
                     Gaps.vGap20,
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: Text("تسجيل",
+                      child: Text(Translate.s.register,
                           style: AppTextStyle.s24_w700(
                               color: context.colors.primary),
                           textAlign: TextAlign.start),

@@ -14,7 +14,7 @@ class RegisterFieldsWidget extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-           const  CustomFieldHeaderText(title: "رقم الهوية أو الإقامة"),
+             CustomFieldHeaderText(title: Translate.s.nationalId),
             GenericTextField(
               controller: controller.idController,
               contentPadding: const EdgeInsets.all(20).r,
@@ -38,7 +38,7 @@ class RegisterFieldsWidget extends StatelessWidget {
               ),
             ),
             Gaps.vGap32,
-           const CustomFieldHeaderText(title: "البريد الإلكتروني"),
+            CustomFieldHeaderText(title: Translate.s.email),
             GenericTextField(
               controller: controller.emailController,
               contentPadding: const EdgeInsets.all(20).r,
@@ -57,7 +57,7 @@ class RegisterFieldsWidget extends StatelessWidget {
               ),
             ),
             Gaps.vGap32,
-            const CustomFieldHeaderText(title: "مصدر الدخل"),
+             CustomFieldHeaderText(title: Translate.s.inComeSource),
             BlocBuilder<GenericBloc<List<UserTypeModel>>,
                 GenericState<List<UserTypeModel>>>(
               bloc: controller.userTypesCubit,
@@ -88,7 +88,7 @@ class RegisterFieldsWidget extends StatelessWidget {
               },
             ),
             Gaps.vGap32,
-            const CustomFieldHeaderText(title: "هل أنت شخص معرّض سياسياً ؟"),
+             CustomFieldHeaderText(title: Translate.s.political),
             // Row(
             //   children: [
             //      const CustomFieldHeaderText(title: "هل أنت شخص معرّض سياسياً ؟"),

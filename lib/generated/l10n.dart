@@ -1,7 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-
 import 'intl/messages_all.dart';
 
 // **************************************************************************
@@ -761,10 +760,10 @@ class S {
     );
   }
 
-  /// `Which will be sent to the number:`
+  /// `sent to the number:`
   String get otpDesc {
     return Intl.message(
-      'Which will be sent to the number:',
+      'sent to the number:',
       name: 'otpDesc',
       desc: '',
       args: [],
@@ -776,6 +775,76 @@ class S {
     return Intl.message(
       'Resend code',
       name: 'resendCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Register`
+  String get register {
+    return Intl.message(
+      'Register',
+      name: 'register',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `National ID or Iqama`
+  String get nationalId {
+    return Intl.message(
+      'National ID or Iqama',
+      name: 'nationalId',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Email`
+  String get email {
+    return Intl.message(
+      'Email',
+      name: 'email',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `source of income`
+  String get inComeSource {
+    return Intl.message(
+      'source of income',
+      name: 'inComeSource',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Are you politically exposed?`
+  String get political {
+    return Intl.message(
+      'Are you politically exposed?',
+      name: 'political',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `By clicking confirm, you agree to `
+  String get byClickYouAccept {
+    return Intl.message(
+      'By clicking confirm, you agree to ',
+      name: 'byClickYouAccept',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// ` terms and conditions and privacy policy`
+  String get termsAndConditions {
+    return Intl.message(
+      ' terms and conditions and privacy policy',
+      name: 'termsAndConditions',
       desc: '',
       args: [],
     );

@@ -72,7 +72,14 @@
     "enterAsGuest": "دخول كضيف",
      "enterOtp": "أدخل رمز التحقق",
      "otpDesc": "المرسل على الرقم :",
-     "resendCode":"أرسل الكود"
+     "resendCode":"أرسل الكود",
+     "register":"تسجيل",
+     "nationalId":"رقم الهوية أو الإقامة",
+     "email":"البريد الإلكتروني",
+     "inComeSource":"مصدر الدخل",
+     "political":"هل أنت شخص معرّض سياسياً ؟",
+     "byClickYouAccept":" بالضغط على تأكيد فأنت توافق على ",
+     "termsAndConditions":" الشروط والأحكام وسياسة الخصوصية "
 
 
 

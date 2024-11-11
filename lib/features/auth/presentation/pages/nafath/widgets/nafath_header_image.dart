@@ -9,13 +9,10 @@ class NafathHeaderImage extends StatelessWidget {
       vertical: false,
       scale: true,
       duration: const Duration(milliseconds: 300),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.only(end: 50),
-        child: Image.asset(
-          Res.nafathMobile,
-          height: 150,
-          width: 150,
-        ),
+      child: Image.asset(
+        Res.nafathMobile,
+        height: 150,
+        width: 150,
       ),
     );
   }
