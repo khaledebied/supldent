@@ -1,4 +1,8 @@
-part of 'home_investment_screen_widgets_imports.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_tdd/core/constants/dimens.dart';
+import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
+import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
 
 class TapBarItemWidget extends StatelessWidget {
   final int index;
@@ -15,13 +19,11 @@ class TapBarItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var textColor =
-    current == index ? context.colors.white : context.colors.black;
+    current == index ? context.colors.white : context.colors.subTextGreyColor;
     var containerColor =
-    current == index ? context.colors.primary : context.colors.white;
+    current == index ? context.colors.primary : Colors.transparent;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10).w,
-      // padding: Dimens.margiH10V5,
-      // margin: Dimens.margiH10V5,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: containerColor,

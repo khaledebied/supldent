@@ -1,6 +1,7 @@
 {
   "@@locale": "ar",
   "tryAgain": "حاول مجددا",
+  "test": "اختبار",
   "error_internal_server": "حصل خطأ في السيرفر",
   "error_BadRequest_Error": "طلب غير صالح",
   "error_NotFound_Error": "لم يتم العثور على نتائج",

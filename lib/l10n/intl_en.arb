@@ -1,6 +1,7 @@
 {
   "@@locale": "en",
   "tryAgain": "TRY AGAIN",
+  "test": "NEW TEST",
   "error_internal_server": "INTERNAL SERVER ERROR",
   "error_BadRequest_Error": "BAD REQUEST",
   "error_NotFound_Error": "No result found",

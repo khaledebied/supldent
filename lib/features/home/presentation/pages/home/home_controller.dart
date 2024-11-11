@@ -9,13 +9,15 @@ class HomeController {
       activeImage: Res.activeDashboard,
       unActiveImage: Res.unActiveDashboard,
     ),
-
     HomeTabsModel(
-      page: const HomeInvestmentScreen(),
+      page: CustomTapBarPages(
+        tabsBloc: GenericBloc(0),
+        firstTab: const HomeLoanScreen(),
+        secondTab: const HomeInvestmentScreen(),
+      ),
       activeImage: Res.activeMenu,
       unActiveImage: Res.unActiveMenu,
     ),
-
     HomeTabsModel(
       page: const Profile(),
       activeImage: Res.activeProfile,
