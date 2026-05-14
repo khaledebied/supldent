@@ -24,9 +24,7 @@ class BiometricAuthHelper {
       }
       return await _auth.authenticate(
           localizedReason: 'Please authenticate to continue',
-          biometricOnly: false,
-          stickyAuth: true,
-          useErrorDialogs: true);
+      );
     } catch (e) {
       // Handle errors during authentication (e.g., user canceled).
       print("Biometric authentication failed: $e");

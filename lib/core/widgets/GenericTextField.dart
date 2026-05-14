@@ -6,6 +6,8 @@ import 'package:flutter_tdd/core/constants/input_field_style/custom_input_decora
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
 
+import '../theme/colors/app_colors.dart';
+
 class GenericTextField extends StatelessWidget {
   final TextEditingController? controller;
   final FocusNode? focusNode;
@@ -36,7 +38,13 @@ class GenericTextField extends StatelessWidget {
   final List<TextInputFormatter>? inputFormatters;
  final AutovalidateMode? autoValidateMode;
  final String? fontFamily;
- final TextDirection? textDirection;
+  final TextStyle? hintTextStyle;
+
+  final TextDirection? textDirection;
+  final TextAlign? hintAlign;
+  final TextAlign? textAlign;
+  final EdgeInsetsDirectional? hintPadding;
+
 
   const GenericTextField(
       {super.key,  this.label,
@@ -68,7 +76,7 @@ class GenericTextField extends StatelessWidget {
       required this.action,
       this.enableBorderColor,
       this.focusBorderColor,
-      required this.validate});
+      required this.validate, this.hintPadding, this.hintAlign, this.textAlign, this.hintTextStyle});
 
   @override
   Widget build(BuildContext context) {
@@ -118,7 +126,14 @@ class GenericTextField extends StatelessWidget {
       style: AppTextStyle.s16_w500(color: textColor??context.colors.black).copyWith(fontFamily: fontFamily),
       decoration: CustomInputDecoration(
         labelTxt: label,
-        hint: hint,
+        hint:  Padding(
+      padding: hintPadding??const EdgeInsetsDirectional.only(start: 15,bottom: 5),
+      child: Text(
+          hint ?? "",
+          textAlign: hintAlign,
+          style: hintTextStyle ?? AppTextStyle.s14_w400(color: AppColors.noContextInstance.blackOpacity)
+      ),
+    ),
         prefIcon: prefixIcon,
         sufIcon: suffixIcon,
         enableColor: enableBorderColor,

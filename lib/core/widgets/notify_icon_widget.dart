@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_tdd/core/bloc/notify_cubit/notify_cubit.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
-import 'package:flutter_tdd/features/profile/presentation/pages/notifications/notifications_imports.dart';
 import 'package:flutter_tdd/res.dart';
 
 class NotifyIconWidget extends StatelessWidget {
@@ -22,7 +21,7 @@ class NotifyIconWidget extends StatelessWidget {
       middleColor: Colors.transparent,
       transitionDuration: const Duration(milliseconds: 100),
       transitionType: ContainerTransitionType.fadeThrough,
-      openBuilder: (context, action) => const Notifications(),
+      openBuilder: (context, action) =>  Container(),
       closedBuilder: (context, action) => Badge(
         alignment: Alignment.topRight,
         isLabelVisible: count > 0,

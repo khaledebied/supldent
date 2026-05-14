@@ -10,7 +10,6 @@ import 'package:flutter_tdd/core/routes/router_imports.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/widgets/app_button.dart';
 import 'package:flutter_tdd/core/widgets/bottom_sheet_views/new_device_login_sheet_view.dart';
-import 'package:flutter_tdd/core/widgets/bottom_sheet_views/political_bottom_sheet_view.dart';
 import 'package:flutter_tdd/core/widgets/bottom_sheet_views/success_bottom_sheet_view.dart';
 import 'package:flutter_tdd/core/widgets/bottom_sheet_views/use_biometric_sheet_view.dart';
 import 'package:flutter_tdd/core/widgets/bottom_sheet_views/waiting_list_bottom_sheet_view.dart';
@@ -85,30 +84,7 @@ abstract class AppBottomSheets {
       return null;
     });
   }
-  static Future<T?> showPoliticalBottomSheet<T>({
-    required BuildContext context,
-    bool isDismissible = false,
-    Function()? onDismiss,
-  }) {
-    return showModalBottomSheet<T>(
-        context: context,
-        backgroundColor: Colors.transparent,
-        isDismissible: isDismissible,
-        isScrollControlled: false,
-        enableDrag: false,
-        shape: const RoundedRectangleBorder(
-            borderRadius: Dimens.sheetBorderRadius),
-        builder: (context) {
-          return const PoliticalBottomSheetView();
-        }).then((value) {
-      if (onDismiss != null) {
-        SchedulerBinding.instance.addPostFrameCallback((_) {
-          onDismiss;
-        });
-      }
-      return null;
-    });
-  }
+
   static Future<T?> showWaitingListBottomSheet<T>({
     required BuildContext context,
     required String errorTitle,

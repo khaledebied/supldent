@@ -35,9 +35,7 @@ class _NetworkBuilderViewState extends State<NetworkBuilderView>
     super.dispose();
   }
 
-  Future<bool> isVpnConnection() async {
-    return isVpnConnected = await VpnDetector().isVpnActive();
-  }
+
 
 
   Future<bool> isAppNeedForceUpdate() async {
@@ -46,7 +44,6 @@ class _NetworkBuilderViewState extends State<NetworkBuilderView>
 
   @override
   Widget build(BuildContext context) {
-    isVpnConnection();
     isAppNeedForceUpdate();
     return internetConnectivityBuilder(
       (ConnectivityStatus status) {
