@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_tdd/core/constants/CustomButtonAnimation.dart';
+import 'package:flutter_tdd/core/constants/dimens.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
 
@@ -51,9 +52,9 @@ class LoadingButton extends StatelessWidget {
             onTap: onTap,
             width: width ?? MediaQuery.of(context).size.width,
             minWidth: 45,
-            height: height??48.h,
+            height: height??45.h,
             color: color ?? context.colors.primary,
-            borderRadius: borderRadius ?? 20,
+            borderRadius: borderRadius ?? Dimens.buttonBorderRadius,
             borderSide: BorderSide(color: borderColor ?? border, width: 1),
             loader: Container(
               padding: const EdgeInsets.all(10),

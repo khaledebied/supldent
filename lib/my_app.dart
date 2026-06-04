@@ -38,7 +38,7 @@ class _MyAppState extends State<MyApp> {
               builder: (theme, darkTheme) {
                 return MaterialApp.router(
                   debugShowCheckedModeBanner: false,
-                  title: "Base TDD",
+                  title: "Supldent",
                   darkTheme: darkTheme,
                   theme: theme,
                   supportedLocales: S.delegate.supportedLocales,
@@ -63,8 +63,12 @@ class _MyAppState extends State<MyApp> {
                       getIt.get<AppRouter>().defaultRouteParser(),
                   builder: EasyLoading.init(builder: (ctx, child) {
                     ScreenUtil.init(ctx);
-                    return NetworkBuilderView(
-                      child: child!,
+                    return Directionality(
+                      textDirection:
+                          state.model.locale.languageCode == 'ar'
+                              ? TextDirection.rtl
+                              : TextDirection.ltr,
+                      child: NetworkBuilderView(child: child!),
                     );
                   }),
                 );

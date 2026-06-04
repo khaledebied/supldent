@@ -13,48 +13,73 @@ abstract class AppColors {
 
   static AppColors get fixedColors => _light;
 
-  static const Color snackBarGreenSuccess = Color(0xff03A89E);
-  static const Color snackBarRedError = Color(0xffBF1C00);
-  static const Color snackBarYellowAlert = Color(0xfffea632);
+  static AppColors get noContextInstance =>
+      getIt.get<GlobalContext>().context().read<DeviceCubit>().state.model.themeMode ==
+              AdaptiveThemeMode.dark
+          ? _dark
+          : _light;
 
-  static AppColors get noContextInstance => getIt.get<GlobalContext>().context().read<DeviceCubit>().state.model.themeMode == AdaptiveThemeMode.dark ? _dark : _light;
+  static AppColors of(BuildContext context) =>
+      context.read<DeviceCubit>().state.model.themeMode == AdaptiveThemeMode.dark
+          ? _dark
+          : _light;
 
-  static AppColors of(BuildContext context) => context.read<DeviceCubit>().state.model.themeMode == AdaptiveThemeMode.dark ? _dark : _light;
-
+  // ── Primary ───────────────────────────────────────────────────────────────
   Color get primary;
-
   Color get primaryLight;
 
+  // ── Accent / Secondary ────────────────────────────────────────────────────
   Color get secondary;
+  Color get tealColor;
+  Color get accent;
 
+  // ── Surfaces ──────────────────────────────────────────────────────────────
+  Color get background;
+  Color get white;
+  Color get appBarColor;
   Color get greyWhite;
 
-  Color get blackOpacity;
-
-  Color get appBarColor;
-
-  Color get white;
-
-  Color get black;
-
-  Color get green;
-
-  Color get background;
-
-  Color get disableGray;
-
+  // ── Text ──────────────────────────────────────────────────────────────────
   Color get textColor;
-
   Color get profileTextColor;
-
   Color get textGreyColor;
-
   Color get subTextGreyColor;
+  Color get answerColor;
 
-  Color get dangerColor;
-
+  // ── Utility ───────────────────────────────────────────────────────────────
+  Color get black;
+  Color get blackOpacity;
+  Color get disableGray;
   Color get disableButton;
 
-  Color get answerColor;
-  Color get tealColor;
+  // ── Semantic ──────────────────────────────────────────────────────────────
+  Color get green;
+  Color get dangerColor;
+
+  // ── Snack bar ─────────────────────────────────────────────────────────────
+  Color get snackBarGreenSuccess;
+  Color get snackBarRedError;
+  Color get snackBarYellowAlert;
+
+  // ── Stock alert (surface-dependent) ──────────────────────────────────────
+  Color get stockWarnBg;
+  Color get stockWarnBorder;
+
+  // ── Seller dashboard ──────────────────────────────────────────────────────
+  Color get sellerOrange;
+  Color get sellerOrangeDark;
+  Color get sellerOrangeLight;
+  Color get sellerAmberGradientStart;
+  Color get sellerAmberGradientEnd;
+  Color get sellerDeepOrange;
+  Color get sellerPendingBannerStart;
+  Color get sellerNavy;
+
+  // ── Order status ──────────────────────────────────────────────────────────
+  Color get orderStatusNew;
+  Color get orderStatusConfirmed;
+  Color get orderStatusProcessing;
+  Color get orderStatusShipped;
+  Color get orderStatusDelivered;
+  Color get orderStatusCancelled;
 }

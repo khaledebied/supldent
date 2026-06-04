@@ -7,6 +7,8 @@ class Res {
   static const String facebook = "assets/images/facebook.svg";
   static const String icon = "assets/images/icon.png";
   static const String logo = "assets/images/logo.png";
+  static const String splashLogo = "assets/icons/splash_logo.png";
+  static const String removeBgLogo = "assets/icons/remove_bg_logo.png";
   static const String logoSvg = "assets/images/logoSvg.svg";
   static const String check = "assets/images/check.svg";
   static const String marker = "assets/images/marker.png";

@@ -58,7 +58,7 @@ class ShowErrorWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       error.message,
-      style: const AppTextStyle.s16_w400(color: AppColors.snackBarRedError),
+      style: AppTextStyle.s16_w400(color: AppColors.of(context).snackBarRedError),
     );
   }
 }

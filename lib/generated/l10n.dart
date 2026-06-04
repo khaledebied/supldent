@@ -60,6 +60,16 @@ class S {
     );
   }
 
+  /// `NEW TEST`
+  String get test {
+    return Intl.message(
+      'NEW TEST',
+      name: 'test',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `INTERNAL SERVER ERROR`
   String get error_internal_server {
     return Intl.message(
@@ -760,10 +770,10 @@ class S {
     );
   }
 
-  /// `sent to the number:`
+  /// `Sent to the number:`
   String get otpDesc {
     return Intl.message(
-      'sent to the number:',
+      'Sent to the number:',
       name: 'otpDesc',
       desc: '',
       args: [],
@@ -810,10 +820,10 @@ class S {
     );
   }
 
-  /// `source of income`
+  /// `Source of income`
   String get inComeSource {
     return Intl.message(
-      'source of income',
+      'Source of income',
       name: 'inComeSource',
       desc: '',
       args: [],
@@ -840,11 +850,881 @@ class S {
     );
   }
 
-  /// ` terms and conditions and privacy policy`
+  /// ` Terms and Conditions and Privacy policy`
   String get termsAndConditions {
     return Intl.message(
-      ' terms and conditions and privacy policy',
+      ' Terms and Conditions and Privacy policy',
       name: 'termsAndConditions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All your needs in one place`
+  String get splashTagline {
+    return Intl.message(
+      'All your needs in one place',
+      name: 'splashTagline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All Dental Products in One Place`
+  String get onboardingSlide1Title {
+    return Intl.message(
+      'All Dental Products in One Place',
+      name: 'onboardingSlide1Title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Browse thousands of products from trusted suppliers with ease`
+  String get onboardingSlide1Subtitle {
+    return Intl.message(
+      'Browse thousands of products from trusted suppliers with ease',
+      name: 'onboardingSlide1Subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Track Your Order Until It Arrives`
+  String get onboardingSlide2Title {
+    return Intl.message(
+      'Track Your Order Until It Arrives',
+      name: 'onboardingSlide2Title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Know your order status in real time from purchase to delivery`
+  String get onboardingSlide2Subtitle {
+    return Intl.message(
+      'Know your order status in real time from purchase to delivery',
+      name: 'onboardingSlide2Subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Trusted Suppliers and Original Products`
+  String get onboardingSlide3Title {
+    return Intl.message(
+      'Trusted Suppliers and Original Products',
+      name: 'onboardingSlide3Title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All sellers are verified so you can shop safely`
+  String get onboardingSlide3Subtitle {
+    return Intl.message(
+      'All sellers are verified so you can shop safely',
+      name: 'onboardingSlide3Subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Get Started`
+  String get onboardingGetStarted {
+    return Intl.message(
+      'Get Started',
+      name: 'onboardingGetStarted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Welcome to Supldent`
+  String get roleSelectionTitle {
+    return Intl.message(
+      'Welcome to Supldent',
+      name: 'roleSelectionTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose your role so we can set up the app for you`
+  String get roleSelectionSubtitle {
+    return Intl.message(
+      'Choose your role so we can set up the app for you',
+      name: 'roleSelectionSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I'm a Buyer`
+  String get roleBuyerTitle {
+    return Intl.message(
+      'I\'m a Buyer',
+      name: 'roleBuyerTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dentist, clinic, or student`
+  String get roleBuyerSubtitle {
+    return Intl.message(
+      'Dentist, clinic, or student',
+      name: 'roleBuyerSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Browse thousands of products`
+  String get roleBuyerFeature1 {
+    return Intl.message(
+      'Browse thousands of products',
+      name: 'roleBuyerFeature1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order easily and quickly`
+  String get roleBuyerFeature2 {
+    return Intl.message(
+      'Order easily and quickly',
+      name: 'roleBuyerFeature2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Best prices guaranteed`
+  String get roleBuyerFeature3 {
+    return Intl.message(
+      'Best prices guaranteed',
+      name: 'roleBuyerFeature3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I'm a Seller`
+  String get roleSellerTitle {
+    return Intl.message(
+      'I\'m a Seller',
+      name: 'roleSellerTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dental products distributor or supplier`
+  String get roleSellerSubtitle {
+    return Intl.message(
+      'Dental products distributor or supplier',
+      name: 'roleSellerSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reach thousands of customers`
+  String get roleSellerFeature1 {
+    return Intl.message(
+      'Reach thousands of customers',
+      name: 'roleSellerFeature1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dashboard to manage orders`
+  String get roleSellerFeature2 {
+    return Intl.message(
+      'Dashboard to manage orders',
+      name: 'roleSellerFeature2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Free listing`
+  String get roleSellerFeature3 {
+    return Intl.message(
+      'Free listing',
+      name: 'roleSellerFeature3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Continue`
+  String get roleContinue {
+    return Intl.message(
+      'Continue',
+      name: 'roleContinue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Welcome to Supldent`
+  String get loginWelcomeTitle {
+    return Intl.message(
+      'Welcome to Supldent',
+      name: 'loginWelcomeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign in to access all dental products in one place`
+  String get loginWelcomeSubtitle {
+    return Intl.message(
+      'Sign in to access all dental products in one place',
+      name: 'loginWelcomeSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Continue with Google`
+  String get loginWithGoogle {
+    return Intl.message(
+      'Continue with Google',
+      name: 'loginWithGoogle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Continue with Apple`
+  String get loginWithApple {
+    return Intl.message(
+      'Continue with Apple',
+      name: 'loginWithApple',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Continue as Guest`
+  String get loginContinueAsGuest {
+    return Intl.message(
+      'Continue as Guest',
+      name: 'loginContinueAsGuest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `or`
+  String get loginOr {
+    return Intl.message(
+      'or',
+      name: 'loginOr',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `By continuing, you agree to our Terms & Privacy Policy`
+  String get loginTerms {
+    return Intl.message(
+      'By continuing, you agree to our Terms & Privacy Policy',
+      name: 'loginTerms',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Almost There!`
+  String get completeProfileTitle {
+    return Intl.message(
+      'Almost There!',
+      name: 'completeProfileTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tell us about yourself to personalise your experience`
+  String get completeProfileBuyerSubtitle {
+    return Intl.message(
+      'Tell us about yourself to personalise your experience',
+      name: 'completeProfileBuyerSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tell us about your business to get verified faster`
+  String get completeProfileSellerSubtitle {
+    return Intl.message(
+      'Tell us about your business to get verified faster',
+      name: 'completeProfileSellerSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Full Name`
+  String get completeProfileFullName {
+    return Intl.message(
+      'Full Name',
+      name: 'completeProfileFullName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter your full name`
+  String get completeProfileFullNameHint {
+    return Intl.message(
+      'Enter your full name',
+      name: 'completeProfileFullNameHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Phone Number`
+  String get completeProfilePhone {
+    return Intl.message(
+      'Phone Number',
+      name: 'completeProfilePhone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter your phone number`
+  String get completeProfilePhoneHint {
+    return Intl.message(
+      'Enter your phone number',
+      name: 'completeProfilePhoneHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Specialty`
+  String get completeProfileSpecialty {
+    return Intl.message(
+      'Specialty',
+      name: 'completeProfileSpecialty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dentist`
+  String get completeProfileDentist {
+    return Intl.message(
+      'Dentist',
+      name: 'completeProfileDentist',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clinic`
+  String get completeProfileClinic {
+    return Intl.message(
+      'Clinic',
+      name: 'completeProfileClinic',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Student`
+  String get completeProfileStudent {
+    return Intl.message(
+      'Student',
+      name: 'completeProfileStudent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Business / Store Name`
+  String get completeProfileBusinessName {
+    return Intl.message(
+      'Business / Store Name',
+      name: 'completeProfileBusinessName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter your business or store name`
+  String get completeProfileBusinessHint {
+    return Intl.message(
+      'Enter your business or store name',
+      name: 'completeProfileBusinessHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `License / Registration Number`
+  String get completeProfileLicense {
+    return Intl.message(
+      'License / Registration Number',
+      name: 'completeProfileLicense',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter your license or registration number`
+  String get completeProfileLicenseHint {
+    return Intl.message(
+      'Enter your license or registration number',
+      name: 'completeProfileLicenseHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Complete Profile`
+  String get completeProfileSubmit {
+    return Intl.message(
+      'Complete Profile',
+      name: 'completeProfileSubmit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This field is required`
+  String get completeProfileRequired {
+    return Intl.message(
+      'This field is required',
+      name: 'completeProfileRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You're All Set! 🎉`
+  String get buyerSuccessTitle {
+    return Intl.message(
+      'You\'re All Set! 🎉',
+      name: 'buyerSuccessTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Welcome to Supldent. Start exploring thousands of verified dental products from trusted suppliers.`
+  String get buyerSuccessSubtitle {
+    return Intl.message(
+      'Welcome to Supldent. Start exploring thousands of verified dental products from trusted suppliers.',
+      name: 'buyerSuccessSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start Shopping`
+  String get buyerSuccessAction {
+    return Intl.message(
+      'Start Shopping',
+      name: 'buyerSuccessAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Request Submitted!`
+  String get sellerPendingTitle {
+    return Intl.message(
+      'Request Submitted!',
+      name: 'sellerPendingTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your seller account is under review`
+  String get sellerPendingSubtitle {
+    return Intl.message(
+      'Your seller account is under review',
+      name: 'sellerPendingSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Our team reviews every seller account to ensure the quality of our marketplace. You'll receive a notification once your account is approved — usually within 1–2 business days.`
+  String get sellerPendingInfo {
+    return Intl.message(
+      'Our team reviews every seller account to ensure the quality of our marketplace. You\'ll receive a notification once your account is approved — usually within 1–2 business days.',
+      name: 'sellerPendingInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Got It`
+  String get sellerPendingAction {
+    return Intl.message(
+      'Got It',
+      name: 'sellerPendingAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hello,`
+  String get sellerDashboardGreetingPrefix {
+    return Intl.message(
+      'Hello,',
+      name: 'sellerDashboardGreetingPrefix',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Here's your store performance summary for today`
+  String get sellerDashboardSubtitle {
+    return Intl.message(
+      'Here\'s your store performance summary for today',
+      name: 'sellerDashboardSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Today's Revenue`
+  String get sellerDashboardKpiRevenueLabel {
+    return Intl.message(
+      'Today\'s Revenue',
+      name: 'sellerDashboardKpiRevenueLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New Orders`
+  String get sellerDashboardKpiPendingLabel {
+    return Intl.message(
+      'New Orders',
+      name: 'sellerDashboardKpiPendingLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Need Confirmation`
+  String get sellerDashboardKpiPendingSubLabel {
+    return Intl.message(
+      'Need Confirmation',
+      name: 'sellerDashboardKpiPendingSubLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Total Products`
+  String get sellerDashboardKpiProductsLabel {
+    return Intl.message(
+      'Total Products',
+      name: 'sellerDashboardKpiProductsLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Drafts`
+  String get sellerDashboardKpiDraftsLabel {
+    return Intl.message(
+      'Drafts',
+      name: 'sellerDashboardKpiDraftsLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Store Rating`
+  String get sellerDashboardKpiRatingLabel {
+    return Intl.message(
+      'Store Rating',
+      name: 'sellerDashboardKpiRatingLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `from`
+  String get sellerDashboardKpiRatingSubLabel {
+    return Intl.message(
+      'from',
+      name: 'sellerDashboardKpiRatingSubLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ratings`
+  String get sellerDashboardKpiRatingUnit {
+    return Intl.message(
+      'ratings',
+      name: 'sellerDashboardKpiRatingUnit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Orders Needing Confirmation`
+  String get sellerDashboardPendingOrdersTitle {
+    return Intl.message(
+      'Orders Needing Confirmation',
+      name: 'sellerDashboardPendingOrdersTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View All`
+  String get sellerDashboardViewAll {
+    return Intl.message(
+      'View All',
+      name: 'sellerDashboardViewAll',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New`
+  String get sellerDashboardOrderBadgeNew {
+    return Intl.message(
+      'New',
+      name: 'sellerDashboardOrderBadgeNew',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm Order`
+  String get sellerDashboardConfirmOrder {
+    return Intl.message(
+      'Confirm Order',
+      name: 'sellerDashboardConfirmOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All orders are up to date ✓`
+  String get sellerDashboardAllOrdersUpdated {
+    return Intl.message(
+      'All orders are up to date ✓',
+      name: 'sellerDashboardAllOrdersUpdated',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Stock Alerts`
+  String get sellerDashboardLowStockTitle {
+    return Intl.message(
+      'Stock Alerts',
+      name: 'sellerDashboardLowStockTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `products running low`
+  String get sellerDashboardLowStockWarning {
+    return Intl.message(
+      'products running low',
+      name: 'sellerDashboardLowStockWarning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Manage Stock`
+  String get sellerDashboardManageStock {
+    return Intl.message(
+      'Manage Stock',
+      name: 'sellerDashboardManageStock',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sales Performance`
+  String get sellerDashboardChartTitle {
+    return Intl.message(
+      'Sales Performance',
+      name: 'sellerDashboardChartTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `7 Days`
+  String get sellerDashboardChartWeek {
+    return Intl.message(
+      '7 Days',
+      name: 'sellerDashboardChartWeek',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `30 Days`
+  String get sellerDashboardChartMonth {
+    return Intl.message(
+      '30 Days',
+      name: 'sellerDashboardChartMonth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `90 Days`
+  String get sellerDashboardChartQuarter {
+    return Intl.message(
+      '90 Days',
+      name: 'sellerDashboardChartQuarter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Recent Orders`
+  String get sellerDashboardRecentOrdersTitle {
+    return Intl.message(
+      'Recent Orders',
+      name: 'sellerDashboardRecentOrdersTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Home`
+  String get sellerDashboardNavHome {
+    return Intl.message(
+      'Home',
+      name: 'sellerDashboardNavHome',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `My Products`
+  String get sellerDashboardNavProducts {
+    return Intl.message(
+      'My Products',
+      name: 'sellerDashboardNavProducts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Orders`
+  String get sellerDashboardNavOrders {
+    return Intl.message(
+      'Orders',
+      name: 'sellerDashboardNavOrders',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `My Account`
+  String get sellerDashboardNavProfile {
+    return Intl.message(
+      'My Account',
+      name: 'sellerDashboardNavProfile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your account is under review — you can add products now`
+  String get sellerDashboardPendingBanner {
+    return Intl.message(
+      'Your account is under review — you can add products now',
+      name: 'sellerDashboardPendingBanner',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start adding your first products`
+  String get sellerDashboardStartAdding {
+    return Intl.message(
+      'Start adding your first products',
+      name: 'sellerDashboardStartAdding',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `EGP`
+  String get sellerDashboardCurrencySuffix {
+    return Intl.message(
+      'EGP',
+      name: 'sellerDashboardCurrencySuffix',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `vs yesterday`
+  String get sellerDashboardVsYesterday {
+    return Intl.message(
+      'vs yesterday',
+      name: 'sellerDashboardVsYesterday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `items`
+  String get sellerDashboardItemsLabel {
+    return Intl.message(
+      'items',
+      name: 'sellerDashboardItemsLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order confirmed successfully`
+  String get sellerDashboardOrderConfirmedMsg {
+    return Intl.message(
+      'Order confirmed successfully',
+      name: 'sellerDashboardOrderConfirmedMsg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not enough data`
+  String get sellerDashboardNoChartData {
+    return Intl.message(
+      'Not enough data',
+      name: 'sellerDashboardNoChartData',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dismiss`
+  String get sellerDashboardDismissBanner {
+    return Intl.message(
+      'Dismiss',
+      name: 'sellerDashboardDismissBanner',
       desc: '',
       args: [],
     );

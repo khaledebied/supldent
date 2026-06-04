@@ -33,10 +33,49 @@ class MessageLookup extends MessageLookupByLibrary {
         "app_confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
         "autoTrans": MessageLookupByLibrary.simpleMessage(
             "With automatic and easy execution without attaching any documents."),
+        "buyerSuccessAction":
+            MessageLookupByLibrary.simpleMessage("Start Shopping"),
+        "buyerSuccessSubtitle": MessageLookupByLibrary.simpleMessage(
+            "Welcome to Supldent. Start exploring thousands of verified dental products from trusted suppliers."),
+        "buyerSuccessTitle":
+            MessageLookupByLibrary.simpleMessage("You\'re All Set! 🎉"),
         "byClickYouAccept": MessageLookupByLibrary.simpleMessage(
             "By clicking confirm, you agree to "),
         "camera": MessageLookupByLibrary.simpleMessage("Camera"),
         "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
+        "completeProfileBusinessHint": MessageLookupByLibrary.simpleMessage(
+            "Enter your business or store name"),
+        "completeProfileBusinessName":
+            MessageLookupByLibrary.simpleMessage("Business / Store Name"),
+        "completeProfileBuyerSubtitle": MessageLookupByLibrary.simpleMessage(
+            "Tell us about yourself to personalise your experience"),
+        "completeProfileClinic": MessageLookupByLibrary.simpleMessage("Clinic"),
+        "completeProfileDentist":
+            MessageLookupByLibrary.simpleMessage("Dentist"),
+        "completeProfileFullName":
+            MessageLookupByLibrary.simpleMessage("Full Name"),
+        "completeProfileFullNameHint":
+            MessageLookupByLibrary.simpleMessage("Enter your full name"),
+        "completeProfileLicense": MessageLookupByLibrary.simpleMessage(
+            "License / Registration Number"),
+        "completeProfileLicenseHint": MessageLookupByLibrary.simpleMessage(
+            "Enter your license or registration number"),
+        "completeProfilePhone":
+            MessageLookupByLibrary.simpleMessage("Phone Number"),
+        "completeProfilePhoneHint":
+            MessageLookupByLibrary.simpleMessage("Enter your phone number"),
+        "completeProfileRequired":
+            MessageLookupByLibrary.simpleMessage("This field is required"),
+        "completeProfileSellerSubtitle": MessageLookupByLibrary.simpleMessage(
+            "Tell us about your business to get verified faster"),
+        "completeProfileSpecialty":
+            MessageLookupByLibrary.simpleMessage("Specialty"),
+        "completeProfileStudent":
+            MessageLookupByLibrary.simpleMessage("Student"),
+        "completeProfileSubmit":
+            MessageLookupByLibrary.simpleMessage("Complete Profile"),
+        "completeProfileTitle":
+            MessageLookupByLibrary.simpleMessage("Almost There!"),
         "confirmValidation": MessageLookupByLibrary.simpleMessage(
             "Please enter the password identical"),
         "done": MessageLookupByLibrary.simpleMessage("Done"),
@@ -76,7 +115,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "fillField":
             MessageLookupByLibrary.simpleMessage("Please enter this field"),
         "inComeSource":
-            MessageLookupByLibrary.simpleMessage("source of income"),
+            MessageLookupByLibrary.simpleMessage("Source of income"),
         "internetError": MessageLookupByLibrary.simpleMessage(
             "No internet connection... Connect to the internet and try again."),
         "internetErrorTitle":
@@ -100,6 +139,19 @@ class MessageLookup extends MessageLookupByLibrary {
         "label_phone": MessageLookupByLibrary.simpleMessage("Phone"),
         "label_register": MessageLookupByLibrary.simpleMessage("Register"),
         "loadingText": MessageLookupByLibrary.simpleMessage("Loading…"),
+        "loginContinueAsGuest":
+            MessageLookupByLibrary.simpleMessage("Continue as Guest"),
+        "loginOr": MessageLookupByLibrary.simpleMessage("or"),
+        "loginTerms": MessageLookupByLibrary.simpleMessage(
+            "By continuing, you agree to our Terms & Privacy Policy"),
+        "loginWelcomeSubtitle": MessageLookupByLibrary.simpleMessage(
+            "Sign in to access all dental products in one place"),
+        "loginWelcomeTitle":
+            MessageLookupByLibrary.simpleMessage("Welcome to Supldent"),
+        "loginWithApple":
+            MessageLookupByLibrary.simpleMessage("Continue with Apple"),
+        "loginWithGoogle":
+            MessageLookupByLibrary.simpleMessage("Continue with Google"),
         "mailValidation":
             MessageLookupByLibrary.simpleMessage("Please enter a valid email"),
         "nameValidation": MessageLookupByLibrary.simpleMessage(
@@ -114,7 +166,21 @@ class MessageLookup extends MessageLookupByLibrary {
         "noResults": MessageLookupByLibrary.simpleMessage("No Results"),
         "no_internet_connection":
             MessageLookupByLibrary.simpleMessage("No internet connection"),
-        "otpDesc": MessageLookupByLibrary.simpleMessage("sent to the number:"),
+        "onboardingGetStarted":
+            MessageLookupByLibrary.simpleMessage("Get Started"),
+        "onboardingSlide1Subtitle": MessageLookupByLibrary.simpleMessage(
+            "Browse thousands of products from trusted suppliers with ease"),
+        "onboardingSlide1Title": MessageLookupByLibrary.simpleMessage(
+            "All Dental Products in One Place"),
+        "onboardingSlide2Subtitle": MessageLookupByLibrary.simpleMessage(
+            "Know your order status in real time from purchase to delivery"),
+        "onboardingSlide2Title": MessageLookupByLibrary.simpleMessage(
+            "Track Your Order Until It Arrives"),
+        "onboardingSlide3Subtitle": MessageLookupByLibrary.simpleMessage(
+            "All sellers are verified so you can shop safely"),
+        "onboardingSlide3Title": MessageLookupByLibrary.simpleMessage(
+            "Trusted Suppliers and Original Products"),
+        "otpDesc": MessageLookupByLibrary.simpleMessage("Sent to the number:"),
         "passValidation": MessageLookupByLibrary.simpleMessage(
             "Should have Upper and Lower case, numbers and special characters"),
         "phoneFormatError": MessageLookupByLibrary.simpleMessage(
@@ -129,24 +195,126 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("\'registered in Absher\'"),
         "resendCode": MessageLookupByLibrary.simpleMessage("Resend code"),
         "retry": MessageLookupByLibrary.simpleMessage("Retry"),
+        "roleBuyerFeature1": MessageLookupByLibrary.simpleMessage(
+            "Browse thousands of products"),
+        "roleBuyerFeature2":
+            MessageLookupByLibrary.simpleMessage("Order easily and quickly"),
+        "roleBuyerFeature3":
+            MessageLookupByLibrary.simpleMessage("Best prices guaranteed"),
+        "roleBuyerSubtitle":
+            MessageLookupByLibrary.simpleMessage("Dentist, clinic, or student"),
+        "roleBuyerTitle": MessageLookupByLibrary.simpleMessage("I\'m a Buyer"),
+        "roleContinue": MessageLookupByLibrary.simpleMessage("Continue"),
+        "roleSelectionSubtitle": MessageLookupByLibrary.simpleMessage(
+            "Choose your role so we can set up the app for you"),
+        "roleSelectionTitle":
+            MessageLookupByLibrary.simpleMessage("Welcome to Supldent"),
+        "roleSellerFeature1": MessageLookupByLibrary.simpleMessage(
+            "Reach thousands of customers"),
+        "roleSellerFeature2":
+            MessageLookupByLibrary.simpleMessage("Dashboard to manage orders"),
+        "roleSellerFeature3":
+            MessageLookupByLibrary.simpleMessage("Free listing"),
+        "roleSellerSubtitle": MessageLookupByLibrary.simpleMessage(
+            "Dental products distributor or supplier"),
+        "roleSellerTitle":
+            MessageLookupByLibrary.simpleMessage("I\'m a Seller"),
         "rootDeviceError": MessageLookupByLibrary.simpleMessage(
             "The app cannot be used on rooted or jailbreak devices, Please install the app on the original phone OS."),
         "saudiBank": MessageLookupByLibrary.simpleMessage(
             "Authorized by the Saudi Central Bank under the Regulatory Sandbox"),
         "save": MessageLookupByLibrary.simpleMessage("Save"),
+        "sellerDashboardAllOrdersUpdated":
+            MessageLookupByLibrary.simpleMessage("All orders are up to date ✓"),
+        "sellerDashboardChartMonth":
+            MessageLookupByLibrary.simpleMessage("30 Days"),
+        "sellerDashboardChartQuarter":
+            MessageLookupByLibrary.simpleMessage("90 Days"),
+        "sellerDashboardChartTitle":
+            MessageLookupByLibrary.simpleMessage("Sales Performance"),
+        "sellerDashboardChartWeek":
+            MessageLookupByLibrary.simpleMessage("7 Days"),
+        "sellerDashboardConfirmOrder":
+            MessageLookupByLibrary.simpleMessage("Confirm Order"),
+        "sellerDashboardCurrencySuffix":
+            MessageLookupByLibrary.simpleMessage("EGP"),
+        "sellerDashboardDismissBanner":
+            MessageLookupByLibrary.simpleMessage("Dismiss"),
+        "sellerDashboardGreetingPrefix":
+            MessageLookupByLibrary.simpleMessage("Hello,"),
+        "sellerDashboardItemsLabel":
+            MessageLookupByLibrary.simpleMessage("items"),
+        "sellerDashboardKpiDraftsLabel":
+            MessageLookupByLibrary.simpleMessage("Drafts"),
+        "sellerDashboardKpiPendingLabel":
+            MessageLookupByLibrary.simpleMessage("New Orders"),
+        "sellerDashboardKpiPendingSubLabel":
+            MessageLookupByLibrary.simpleMessage("Need Confirmation"),
+        "sellerDashboardKpiProductsLabel":
+            MessageLookupByLibrary.simpleMessage("Total Products"),
+        "sellerDashboardKpiRatingLabel":
+            MessageLookupByLibrary.simpleMessage("Store Rating"),
+        "sellerDashboardKpiRatingSubLabel":
+            MessageLookupByLibrary.simpleMessage("from"),
+        "sellerDashboardKpiRatingUnit":
+            MessageLookupByLibrary.simpleMessage("ratings"),
+        "sellerDashboardKpiRevenueLabel":
+            MessageLookupByLibrary.simpleMessage("Today\'s Revenue"),
+        "sellerDashboardLowStockTitle":
+            MessageLookupByLibrary.simpleMessage("Stock Alerts"),
+        "sellerDashboardLowStockWarning":
+            MessageLookupByLibrary.simpleMessage("products running low"),
+        "sellerDashboardManageStock":
+            MessageLookupByLibrary.simpleMessage("Manage Stock"),
+        "sellerDashboardNavHome":
+            MessageLookupByLibrary.simpleMessage("Home"),
+        "sellerDashboardNavOrders":
+            MessageLookupByLibrary.simpleMessage("Orders"),
+        "sellerDashboardNavProducts":
+            MessageLookupByLibrary.simpleMessage("My Products"),
+        "sellerDashboardNavProfile":
+            MessageLookupByLibrary.simpleMessage("My Account"),
+        "sellerDashboardNoChartData":
+            MessageLookupByLibrary.simpleMessage("Not enough data"),
+        "sellerDashboardOrderBadgeNew":
+            MessageLookupByLibrary.simpleMessage("New"),
+        "sellerDashboardOrderConfirmedMsg":
+            MessageLookupByLibrary.simpleMessage("Order confirmed successfully"),
+        "sellerDashboardPendingBanner": MessageLookupByLibrary.simpleMessage(
+            "Your account is under review — you can add products now"),
+        "sellerDashboardPendingOrdersTitle":
+            MessageLookupByLibrary.simpleMessage("Orders Needing Confirmation"),
+        "sellerDashboardStartAdding": MessageLookupByLibrary.simpleMessage(
+            "Start adding your first products"),
+        "sellerDashboardSubtitle": MessageLookupByLibrary.simpleMessage(
+            "Here\'s your store performance summary for today"),
+        "sellerDashboardViewAll":
+            MessageLookupByLibrary.simpleMessage("View All"),
+        "sellerDashboardVsYesterday":
+            MessageLookupByLibrary.simpleMessage("vs yesterday"),
+        "sellerPendingAction": MessageLookupByLibrary.simpleMessage("Got It"),
+        "sellerPendingInfo": MessageLookupByLibrary.simpleMessage(
+            "Our team reviews every seller account to ensure the quality of our marketplace. You\'ll receive a notification once your account is approved — usually within 1–2 business days."),
+        "sellerPendingSubtitle": MessageLookupByLibrary.simpleMessage(
+            "Your seller account is under review"),
+        "sellerPendingTitle":
+            MessageLookupByLibrary.simpleMessage("Request Submitted!"),
         "share3aCompliant": MessageLookupByLibrary.simpleMessage(
             "100% Sharia-compliant financing and investment."),
         "size_more_than_mg_error": m0,
         "skip": MessageLookupByLibrary.simpleMessage("Skip"),
         "something_went_wrong":
             MessageLookupByLibrary.simpleMessage("Something went wrong"),
+        "splashTagline":
+            MessageLookupByLibrary.simpleMessage("All your needs in one place"),
         "start": MessageLookupByLibrary.simpleMessage("Start"),
         "startJourney":
             MessageLookupByLibrary.simpleMessage("Start your journey"),
         "startJourneyWith":
             MessageLookupByLibrary.simpleMessage("Start your journey with"),
         "termsAndConditions": MessageLookupByLibrary.simpleMessage(
-            " terms and conditions and privacy policy"),
+            " Terms and Conditions and Privacy policy"),
+        "test": MessageLookupByLibrary.simpleMessage("NEW TEST"),
         "tryAgain": MessageLookupByLibrary.simpleMessage("TRY AGAIN"),
         "update": MessageLookupByLibrary.simpleMessage("Update"),
         "vpnConnection": MessageLookupByLibrary.simpleMessage(

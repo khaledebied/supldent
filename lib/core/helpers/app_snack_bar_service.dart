@@ -18,14 +18,14 @@ abstract class AppSnackBar {
   static bool _isSnackBarActive = false;
 
   static Map<ToastType, Color> toastBgColors = {
-    ToastType.success: AppColors.snackBarGreenSuccess,
-    ToastType.error: AppColors.snackBarRedError,
-    ToastType.info: AppColors.snackBarYellowAlert,
+    ToastType.success: AppColors.fixedColors.snackBarGreenSuccess,
+    ToastType.error: AppColors.fixedColors.snackBarRedError,
+    ToastType.info: AppColors.fixedColors.snackBarYellowAlert,
   };
 
   static void showSuccessSnackBar(String message) {
     _showSnackBar(_CustomSnackBar(
-        color: AppColors.snackBarGreenSuccess, icon: Res.successSnackBar, message: message));
+        color: AppColors.fixedColors.snackBarGreenSuccess, icon: Res.successSnackBar, message: message));
   }
 
   static void showErrorSnackBar({
@@ -33,7 +33,7 @@ abstract class AppSnackBar {
     VoidCallback? callback,
   }) {
     _showSnackBar(_CustomSnackBar(
-        color: AppColors.snackBarRedError,
+        color: AppColors.fixedColors.snackBarRedError,
         icon: Res.errorSnackBar,
         callback: callback,
         message: error.message));
@@ -45,7 +45,7 @@ abstract class AppSnackBar {
 
   static void showWarningSnackBar({required String message}) {
     _showSnackBar(_CustomSnackBar(
-      color: AppColors.snackBarYellowAlert,
+      color: AppColors.fixedColors.snackBarYellowAlert,
       icon: Res.warningSnackBar,
       message: message,
     ));

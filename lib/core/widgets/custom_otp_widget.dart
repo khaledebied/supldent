@@ -100,7 +100,7 @@ class _CustomOtpWidgetState extends State<CustomOtpWidget> {
                 widget.otpCodeInput.clear();
               },
               child: Text(
-                Translate.of(context).resendCode,
+                Translate.s.resendCode,
                 textAlign: TextAlign.center,
                 style: AppTextStyle.s13_w500(color: context.colors.secondary),
               ),

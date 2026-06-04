@@ -10,7 +10,7 @@ import 'core/helpers/di.dart';
 import 'core/routes/router_imports.dart';
 import 'my_app.dart';
 
-void main()async{
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   getIt.registerSingleton(SharedPreferences.getInstance());
@@ -18,11 +18,13 @@ void main()async{
   await configureDependencies();
   getIt<GlobalNotification>().setupNotification();
 
+  // Single DeviceCubit — explicitly set Arabic RTL before the first frame
+  final deviceCubit = DeviceCubit()..updateLanguage(const Locale('ar'));
+
   runApp(
-    BlocProvider(
-      create: (BuildContext context) => DeviceCubit(),
-      child:  Phoenix(child: const MyApp()),
+    BlocProvider.value(
+      value: deviceCubit,
+      child: Phoenix(child: const MyApp()),
     ),
   );
 }
-

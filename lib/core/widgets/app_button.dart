@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_tdd/core/constants/dimens.dart';
 import 'package:flutter_tdd/core/theme/colors/app_colors.dart';
 import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
 
@@ -26,7 +27,7 @@ class AppTextButton extends StatelessWidget {
       : _appTextButton = appTextButton,
         _textColor = txtColor,
         _bgColor = bgColor,
-        maxHeight = maxHeight ?? 55,
+        maxHeight = maxHeight ?? 45,
         _textSize = textSize;
 
   final _AppTextButton _appTextButton;
@@ -41,7 +42,7 @@ class AppTextButton extends StatelessWidget {
   final double minWidth = 100;
   final double maxWidth = double.maxFinite;
 
-  final double minHeight = 40;
+  final double minHeight = 45;
   final double maxHeight;
 
   factory AppTextButton.minPrimary(
@@ -136,7 +137,7 @@ class AppTextButton extends StatelessWidget {
       case _AppTextButton.minPrimaryColor:
         return SizedBox(
           width: minWidth,
-          height: minHeight,
+          height: minHeight.h,
           child: BouncingWidget(
             enable: enabled && onPressed != null,
             child: TextButton(
@@ -173,7 +174,7 @@ class AppTextButton extends StatelessWidget {
       case _AppTextButton.minWhiteColor:
         return SizedBox(
           width: minWidth,
-          height: minHeight,
+          height: minHeight.h,
           child: BouncingWidget(
             enable: enabled && onPressed != null,
             child: TextButton(
@@ -203,10 +204,10 @@ class AppTextButton extends StatelessWidget {
 
       case _AppTextButton.maxPrimaryColor:
         return ClipRRect(
-          borderRadius: BorderRadius.circular(15).r,
+          borderRadius: BorderRadius.circular(Dimens.buttonBorderRadius).r,
           child: SizedBox(
             width: maxWidth,
-            height: maxHeight,
+            height: maxHeight.h,
             child: BouncingWidget(
               enable: enabled && onPressed != null,
               child: TextButton(
@@ -244,7 +245,7 @@ class AppTextButton extends StatelessWidget {
       case _AppTextButton.maxWhiteColor:
         return SizedBox(
           width: maxWidth,
-          height: maxHeight,
+          height: maxHeight.h,
           child: BouncingWidget(
             enable: enabled && onPressed != null,
             child: TextButton(
@@ -274,7 +275,7 @@ class AppTextButton extends StatelessWidget {
       case _AppTextButton.minCustomColor:
         return SizedBox(
           width: minWidth,
-          height: maxHeight,
+          height: maxHeight.h,
           child: BouncingWidget(
             enable: enabled && onPressed != null,
             child: TextButton(
@@ -308,7 +309,7 @@ class AppTextButton extends StatelessWidget {
       case _AppTextButton.maxCustomColor:
         return SizedBox(
           width: maxWidth,
-          height: maxHeight,
+          height: maxHeight.h,
           child: BouncingWidget(
             enable: enabled && onPressed != null,
             child: TextButton(

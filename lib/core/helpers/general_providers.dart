@@ -13,18 +13,16 @@ class GeneralProviders{
 
   static GeneralProviders instance = GeneralProviders._();
 
-  List<BlocProvider> providers(BuildContext context)=>[
+  List<BlocProvider> providers(BuildContext context) => [
     BlocProvider<AuthCubit>(
-      create: (BuildContext context)=> AuthCubit(),
+      create: (BuildContext context) => AuthCubit(),
     ),
-    BlocProvider<DeviceCubit>(
-      create: (BuildContext context)=> DeviceCubit(),
-    ),
+    // DeviceCubit is provided once at the root in main.dart — no duplicate here
     BlocProvider<UserCubit>(
-      create: (BuildContext context)=> UserCubit(),
+      create: (BuildContext context) => UserCubit(),
     ),
     BlocProvider<NotifyCubit>(
-      create: (BuildContext context)=> NotifyCubit(),
+      create: (BuildContext context) => NotifyCubit(),
     ),
   ];
 

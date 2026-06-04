@@ -17,8 +17,7 @@ class DeviceInitial extends DeviceState {
       isBundle: false,
       isSmallPhone: false,
       isNetworkConnected: true,
-      locale: const Locale('ar', 'SA'),
-      // locale: const Locale('ar', 'EG'),
+      locale: const Locale('ar'),
       themeMode: AdaptiveThemeMode.light,
   ));
 }

@@ -4,6 +4,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class Dimens {
   static double cardBorderRadius = 10.w;
 
+  /// Canonical border radius for all app buttons (30 px).
+  static const double buttonBorderRadius = 30.0;
+
   static const double font_sp10 = 10.0;
   static const double font_sp12 = 12.0;
   static const double font_sp14 = 14.0;

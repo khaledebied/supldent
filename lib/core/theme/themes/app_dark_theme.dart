@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_tdd/core/constants/dimens.dart';
 import 'package:flutter_tdd/core/theme/colors/app_colors.dart';
 import 'package:flutter_tdd/core/theme/colors/app_dark_colors.dart';
 import 'package:flutter_tdd/core/theme/themes/app_theme.dart';
@@ -69,11 +70,11 @@ class AppDarkTheme extends AppTheme {
           padding: MaterialStateProperty.all<EdgeInsetsGeometry>(const EdgeInsets.all(12)),
           shape: MaterialStateProperty.all<OutlinedBorder>(
             RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(Dimens.buttonBorderRadius),
             ),
           ),
         )),
-    snackBarTheme: const SnackBarThemeData(backgroundColor: AppColors.snackBarGreenSuccess),
+    snackBarTheme: SnackBarThemeData(backgroundColor: _colorsDark.snackBarGreenSuccess),
   );
 
   // @override
@@ -85,7 +86,7 @@ class AppDarkTheme extends AppTheme {
     onPrimary: _colorsDark.white,
     secondary: _colorsDark.secondary,
     onSecondary: _colorsDark.white,
-    error: AppColors.snackBarRedError,
+    error: _colorsDark.snackBarRedError,
     onError: _colorsDark.white,
     background: _colorsDark.background,
     onBackground: _colorsDark.black,

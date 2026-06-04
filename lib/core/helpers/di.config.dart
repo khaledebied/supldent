@@ -32,6 +32,42 @@ import 'package:flutter_tdd/core/http/dio_helper/utils/handle_request_body.dart'
     as _i45;
 import 'package:flutter_tdd/core/http/generic_http/generic_http.dart' as _i798;
 import 'package:flutter_tdd/core/network/network_info.dart' as _i407;
+import 'package:flutter_tdd/features/auth/presentation/manager/complete_profile_cubit/complete_profile_cubit.dart'
+    as _i198;
+import 'package:flutter_tdd/features/auth/presentation/manager/login_cubit/login_cubit.dart'
+    as _i39;
+import 'package:flutter_tdd/features/onboarding/data/data_source/onboarding_local_data_source.dart'
+    as _i670;
+import 'package:flutter_tdd/features/onboarding/domain/use_cases/is_onboarding_complete_use_case.dart'
+    as _i736;
+import 'package:flutter_tdd/features/onboarding/domain/use_cases/save_onboarding_complete_use_case.dart'
+    as _i292;
+import 'package:flutter_tdd/features/onboarding/presentation/manager/onboarding_cubit/onboarding_cubit.dart'
+    as _i251;
+import 'package:flutter_tdd/features/onboarding/presentation/manager/role_selection_cubit/role_selection_cubit.dart'
+    as _i1041;
+import 'package:flutter_tdd/features/seller_dashboard/data/data_source/seller_dashboard_remote_data_source.dart'
+    as _i958;
+import 'package:flutter_tdd/features/seller_dashboard/data/data_source/seller_dashboard_remote_data_source_impl.dart'
+    as _i719;
+import 'package:flutter_tdd/features/seller_dashboard/data/repositories/seller_dashboard_repository_impl.dart'
+    as _i73;
+import 'package:flutter_tdd/features/seller_dashboard/domain/repositories/seller_dashboard_repository.dart'
+    as _i468;
+import 'package:flutter_tdd/features/seller_dashboard/domain/use_cases/confirm_order_use_case.dart'
+    as _i16;
+import 'package:flutter_tdd/features/seller_dashboard/domain/use_cases/get_dashboard_use_case.dart'
+    as _i493;
+import 'package:flutter_tdd/features/seller_dashboard/presentation/manager/chart_period_cubit/chart_period_cubit.dart'
+    as _i513;
+import 'package:flutter_tdd/features/seller_dashboard/presentation/manager/dashboard_bloc/seller_dashboard_bloc.dart'
+    as _i1038;
+import 'package:flutter_tdd/features/splash/data/data_source/splash_remote_data_source.dart'
+    as _i101;
+import 'package:flutter_tdd/features/splash/domain/use_cases/validate_session_use_case.dart'
+    as _i883;
+import 'package:flutter_tdd/features/splash/presentation/manager/splash_cubit/splash_cubit.dart'
+    as _i911;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
@@ -49,6 +85,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i940.ShareServices>(() => _i940.ShareServices());
     gh.factory<_i323.AppFileService>(() => _i323.AppFileService());
     gh.factory<_i577.PermissionServices>(() => _i577.PermissionServices());
+    gh.factory<_i39.LoginCubit>(() => _i39.LoginCubit());
+    gh.factory<_i198.CompleteProfileCubit>(() => _i198.CompleteProfileCubit());
+    gh.factory<_i1041.RoleSelectionCubit>(() => _i1041.RoleSelectionCubit());
+    gh.factory<_i513.ChartPeriodCubit>(() => _i513.ChartPeriodCubit());
     gh.singleton<_i934.LoadingHelper>(() => _i934.LoadingHelper());
     gh.lazySingleton<_i407.NetworkInfoImpl>(() => _i407.NetworkInfoImpl());
     gh.lazySingleton<_i466.DioOptions>(() => _i466.DioOptions());
@@ -68,6 +108,37 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i443.GlobalNotification>(
         () => _i443.GlobalNotification());
     gh.lazySingleton<_i652.Utilities>(() => _i652.Utilities());
+    gh.lazySingleton<_i670.OnboardingLocalDataSource>(
+        () => const _i670.OnboardingLocalDataSourceImpl());
+    gh.factory<_i958.SellerDashboardRemoteDataSource>(
+        () => _i719.SellerDashboardRemoteDataSourceImpl());
+    gh.lazySingleton<_i101.SplashRemoteDataSource>(
+        () => _i101.SplashRemoteDataSourceImpl(gh<_i687.Get>()));
+    gh.factory<_i736.IsOnboardingCompleteUseCase>(() =>
+        _i736.IsOnboardingCompleteUseCase(
+            gh<_i670.OnboardingLocalDataSource>()));
+    gh.factory<_i292.SaveOnboardingCompleteUseCase>(() =>
+        _i292.SaveOnboardingCompleteUseCase(
+            gh<_i670.OnboardingLocalDataSource>()));
+    gh.factory<_i468.SellerDashboardRepository>(() =>
+        _i73.SellerDashboardRepositoryImpl(
+            gh<_i958.SellerDashboardRemoteDataSource>()));
+    gh.factory<_i251.OnboardingCubit>(
+        () => _i251.OnboardingCubit(gh<_i292.SaveOnboardingCompleteUseCase>()));
+    gh.factory<_i883.ValidateSessionUseCase>(
+        () => _i883.ValidateSessionUseCase(gh<_i101.SplashRemoteDataSource>()));
+    gh.factory<_i911.SplashCubit>(() => _i911.SplashCubit(
+          gh<_i883.ValidateSessionUseCase>(),
+          gh<_i736.IsOnboardingCompleteUseCase>(),
+        ));
+    gh.factory<_i493.GetDashboardUseCase>(
+        () => _i493.GetDashboardUseCase(gh<_i468.SellerDashboardRepository>()));
+    gh.factory<_i16.ConfirmOrderUseCase>(
+        () => _i16.ConfirmOrderUseCase(gh<_i468.SellerDashboardRepository>()));
+    gh.factory<_i1038.SellerDashboardBloc>(() => _i1038.SellerDashboardBloc(
+          gh<_i493.GetDashboardUseCase>(),
+          gh<_i16.ConfirmOrderUseCase>(),
+        ));
     return this;
   }
 }

@@ -55,7 +55,7 @@ class CustomInputDecoration extends InputDecoration {
       borderSide: const BorderSide(color: Colors.red, width: 2));
 
   @override
-  TextStyle get errorStyle => const AppTextStyle.s12_w400(color: AppColors.snackBarRedError);
+  TextStyle get errorStyle => AppTextStyle.s12_w400(color: AppColors.fixedColors.snackBarRedError);
 
   Widget? get hintString => hint;
 

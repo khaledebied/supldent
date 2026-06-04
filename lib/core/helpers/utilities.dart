@@ -61,7 +61,7 @@ class Utilities {
 
   Future<void> changeLanguage(String lang, BuildContext context) async {
     context.read<DeviceCubit>().updateLanguage(Locale(lang));
-    AutoRouter.of(context).push(const Splash());
+    AutoRouter.of(context).push(const SplashRoute());
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString("lang", lang);
   }
