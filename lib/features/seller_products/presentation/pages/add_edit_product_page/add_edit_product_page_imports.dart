@@ -1,0 +1,21 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_tdd/core/helpers/di.dart';
+import 'package:flutter_tdd/core/helpers/file_service.dart';
+import 'package:flutter_tdd/core/theme/colors/app_colors.dart';
+import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
+import 'package:flutter_tdd/core/widgets/GenericTextField.dart';
+import 'package:flutter_tdd/core/widgets/app_button.dart';
+import 'package:flutter_tdd/core/widgets/async_button.dart';
+import 'package:flutter_tdd/features/seller_products/domain/entity/category_entity.dart';
+import 'package:flutter_tdd/features/seller_products/domain/entity/seller_product_entity.dart';
+import 'package:flutter_tdd/features/seller_products/domain/use_cases/get_categories_use_case.dart';
+import 'package:flutter_tdd/features/seller_products/presentation/manager/add_edit_product_cubit/add_edit_product_cubit.dart';
+import 'package:flutter_tdd/features/seller_products/presentation/manager/add_edit_product_cubit/add_edit_product_state.dart';
+import 'package:flutter_tdd/features/seller_products/presentation/pages/add_edit_product_page/widgets/add_edit_product_page_widgets_imports.dart';
+
+part 'add_edit_product_page.dart';
+part 'add_edit_product_page_controller.dart';

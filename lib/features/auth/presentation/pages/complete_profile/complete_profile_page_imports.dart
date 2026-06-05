@@ -12,9 +12,7 @@ import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
 import 'package:flutter_tdd/core/theme/colors/app_colors.dart';
 import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
 import 'package:flutter_tdd/core/widgets/GenericTextField.dart';
-import 'package:flutter_tdd/core/widgets/app_button.dart';
-import 'package:flutter_tdd/res.dart';
-
+import 'package:flutter_tdd/core/widgets/async_button.dart';
 import '../../manager/complete_profile_cubit/complete_profile_cubit.dart';
 import 'widgets/complete_profile_page_widgets_imports.dart';
 

@@ -167,43 +167,46 @@ class _NotificationBell extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
 
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Container(
-          width: 38.r,
-          height: 38.r,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: Colors.white.withValues(alpha: 0.2),
-            border: Border.all(
-              color: Colors.white.withValues(alpha: 0.3),
-            ),
-          ),
-          child: Icon(Icons.notifications_none_rounded,
-              color: Colors.white, size: 20.r),
-        ),
-        if (count > 0)
-          Positioned(
-            top: -2,
-            left: -2,
-            child: Container(
-              padding: EdgeInsets.all(3.5.r),
-              decoration: BoxDecoration(
-                color: colors.snackBarRedError,
-                shape: BoxShape.circle,
+    return GestureDetector(
+      onTap: () => context.router.push(const NotificationsRoute()),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Container(
+            width: 38.r,
+            height: 38.r,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: Colors.white.withValues(alpha: 0.2),
+              border: Border.all(
+                color: Colors.white.withValues(alpha: 0.3),
               ),
-              child: Text(
-                '$count',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 8.sp,
-                  fontWeight: FontWeight.bold,
+            ),
+            child: Icon(Icons.notifications_none_rounded,
+                color: Colors.white, size: 20.r),
+          ),
+          if (count > 0)
+            Positioned(
+              top: -2,
+              left: -2,
+              child: Container(
+                padding: EdgeInsets.all(3.5.r),
+                decoration: BoxDecoration(
+                  color: colors.snackBarRedError,
+                  shape: BoxShape.circle,
+                ),
+                child: Text(
+                  '$count',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 8.sp,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }

@@ -6,6 +6,7 @@ import 'package:flutter_tdd/features/seller_dashboard/data/models/order_model.da
 import 'package:flutter_tdd/features/seller_dashboard/data/models/product_model.dart';
 import 'package:flutter_tdd/features/seller_dashboard/data/models/seller_dashboard_model.dart';
 import 'package:flutter_tdd/features/seller_dashboard/domain/entity/order_entity.dart';
+import 'package:flutter_tdd/features/seller_dashboard/domain/entity/order_item_entity.dart';
 import 'package:flutter_tdd/features/seller_dashboard/domain/entity/seller_dashboard_entity.dart';
 
 @Injectable(as: SellerDashboardRemoteDataSource)
@@ -162,5 +163,90 @@ class SellerDashboardRemoteDataSourceImpl
       createdAt: DateTime.now(),
     );
     return MyResult.isSuccess(confirmedOrder);
+  }
+
+  @override
+  Future<MyResult<OrderEntity>> getOrderDetails(String orderId) async {
+    await Future<void>.delayed(const Duration(milliseconds: 600));
+    final now = DateTime.now();
+
+    final mockDetails = <String, OrderEntity>{
+      '1': OrderEntity(
+        id: '1', orderNumber: '#ORD-1021', buyerName: 'محمد أحمد',
+        buyerInitial: 'م', itemsCount: 3, totalAmount: 1200,
+        status: OrderStatus.newOrder,
+        createdAt: now.subtract(const Duration(minutes: 15)),
+        buyerPhone: '0501234567', buyerAddress: 'الرياض، حي العليا، شارع الملك فهد، مبنى ١٢',
+        paymentMethod: 'بطاقة ائتمان', deliveryNotes: 'يُرجى الاتصال قبل التوصيل',
+        deliveryFee: 25, discount: 0,
+        statusTimestamps: {
+          OrderStatus.newOrder: now.subtract(const Duration(minutes: 15)),
+        },
+        items: const [
+          OrderItemEntity(id: 'i1', productName: 'فرشاة أسنان كهربائية', productSku: 'SKU-001', quantity: 1, unitPrice: 350),
+          OrderItemEntity(id: 'i2', productName: 'معجون تبييض طبي', productSku: 'SKU-002', quantity: 2, unitPrice: 425),
+        ],
+      ),
+      '2': OrderEntity(
+        id: '2', orderNumber: '#ORD-1020', buyerName: 'سارة علي',
+        buyerInitial: 'س', itemsCount: 5, totalAmount: 3450,
+        status: OrderStatus.confirmed,
+        createdAt: now.subtract(const Duration(hours: 2)),
+        buyerPhone: '0509876543', buyerAddress: 'جدة، حي الروضة، طريق الأمير محمد، عمارة ٥',
+        paymentMethod: 'تحويل بنكي', deliveryNotes: null,
+        deliveryFee: 0, discount: 200,
+        statusTimestamps: {
+          OrderStatus.newOrder: now.subtract(const Duration(hours: 2)),
+          OrderStatus.confirmed: now.subtract(const Duration(hours: 1, minutes: 40)),
+        },
+        items: const [
+          OrderItemEntity(id: 'i3', productName: 'خيط أسنان طبي × ١٢', productSku: 'SKU-003', quantity: 3, unitPrice: 180),
+          OrderItemEntity(id: 'i4', productName: 'قوالب سيليكون دقيقة', productSku: 'SKU-005', quantity: 2, unitPrice: 1545),
+        ],
+      ),
+      '3': OrderEntity(
+        id: '3', orderNumber: '#ORD-1019', buyerName: 'عمر خالد',
+        buyerInitial: 'ع', itemsCount: 2, totalAmount: 780,
+        status: OrderStatus.processing,
+        createdAt: now.subtract(const Duration(hours: 5)),
+        buyerPhone: '0551112233', buyerAddress: 'الدمام، حي الشاطئ، شارع الخليج العربي',
+        paymentMethod: 'الدفع عند الاستلام', deliveryNotes: 'الطابق الثالث',
+        deliveryFee: 30, discount: 0,
+        statusTimestamps: {
+          OrderStatus.newOrder:   now.subtract(const Duration(hours: 5)),
+          OrderStatus.confirmed:  now.subtract(const Duration(hours: 4, minutes: 30)),
+          OrderStatus.processing: now.subtract(const Duration(hours: 3, minutes: 15)),
+        },
+        items: const [
+          OrderItemEntity(id: 'i5', productName: 'كريم تخدير موضعي EMLA', productSku: 'SKU-004', quantity: 2, unitPrice: 375),
+        ],
+      ),
+    };
+
+    final order = mockDetails[orderId] ?? OrderEntity(
+      id: orderId, orderNumber: '#ORD-000$orderId',
+      buyerName: 'عميل', buyerInitial: 'ع',
+      itemsCount: 1, totalAmount: 500,
+      status: OrderStatus.newOrder, createdAt: now,
+      buyerPhone: '05xxxxxxxx',
+      buyerAddress: 'المملكة العربية السعودية',
+      paymentMethod: 'بطاقة ائتمان',
+      deliveryFee: 25, discount: 0,
+      items: const [
+        OrderItemEntity(id: 'i0', productName: 'منتج طبي', quantity: 1, unitPrice: 475),
+      ],
+    );
+    return MyResult.isSuccess(order);
+  }
+
+  @override
+  Future<MyResult<OrderEntity>> updateOrderStatus(
+      String orderId, OrderStatus newStatus) async {
+    await Future<void>.delayed(const Duration(milliseconds: 500));
+    final result = await getOrderDetails(orderId);
+    return result.when(
+      isSuccess: (order) => MyResult.isSuccess(order?.copyWith(status: newStatus)),
+      isError: (e) => MyResult.isError(e),
+    );
   }
 }

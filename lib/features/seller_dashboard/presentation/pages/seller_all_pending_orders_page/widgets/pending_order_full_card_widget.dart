@@ -22,7 +22,9 @@ class PendingOrderFullCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
 
-    return Container(
+    return GestureDetector(
+      onTap: () => context.router.push(OrderDetailsRoute(orderId: order.id)),
+      child: Container(
       margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
       decoration: BoxDecoration(
         color: colors.white,
@@ -128,6 +130,7 @@ class PendingOrderFullCardWidget extends StatelessWidget {
           ],
         ),
       ),
+    ),
     );
   }
 }

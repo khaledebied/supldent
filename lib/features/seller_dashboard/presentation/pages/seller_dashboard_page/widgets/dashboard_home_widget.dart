@@ -116,27 +116,26 @@ class _DashboardHomeWidgetState extends State<DashboardHomeWidget> {
                     : KpiGridWidget(entity: entity),
               ),
 
+              // ── Inventory management section ──────────────────────────
+              if (entity != null) ...[
+                SliverToBoxAdapter(child: SizedBox(height: 16.h)),
+                SliverToBoxAdapter(
+                  child: InventoryDashboardSectionWidget(
+                    totalProducts: entity.totalProducts,
+                    lowStockProducts: entity.lowStockProducts,
+                  ),
+                ),
+              ],
+
               // ── Pending orders ────────────────────────────────────────
               if (entity != null) ...[
-                SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+                SliverToBoxAdapter(child: SizedBox(height: 16.h)),
                 SliverToBoxAdapter(
                   child: PendingOrdersSectionWidget(
                     entity: entity,
                     bloc: widget.bloc,
                     onViewAll: () => ctx.router
                         .push(const SellerAllPendingOrdersRoute()),
-                  ),
-                ),
-              ],
-
-              // ── Low-stock alert ───────────────────────────────────────
-              if (entity != null && entity.lowStockProducts.isNotEmpty) ...[
-                SliverToBoxAdapter(child: SizedBox(height: 16.h)),
-                SliverToBoxAdapter(
-                  child: LowStockAlertWidget(
-                    products: entity.lowStockProducts,
-                    onManageStock: () =>
-                        ctx.router.push(const SellerLowStockRoute()),
                   ),
                 ),
               ],
@@ -159,7 +158,7 @@ class _DashboardHomeWidgetState extends State<DashboardHomeWidget> {
                   child: RecentOrdersSectionWidget(
                     orders: entity.recentOrders,
                     onViewAll: () =>
-                        ctx.router.push(const SellerAllOrdersRoute()),
+                        ctx.router.push(SellerAllOrdersRoute()),
                   ),
                 ),
               ],
@@ -180,32 +179,35 @@ class _CollapsedNotificationIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Icon(Icons.notifications_none_rounded,
-            color: Colors.white, size: 26.r),
-        if (count > 0)
-          Positioned(
-            top: -1,
-            left: -1,
-            child: Container(
-              padding: EdgeInsets.all(3.r),
-              decoration: BoxDecoration(
-                color: AppColors.of(context).snackBarRedError,
-                shape: BoxShape.circle,
-              ),
-              child: Text(
-                '$count',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 8.sp,
-                  fontWeight: FontWeight.bold,
+    return GestureDetector(
+      onTap: () => context.router.push(const NotificationsRoute()),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Icon(Icons.notifications_none_rounded,
+              color: Colors.white, size: 26.r),
+          if (count > 0)
+            Positioned(
+              top: -1,
+              left: -1,
+              child: Container(
+                padding: EdgeInsets.all(3.r),
+                decoration: BoxDecoration(
+                  color: AppColors.of(context).snackBarRedError,
+                  shape: BoxShape.circle,
+                ),
+                child: Text(
+                  '$count',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 8.sp,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }

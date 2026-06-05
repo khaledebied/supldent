@@ -1,0 +1,20 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_tdd/core/bloc/base_bloc/base_state.dart';
+import 'package:flutter_tdd/core/bloc/generic_cubit/generic_cubit.dart';
+import 'package:flutter_tdd/core/enums/product_status.dart';
+import 'package:flutter_tdd/core/helpers/di.dart';
+import 'package:flutter_tdd/core/theme/colors/app_colors.dart';
+import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
+import 'package:flutter_tdd/core/widgets/search_form_field/search_form_field.dart';
+import 'package:flutter_tdd/core/widgets/shimmers/base_shimmer_widget.dart';
+import 'package:flutter_tdd/features/seller_products/domain/entity/seller_product_entity.dart';
+import 'package:flutter_tdd/features/seller_products/presentation/manager/product_filter_cubit/product_filter_cubit.dart';
+import 'package:flutter_tdd/features/seller_products/presentation/manager/product_list_bloc/product_list_bloc.dart';
+import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
+import 'package:flutter_tdd/features/seller_products/presentation/pages/seller_products_page/widgets/seller_products_page_widgets_imports.dart';
+
+part 'seller_products_page.dart';
+part 'seller_products_page_controller.dart';

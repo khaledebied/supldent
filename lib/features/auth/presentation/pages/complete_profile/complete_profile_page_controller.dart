@@ -22,9 +22,9 @@ class CompleteProfilePageController {
     specialtyCubit.close();
   }
 
-  void submit({required bool isBuyer}) {
+  Future<void> submit({required bool isBuyer}) async {
     if (!formKey.currentState!.validate()) return;
-    cubit.submitProfile(
+    await cubit.submitProfile(
       fullName: nameController.text.trim(),
       phone: phoneController.text.trim(),
       specialty: isBuyer ? specialtyCubit.state.data : null,

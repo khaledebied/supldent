@@ -14,7 +14,7 @@ class _SplashPageState extends State<SplashPage> {
   @override
   void initState() {
     super.initState();
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.dark.copyWith(
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
       statusBarColor: Colors.transparent,
     ));
     _controller = SplashPageController()..init();
@@ -34,8 +34,49 @@ class _SplashPageState extends State<SplashPage> {
       child: BlocListener<SplashCubit, SplashStatus>(
         listener: _controller.onStatusChanged,
         child: Scaffold(
-          backgroundColor: colors.white,
-          body: const Center(child: SplashLogoWidget()),
+          body: Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  colors.primary,
+                  colors.primaryLight,
+                ],
+              ),
+            ),
+            child: Stack(
+              children: [
+                // Top-right decorative circle
+                Positioned(
+                  top: -100.r,
+                  right: -100.r,
+                  child: Container(
+                    width: 300.r,
+                    height: 300.r,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.white.withValues(alpha: 0.06),
+                    ),
+                  ),
+                ),
+                // Bottom-left decorative circle
+                Positioned(
+                  bottom: -80.r,
+                  left: -80.r,
+                  child: Container(
+                    width: 240.r,
+                    height: 240.r,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.white.withValues(alpha: 0.05),
+                    ),
+                  ),
+                ),
+                const Center(child: SplashLogoWidget()),
+              ],
+            ),
+          ),
         ),
       ),
     );

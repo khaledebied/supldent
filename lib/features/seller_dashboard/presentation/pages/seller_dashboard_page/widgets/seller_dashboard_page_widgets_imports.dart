@@ -12,7 +12,9 @@ import 'package:flutter_tdd/features/seller_dashboard/presentation/manager/chart
 import 'package:flutter_tdd/features/seller_dashboard/presentation/manager/dashboard_bloc/seller_dashboard_bloc.dart';
 import 'package:flutter_tdd/features/seller_dashboard/presentation/widgets/kpi_card_widget.dart';
 import 'package:flutter_tdd/features/seller_dashboard/presentation/widgets/kpi_shimmer_widget.dart';
-import 'package:flutter_tdd/features/seller_dashboard/presentation/widgets/low_stock_alert_widget.dart';
+// ignore: unused_import — kept for other potential uses
+// import 'package:flutter_tdd/features/seller_dashboard/presentation/widgets/low_stock_alert_widget.dart';
+import 'package:flutter_tdd/features/seller_dashboard/presentation/widgets/inventory_dashboard_section_widget.dart';
 import 'package:flutter_tdd/features/seller_dashboard/presentation/widgets/pending_order_card_widget.dart';
 import 'package:flutter_tdd/features/seller_dashboard/presentation/widgets/revenue_chart_widget.dart';
 

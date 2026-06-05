@@ -1,0 +1,21 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_tdd/core/bloc/base_bloc/base_state.dart';
+import 'package:flutter_tdd/core/bloc/generic_cubit/generic_cubit.dart';
+import 'package:flutter_tdd/core/enums/transaction_type.dart';
+import 'package:flutter_tdd/core/helpers/di.dart';
+import 'package:flutter_tdd/core/theme/colors/app_colors.dart';
+import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
+import 'package:flutter_tdd/core/widgets/app_filter_chip.dart';
+import 'package:flutter_tdd/core/widgets/async_button.dart';
+import 'package:flutter_tdd/features/seller_payouts/domain/entity/seller_payouts_entity.dart';
+import 'package:flutter_tdd/features/seller_payouts/domain/entity/transaction_entity.dart';
+import 'package:flutter_tdd/features/seller_payouts/presentation/manager/payouts_bloc/payouts_bloc.dart';
+import 'package:flutter_tdd/features/seller_payouts/presentation/manager/transaction_list_bloc/transaction_list_bloc.dart';
+import 'package:flutter_tdd/features/seller_payouts/presentation/pages/seller_payouts_page/widgets/seller_payouts_page_widgets_imports.dart';
+
+part 'seller_payouts_page.dart';
+part 'seller_payouts_page_controller.dart';

@@ -137,7 +137,13 @@ All asset paths are centralised in `lib/res.dart` (auto-generated). Reference im
 
 Reusable widgets live in `lib/core/widgets/`. Prefer them over custom implementations:
 - `GenericTextField` — styled text input
-- `AppButton` / `LoadingButton` — buttons
+- `AppTextButton` / `LoadingButton` — buttons (see Button conventions below)
+- `AsyncButton` — button with built-in async loading state (see Button conventions below)
+- `AppOrderCard` — order list card with status colour stripe, buyer info, amount
+- `AppProductCard` — product list card with swipe-delete/pause, 3-dot menu, confirm dialog
+- `AppFilterChip` — single animated filter chip (active colour + shadow)
+- `AppFilterChipList<T>` — generic horizontal scrollable row of filter chips
+- `StockBadgeWidget` — coloured stock availability label (متاح / محدود / نفذ)
 - `CachedImage` — network image with cache
 - `SvgIconWrapper` — SVG rendering
 - `CustomExceptionPage` — error screen
@@ -146,10 +152,81 @@ Reusable widgets live in `lib/core/widgets/`. Prefer them over custom implementa
 - `AuthScaffoldWidget` — auth screen scaffold
 - Bottom sheet helpers in `core/widgets/bottom_sheet_views/`
 - Shimmer skeletons in `core/widgets/shimmers/`
+
+**`AppFilterChipList<T>` usage pattern:**
+```dart
+AppFilterChipList<OrderStatus?>(
+  items: [(null, 'الكل'), (OrderStatus.newOrder, 'جديد'), ...],
+  selected: currentFilter,          // nullable T is fine
+  onSelected: cubit.onUpdateData,
+  activeColor: colors.primary,
+)
+```
+Feature-specific wrappers (`OrderStatusFilterTabWidget`, `ProductFilterChipWidget`) are thin delegates — add new filter rows by using `AppFilterChipList` directly.
+
+**`AppOrderCard` / `AppProductCard`** own all layout, colours and interactions. Pass `onTap` / callbacks from the feature layer; never duplicate the card UI inside a feature.
 - add bottom sheet for ( success, error, warning) in `core/widgets/bottom_sheet_views/` and use it instead of the snack bar for better UX make it more consistent and visually appealing.
 - add shimmer skeletons for loading states in `core/widgets/shimmers/` and use them across the app to indicate loading content, this provides a better user experience by giving visual feedback while data is being fetched.
 - add a custom exception page in `core/widgets/custom_exception_page.dart` and use it to display error states in the app, this helps maintain a consistent look and feel for error handling and provides a better user experience when something goes wrong.
 - add an DYNAMIC empty page widget in `core/widgets/empty_page.dart` and use it to display empty states in the app, this helps maintain a consistent look and feel for empty state handling and provides a better user experience when there is no data to display.
+
+### Button conventions [IMPORTANT]
+
+**Never use raw Flutter button widgets** (`TextButton`, `ElevatedButton`, `OutlinedButton`) directly in feature code. Always use the core reusable buttons from `lib/core/widgets/`.
+
+#### `AsyncButton` — for any button that triggers an async operation
+`lib/core/widgets/async_button.dart`
+
+Use `AsyncButton` whenever the button's `onPressed` calls an API, writes a file, or does any work that has a delay. It owns its own loading state — no `isLoading` field needed in the cubit or state class.
+
+Visual style matches `AppTextButton` exactly: pill shape (`borderRadius: 30`), height `45.h`, `s16_w500` text, `ClipRRect` clipping. Do not override height unless you have a specific compact need (e.g. AppBar action).
+
+```dart
+// Standard full-width async button — matches AppTextButton style
+AsyncButton(
+  text: 'نشر المنتج',
+  bgColor: colors.sellerOrange,
+  txtColor: colors.white,
+  enabled: state.canPublish,   // external domain validation only
+  onPressed: () => _controller.onPublish(context),  // must be Future<void>
+)
+
+// Compact AppBar action — override width/height/textSize only
+AsyncButton(
+  text: 'نشر',
+  bgColor: Colors.transparent,
+  txtColor: colors.tealColor,
+  height: 36,
+  width: 72,
+  textSize: 14,
+  onPressed: () => _controller.onPublish(context),
+)
+```
+
+While the future runs: spinner replaces label, taps are ignored, opacity drops to 45%.  
+`enabled: false` dims the button before it is even tapped (form validation, empty state, etc.).  
+**Do NOT add `isLoading` to the cubit/state** when using `AsyncButton` — the widget owns that state.  
+**Do NOT add a custom `borderRadius`** — the pill shape is enforced by `Dimens.buttonBorderRadius` (30) to stay consistent with all other app buttons.
+
+| Use case | Widget |
+|---|---|
+| Any async action (API, file I/O, navigation with result) | `AsyncButton` |
+| Full-width non-async primary | `AppTextButton.maxPrimary` / `AppTextButton.maxCustom` |
+| Compact non-async (dialog action, AppBar label) | `AppTextButton.minCustom(bgColor: transparent, txtColor: ...)` |
+
+**Dialog / alert actions** → `AppTextButton.minCustom(bgColor: Colors.transparent, txtColor: ...)` — never bare `TextButton`.
+
+**AppBar text actions** → `AsyncButton(width: 72, height: 36, textSize: 14, bgColor: transparent, ...)` if async; `AppTextButton.minCustom(...)` if instant.
+
+**Disabled state on `AppTextButton`:** pass `onPressed: null` and manually adjust `bgColor.withValues(alpha: 0.4)`, since `AppTextButton.maxCustom` has no built-in `enabled` parameter.
+
+### Dialog / popup background [IMPORTANT]
+
+All `AlertDialog`, `showModalBottomSheet`, and `PopupMenuButton` calls must explicitly set a white background:
+- `AlertDialog`: add `backgroundColor: colors.white, surfaceTintColor: Colors.transparent, titleTextStyle: ..., contentTextStyle: ...`
+- `showModalBottomSheet`: add `backgroundColor: Colors.white` (or `Colors.transparent` only when the content widget sets its own white container)
+- `PopupMenuButton`: add `color: colors.white`
+- Always set explicit text colors on `PopupMenuItem` children — the app theme uses `brightness: Brightness.dark` which defaults text to white.
 
 ## Code Style
 
@@ -171,9 +248,210 @@ Enforced via `analysis_options.yaml`:
 
 Generated files (`*.g.dart`, `*.freezed.dart`, `*.gr.dart`) are excluded from the analyzer — never edit them manually.
 
-## design styles
-- I want to make primary color #963eeb 
-- onboarding and role selection screen link : https://i.pinimg.com/736x/df/1f/cf/df1fcf09c9d44122cebdbc99cf1521e8.jpg
+## Design system & UI patterns
+
+### Brand
+- Target primary color: `#963eeb` (purple) — update `AppLightColors.primary` / `AppDarkColors.primary` when design finalises.
+- Reference design (onboarding / role selection): https://i.pinimg.com/736x/df/1f/cf/df1fcf09c9d44122cebdbc99cf1521e8.jpg
+
+### Established UI patterns [APPLY ONLY WHERE APPROPRIATE]
+
+These patterns are already live in the codebase. **Do not retrofit them onto pages that don't need them** (e.g. data-heavy dashboards, list screens, settings). Apply them only to screens whose purpose fits the pattern — see the "when to use" column.
+
+#### 1 — Subtle gradient backdrop  
+*When to use:* informational / waiting / selection screens with no form (onboarding, role selection, seller-pending, maintenance).
+
+```dart
+// Full-screen Stack — three layers
+Stack(
+  children: [
+    // Layer 1: top-to-background gradient
+    Positioned.fill(
+      child: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              colors.primary.withValues(alpha: 0.08),
+              colors.background,
+            ],
+            stops: const [0.0, 0.5],
+          ),
+        ),
+      ),
+    ),
+    // Layer 2: decorative circles (always two — top-end + bottom-start)
+    Positioned(top: -80.r, right: -80.r,
+      child: _DecorativeCircle(size: 220.r, color: colors.primary.withValues(alpha: 0.06))),
+    Positioned(bottom: -60.r, left: -60.r,
+      child: _DecorativeCircle(size: 180.r, color: colors.secondary.withValues(alpha: 0.06))),
+    // Layer 3: SafeArea content
+    SafeArea(child: /* page content */),
+  ],
+)
+```
+
+Pages using this: `OnboardingPage`, `RoleSelectionPage`, `LoginPage`, `SellerPendingPage`.
+
+---
+
+#### 2 — Gradient header + white rounded card  
+*When to use:* auth flow screens that have a logo/identity moment at the top and a form or action list below (splash → login → complete-profile).
+
+```dart
+Scaffold(
+  backgroundColor: colors.white,   // matches card bottom edge
+  body: Stack(
+    children: [
+      // Full gradient background (card overlays the lower half)
+      Positioned.fill(child: Container(decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft, end: Alignment.bottomRight,
+          colors: [colors.primary, colors.primaryLight],
+        ),
+      ))),
+      // Decorative circles — white-tinted on the dark gradient
+      Positioned(top: -80.r, right: -80.r,
+        child: _DecorativeCircle(size: 220.r, color: Colors.white.withValues(alpha: 0.08))),
+      Positioned(top: 160.h, left: -60.r,
+        child: _DecorativeCircle(size: 160.r, color: Colors.white.withValues(alpha: 0.05))),
+      // Content
+      SafeArea(
+        child: Column(
+          children: [
+            // Header — sits on gradient; text is white
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24.w),
+              child: Column(children: [
+                SizedBox(height: 36.h),
+                /* logo / icon / back button */,
+                SizedBox(height: 16.h),
+                Text(title, style: AppTextStyle.s22_w700(color: Colors.white)),
+                SizedBox(height: 6.h),
+                Text(subtitle, style: AppTextStyle.s14_w400(
+                    color: Colors.white.withValues(alpha: 0.80))),
+                SizedBox(height: 32.h),
+              ]),
+            ),
+            // White card — covers gradient from midpoint down
+            Expanded(
+              child: Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: colors.white,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(28.r),
+                    topRight: Radius.circular(28.r),
+                  ),
+                ),
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.symmetric(horizontal: 24.w),
+                  child: /* form / buttons */,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ],
+  ),
+)
+```
+
+Pages using this: `SplashPage`, `CompleteProfilePage`.
+
+**Rules for the header section:**
+- Logo: white circle container (72–80.r), `BoxShape.circle`, white `BoxShadow` — use `Res.splashLogo` or `Res.removeBgLogo`.
+- Back button (when needed): `IconButton(icon: Icon(Icons.arrow_back_rounded, color: Colors.white))` — no `AppBar`.
+- Role-icon badge (complete-profile): frosted-glass `Container` — `color: Colors.white.withValues(alpha: 0.2)`, `BorderRadius.circular(20.r)`, white icon inside.
+- All header text: `Colors.white` / `Colors.white.withValues(alpha: 0.80)` — never `colors.textColor` on the gradient.
+
+---
+
+#### 3 — Elevated primary-action button (glow shadow)  
+*When to use:* the single main CTA on any page that uses pattern 1 or 2. Wrap `AppTextButton.maxCustom`, `AppTextButton.maxPrimary`, or `AsyncButton` in this container.
+
+```dart
+Container(
+  decoration: BoxDecoration(
+    borderRadius: BorderRadius.circular(30.r),
+    boxShadow: [
+      BoxShadow(
+        color: buttonColor.withValues(alpha: 0.35),
+        blurRadius: 16,
+        offset: const Offset(0, 6),
+      ),
+    ],
+  ),
+  child: AppTextButton.maxCustom(/* or AsyncButton, maxPrimary */),
+)
+```
+
+**Do not apply this wrapper to secondary buttons, dialog actions, or buttons inside dense list items.**
+
+---
+
+#### 4 — Triple-ring icon (waiting / trust states)  
+*When to use:* full-page states where a single icon is the visual focal point (seller-pending, maintenance, success/error screens). Do not use inside cards or lists.
+
+```dart
+Stack(
+  alignment: Alignment.center,
+  children: [
+    Container(width: 150.r, height: 150.r,
+      decoration: BoxDecoration(shape: BoxShape.circle,
+        color: colors.primary.withValues(alpha: 0.06))),
+    Container(width: 116.r, height: 116.r,
+      decoration: BoxDecoration(shape: BoxShape.circle,
+        color: colors.primary.withValues(alpha: 0.10))),
+    Container(
+      width: 84.r, height: 84.r,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(colors: [colors.primary, colors.primaryLight],
+            begin: Alignment.topLeft, end: Alignment.bottomRight),
+        shape: BoxShape.circle,
+        boxShadow: [BoxShadow(color: colors.primary.withValues(alpha: 0.35),
+            blurRadius: 20, offset: Offset(0, 8))],
+      ),
+      child: Icon(theIcon, color: Colors.white, size: 40.r),
+    ),
+  ],
+)
+```
+
+Pages using this: `SellerPendingPage`.
+
+---
+
+#### 5 — Animated splash logo with pulse rings  
+*When to use:* splash screen only (`SplashLogoWidget`). Do not copy this into other pages.
+
+Implementation: `lib/features/splash/presentation/widgets/splash_logo_widget.dart`  
+- `_entrance` controller (1100 ms): `Curves.elasticOut` scale + fade + slide.  
+- `_pulse` controller (2600 ms, repeat): three `_PulseRing` widgets at 0 / 0.33 / 0.66 phase offset, expanding and fading outward.
+
+---
+
+#### 6 — Role / selection card  
+*When to use:* two-option or multi-option selection screens (role selection, plan selection, etc.).
+
+Implementation: `lib/features/onboarding/presentation/widgets/role_card_widget.dart`  
+Key properties: white card, `borderRadius: 20.r`, gradient icon container (56×56, `borderRadius: 14.r`), animated glow shadow on selection, `AlignmentDirectional.topEnd` checkmark badge with `Curves.elasticOut`.  
+Wrap each card in `Expanded` inside a `SingleChildScrollView` column so the layout scrolls on small screens instead of overflowing.
+
+---
+
+### Decision guide — which pattern to pick?
+
+| Screen type | Pattern |
+|---|---|
+| Branding / auth splash (logo entrance only) | 2 — Gradient header + white card |
+| Auth forms + informational / waiting / selection | 1 — Subtle gradient backdrop |
+| Full-page focal icon (pending, error) | 1 + 4 (triple-ring icon) |
+| Splash | 2 gradient (full) + 5 (animated logo) |
+| Any primary CTA button on above pages | 3 — Glow shadow wrapper |
+| Dashboard / list / settings / detail | Plain `colors.background` — no gradient pattern |
 
 ### Color system [IMPORTANT]
 

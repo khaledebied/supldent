@@ -5,6 +5,7 @@ class SellerDashboardPageController {
   late final ChartPeriodCubit periodCubit;
   final tabCubit = GenericBloc<int>(0);
   final pendingCubit = GenericBloc<bool>(false);
+  final newOrdersCountCubit = GenericBloc<int>(0);
 
   void init() {
     bloc = getIt<SellerDashboardBloc>();
@@ -23,10 +24,15 @@ class SellerDashboardPageController {
     pendingCubit.onUpdateData(false);
   }
 
+  void onTabTap(BuildContext context, int index) {
+    tabCubit.onUpdateData(index);
+  }
+
   void dispose() {
     bloc.close();
     periodCubit.close();
     tabCubit.close();
     pendingCubit.close();
+    newOrdersCountCubit.close();
   }
 }

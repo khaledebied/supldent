@@ -1,9 +1,10 @@
 part of 'seller_all_orders_page_imports.dart';
 
 class SellerAllOrdersPageController {
-  final filterCubit = GenericBloc<OrderStatus?>(null);
+  final tabCubit = GenericBloc<int>(0);
+  final currentOrdersCubit = GenericBloc<List<OrderEntity>>([]);
 
-  static final List<OrderEntity> _mockOrders = [
+  final List<OrderEntity> _orders = [
     OrderEntity(
       id: '1',
       orderNumber: '#ORD-1021',
@@ -21,8 +22,8 @@ class SellerAllOrdersPageController {
       buyerInitial: 'س',
       itemsCount: 5,
       totalAmount: 3450,
-      status: OrderStatus.confirmed,
-      createdAt: DateTime.now().subtract(const Duration(hours: 2)),
+      status: OrderStatus.newOrder,
+      createdAt: DateTime.now().subtract(const Duration(hours: 1)),
     ),
     OrderEntity(
       id: '3',
@@ -31,18 +32,18 @@ class SellerAllOrdersPageController {
       buyerInitial: 'ع',
       itemsCount: 2,
       totalAmount: 780,
-      status: OrderStatus.processing,
-      createdAt: DateTime.now().subtract(const Duration(hours: 5)),
+      status: OrderStatus.newOrder,
+      createdAt: DateTime.now().subtract(const Duration(hours: 3)),
     ),
     OrderEntity(
       id: '4',
       orderNumber: '#ORD-1018',
       buyerName: 'فاطمة حسن',
       buyerInitial: 'ف',
-      itemsCount: 7,
-      totalAmount: 5600,
-      status: OrderStatus.shipped,
-      createdAt: DateTime.now().subtract(const Duration(days: 1)),
+      itemsCount: 4,
+      totalAmount: 2200,
+      status: OrderStatus.confirmed,
+      createdAt: DateTime.now().subtract(const Duration(hours: 5)),
     ),
     OrderEntity(
       id: '5',
@@ -51,18 +52,18 @@ class SellerAllOrdersPageController {
       buyerInitial: 'أ',
       itemsCount: 1,
       totalAmount: 320,
-      status: OrderStatus.delivered,
-      createdAt: DateTime.now().subtract(const Duration(days: 2)),
+      status: OrderStatus.processing,
+      createdAt: DateTime.now().subtract(const Duration(hours: 8)),
     ),
     OrderEntity(
       id: '6',
       orderNumber: '#ORD-1016',
       buyerName: 'ليلى محمود',
       buyerInitial: 'ل',
-      itemsCount: 4,
-      totalAmount: 2100,
-      status: OrderStatus.cancelled,
-      createdAt: DateTime.now().subtract(const Duration(days: 3)),
+      itemsCount: 7,
+      totalAmount: 5600,
+      status: OrderStatus.shipped,
+      createdAt: DateTime.now().subtract(const Duration(days: 1)),
     ),
     OrderEntity(
       id: '7',
@@ -71,8 +72,8 @@ class SellerAllOrdersPageController {
       buyerInitial: 'ك',
       itemsCount: 6,
       totalAmount: 4200,
-      status: OrderStatus.delivered,
-      createdAt: DateTime.now().subtract(const Duration(days: 4)),
+      status: OrderStatus.shipped,
+      createdAt: DateTime.now().subtract(const Duration(days: 2)),
     ),
     OrderEntity(
       id: '8',
@@ -81,8 +82,8 @@ class SellerAllOrdersPageController {
       buyerInitial: 'ن',
       itemsCount: 2,
       totalAmount: 950,
-      status: OrderStatus.newOrder,
-      createdAt: DateTime.now().subtract(const Duration(days: 4)),
+      status: OrderStatus.delivered,
+      createdAt: DateTime.now().subtract(const Duration(days: 3)),
     ),
     OrderEntity(
       id: '9',
@@ -91,47 +92,103 @@ class SellerAllOrdersPageController {
       buyerInitial: 'ه',
       itemsCount: 3,
       totalAmount: 1750,
-      status: OrderStatus.shipped,
+      status: OrderStatus.delivered,
       createdAt: DateTime.now().subtract(const Duration(days: 5)),
-    ),
-    OrderEntity(
-      id: '10',
-      orderNumber: '#ORD-1012',
-      buyerName: 'رنا طارق',
-      buyerInitial: 'ر',
-      itemsCount: 8,
-      totalAmount: 6800,
-      status: OrderStatus.confirmed,
-      createdAt: DateTime.now().subtract(const Duration(days: 6)),
-    ),
-    OrderEntity(
-      id: '11',
-      orderNumber: '#ORD-1011',
-      buyerName: 'منى سعيد',
-      buyerInitial: 'م',
-      itemsCount: 1,
-      totalAmount: 440,
-      status: OrderStatus.processing,
-      createdAt: DateTime.now().subtract(const Duration(days: 7)),
-    ),
-    OrderEntity(
-      id: '12',
-      orderNumber: '#ORD-1010',
-      buyerName: 'وليد جمال',
-      buyerInitial: 'و',
-      itemsCount: 5,
-      totalAmount: 3100,
-      status: OrderStatus.cancelled,
-      createdAt: DateTime.now().subtract(const Duration(days: 8)),
     ),
   ];
 
-  List<OrderEntity> filteredOrders(OrderStatus? status) {
-    if (status == null) return _mockOrders;
-    return _mockOrders.where((o) => o.status == status).toList();
+  GenericBloc<int>? _externalCountCubit;
+
+  void init({GenericBloc<int>? externalCountCubit}) {
+    _externalCountCubit = externalCountCubit;
+    _syncList();
+  }
+
+  int get totalCount => _orders
+      .where((o) => o.status != OrderStatus.cancelled)
+      .length;
+
+  List<OrderEntity> ordersForTab(int tab) {
+    switch (tab) {
+      case 0:
+        return _orders
+            .where((o) => o.status == OrderStatus.newOrder)
+            .toList();
+      case 1:
+        return _orders
+            .where((o) =>
+                o.status == OrderStatus.confirmed ||
+                o.status == OrderStatus.processing)
+            .toList();
+      case 2:
+        return _orders
+            .where((o) => o.status == OrderStatus.shipped)
+            .toList();
+      case 3:
+        return _orders
+            .where((o) => o.status == OrderStatus.delivered)
+            .toList();
+      default:
+        return [];
+    }
+  }
+
+  int countForTab(int tab) => ordersForTab(tab).length;
+
+  void onTabChanged(int tab) {
+    tabCubit.onUpdateData(tab);
+    _syncList();
+  }
+
+  void _syncList() {
+    final tab = tabCubit.state.data;
+    currentOrdersCubit.onUpdateData(List.of(ordersForTab(tab)));
+    _externalCountCubit?.onUpdateData(countForTab(0));
+  }
+
+  Future<void> confirmOrder(String orderId) async {
+    await Future.delayed(const Duration(milliseconds: 600));
+    final idx = _orders.indexWhere((o) => o.id == orderId);
+    if (idx == -1) return;
+    _orders[idx] = _orders[idx].copyWith(status: OrderStatus.confirmed);
+    _syncList();
+    AppSnackBar.showSuccessSnackBar('تم تأكيد الطلب بنجاح');
+  }
+
+  Future<void> rejectOrder(String orderId, String reason) async {
+    await Future.delayed(const Duration(milliseconds: 400));
+    final idx = _orders.indexWhere((o) => o.id == orderId);
+    if (idx == -1) return;
+    _orders[idx] = _orders[idx].copyWith(status: OrderStatus.cancelled);
+    _syncList();
+    AppSnackBar.showSuccessSnackBar('تم رفض الطلب');
+  }
+
+  Future<void> packOrder(String orderId) async {
+    await Future.delayed(const Duration(milliseconds: 400));
+    final idx = _orders.indexWhere((o) => o.id == orderId);
+    if (idx == -1) return;
+    _orders[idx] = _orders[idx].copyWith(status: OrderStatus.processing);
+    _syncList();
+    AppSnackBar.showSuccessSnackBar('تم بدء تجهيز الطلب');
+  }
+
+  Future<void> shipOrder(String orderId) async {
+    await Future.delayed(const Duration(milliseconds: 400));
+    final idx = _orders.indexWhere((o) => o.id == orderId);
+    if (idx == -1) return;
+    _orders[idx] = _orders[idx].copyWith(status: OrderStatus.shipped);
+    _syncList();
+    AppSnackBar.showSuccessSnackBar('تم تعليم الطلب كمشحون');
+  }
+
+  Future<void> refresh() async {
+    await Future.delayed(const Duration(milliseconds: 500));
+    _syncList();
   }
 
   void dispose() {
-    filterCubit.close();
+    tabCubit.close();
+    currentOrdersCubit.close();
   }
 }

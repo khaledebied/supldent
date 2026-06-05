@@ -25,9 +25,9 @@ class SlideTextWidget extends StatelessWidget {
         Text(
           current.title,
           textAlign: TextAlign.center,
-          style: AppTextStyle.s20_w700(color: colors.textColor),
+          style: AppTextStyle.s22_w700(color: colors.textColor),
         ),
-        SizedBox(height: 12.h),
+        SizedBox(height: 10.h),
         Text(
           current.subtitle,
           textAlign: TextAlign.center,

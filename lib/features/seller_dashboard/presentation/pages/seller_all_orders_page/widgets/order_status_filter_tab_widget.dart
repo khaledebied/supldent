@@ -1,87 +1,101 @@
 part of 'seller_all_orders_page_widgets_imports.dart';
 
-class OrderStatusFilterTabWidget extends StatelessWidget {
-  const OrderStatusFilterTabWidget({
+class SellerOrdersTabBarWidget extends StatelessWidget {
+  const SellerOrdersTabBarWidget({
     super.key,
-    required this.filterCubit,
+    required this.activeTab,
+    required this.counts,
+    required this.onTabTap,
   });
 
-  final GenericBloc<OrderStatus?> filterCubit;
+  final int activeTab;
+  final List<int> counts;
+  final ValueChanged<int> onTabTap;
 
-  static const List<_FilterItem> _filters = [
-    _FilterItem(label: 'الكل', status: null),
-    _FilterItem(label: 'جديد', status: OrderStatus.newOrder),
-    _FilterItem(label: 'مؤكد', status: OrderStatus.confirmed),
-    _FilterItem(label: 'جاري', status: OrderStatus.processing),
-    _FilterItem(label: 'مشحون', status: OrderStatus.shipped),
-    _FilterItem(label: 'مسلّم', status: OrderStatus.delivered),
-    _FilterItem(label: 'ملغي', status: OrderStatus.cancelled),
-  ];
+  static const _labels = ['جديد', 'قيد التنفيذ', 'تم الشحن', 'مكتمل'];
 
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
 
-    return BlocBuilder<GenericBloc<OrderStatus?>, GenericState<OrderStatus?>>(
-      bloc: filterCubit,
-      builder: (context, state) {
-        final selected = state.data;
-
-        return SizedBox(
-          height: 30.h,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            itemCount: _filters.length,
-            separatorBuilder: (_, __) => SizedBox(width: 8.w),
-            itemBuilder: (context, index) {
-              final item = _filters[index];
-              final isActive = selected == item.status;
-
-              return GestureDetector(
-                onTap: () => filterCubit.onUpdateData(item.status),
-                child: AnimatedContainer(
-                  alignment: Alignment.center,
-                  duration: const Duration(milliseconds: 200),
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
-                  decoration: BoxDecoration(
-                    color: isActive ? colors.primary : colors.white,
-                    borderRadius: BorderRadius.circular(20.r),
-                    border: Border.all(
-                      color: isActive
-                          ? colors.primary
-                          : colors.disableGray.withValues(alpha: 0.5),
-                    ),
-                    boxShadow: isActive
-                        ? [
-                            BoxShadow(
-                              color: colors.primary.withValues(alpha: 0.2),
-                              blurRadius: 6,
-                              offset: const Offset(0, 2),
-                            )
-                          ]
-                        : [],
-                  ),
-                  child: Text(
-                    item.label,
-                    style: AppTextStyle.s13_w500(
-                      color: isActive ? Colors.white : colors.subTextGreyColor,
-                    ),
-                  ),
-                ),
-              );
-            },
+    return Container(
+      color: colors.white,
+      child: Row(
+        children: List.generate(
+          4,
+          (i) => Expanded(
+            child: _SellerOrdersTabItem(
+              label: _labels[i],
+              count: counts[i],
+              isActive: activeTab == i,
+              onTap: () => onTabTap(i),
+              colors: colors,
+            ),
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 }
 
-class _FilterItem {
-  final String label;
-  final OrderStatus? status;
+class _SellerOrdersTabItem extends StatelessWidget {
+  const _SellerOrdersTabItem({
+    required this.label,
+    required this.count,
+    required this.isActive,
+    required this.onTap,
+    required this.colors,
+  });
 
-  const _FilterItem({required this.label, required this.status});
+  final String label;
+  final int count;
+  final bool isActive;
+  final VoidCallback onTap;
+  final AppColors colors;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: EdgeInsets.symmetric(vertical: 10.h),
+        decoration: BoxDecoration(
+          border: Border(
+            bottom: BorderSide(
+              color: isActive ? colors.sellerOrange : Colors.transparent,
+              width: 2.5,
+            ),
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (count > 0 && isActive)
+              Container(
+                padding:
+                    EdgeInsets.symmetric(horizontal: 6.w, vertical: 1.h),
+                margin: EdgeInsets.only(bottom: 3.h),
+                decoration: BoxDecoration(
+                  color: colors.sellerOrange,
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+                child: Text(
+                  '$count',
+                  style: AppTextStyle.s10_w700(color: colors.white),
+                ),
+              ),
+            Text(
+              label,
+              style: isActive
+                  ? AppTextStyle.s12_w500(color: colors.sellerOrange)
+                  : AppTextStyle.s12_w400(color: colors.subTextGreyColor),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

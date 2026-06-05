@@ -20,4 +20,14 @@ class SellerDashboardRepositoryImpl implements SellerDashboardRepository {
   Future<MyResult<OrderEntity>> confirmOrder(String orderId) {
     return _dataSource.confirmOrder(orderId);
   }
+
+  @override
+  Future<MyResult<OrderEntity>> getOrderDetails(String orderId) {
+    return _dataSource.getOrderDetails(orderId);
+  }
+
+  @override
+  Future<MyResult<OrderEntity>> updateOrderStatus(String orderId, OrderStatus newStatus) {
+    return _dataSource.updateOrderStatus(orderId, newStatus);
+  }
 }

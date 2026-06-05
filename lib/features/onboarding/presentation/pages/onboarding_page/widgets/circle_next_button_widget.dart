@@ -14,23 +14,41 @@ class CircleNextButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    return Container(
       width: 58.r,
       height: 58.r,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        boxShadow: [
+          BoxShadow(
+            color: primaryColor.withValues(alpha: 0.38),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
           backgroundColor: primaryColor,
           foregroundColor: Colors.white,
-          elevation: 6,
-          shadowColor: primaryColor.withValues(alpha: 0.40),
+          elevation: 0,
+          shadowColor: Colors.transparent,
           shape: const CircleBorder(),
           padding: EdgeInsets.zero,
         ),
-        child: Icon(
-          isLast ? Icons.check_rounded : Icons.arrow_forward_rounded,
-          color: Colors.white,
-          size: 26.r,
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 250),
+          transitionBuilder: (child, animation) => ScaleTransition(
+            scale: animation,
+            child: child,
+          ),
+          child: Icon(
+            isLast ? Icons.check_rounded : Icons.arrow_forward_rounded,
+            key: ValueKey(isLast),
+            color: Colors.white,
+            size: 26.r,
+          ),
         ),
       ),
     );

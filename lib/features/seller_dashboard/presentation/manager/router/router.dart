@@ -6,4 +6,6 @@ var sellerDashboardRoute = <AutoRoute>[
   AdaptiveRoute(page: SellerAllOrdersRoute.page),
   AdaptiveRoute(page: SellerAllPendingOrdersRoute.page),
   AdaptiveRoute(page: SellerLowStockRoute.page),
+  AdaptiveRoute(page: OrderDetailsRoute.page),
+  AdaptiveRoute(page: NotificationsRoute.page),
 ];

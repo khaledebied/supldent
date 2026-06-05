@@ -33,78 +33,194 @@ class _RoleSelectionPageState extends State<RoleSelectionPage>
         builder: (context, state) {
           final selectedRole = state.data;
           final s = Translate.s;
+          final buttonColor = selectedRole == UserRole.buyer
+              ? colors.secondary
+              : colors.accent;
+
           return Scaffold(
             backgroundColor: colors.background,
-            body: SafeArea(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 24.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    SizedBox(height: 40.h),
-                    Text(
-                      s.roleSelectionTitle,
-                      textAlign: TextAlign.center,
-                      style: AppTextStyle.s20_w700(color: colors.textColor),
+            body: Stack(
+              children: [
+                // Gradient background
+                Positioned.fill(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          colors.primary.withValues(alpha: 0.1),
+                          colors.background,
+                        ],
+                        stops: const [0.0, 0.45],
+                      ),
                     ),
-                    SizedBox(height: 8.h),
-                    Text(
-                      s.roleSelectionSubtitle,
-                      textAlign: TextAlign.center,
-                      style: AppTextStyle.s14_w400(
-                          color: colors.subTextGreyColor),
+                  ),
+                ),
+                // Top-right decorative circle
+                Positioned(
+                  top: -80.r,
+                  right: -80.r,
+                  child: Container(
+                    width: 220.r,
+                    height: 220.r,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: colors.primary.withValues(alpha: 0.06),
                     ),
-                    SizedBox(height: 32.h),
-                    RoleCardWidget(
-                      role: UserRole.buyer,
-                      isSelected: selectedRole == UserRole.buyer,
-                      isOtherSelected: selectedRole == UserRole.seller,
-                      onTap: () => _controller.onRoleSelected(UserRole.buyer),
-                      icon: Icons.shopping_cart_rounded,
-                      title: s.roleBuyerTitle,
-                      subtitle: s.roleBuyerSubtitle,
-                      features: [
-                        s.roleBuyerFeature1,
-                        s.roleBuyerFeature2,
-                        s.roleBuyerFeature3,
-                      ],
+                  ),
+                ),
+                // Bottom-left decorative circle
+                Positioned(
+                  bottom: -60.r,
+                  left: -60.r,
+                  child: Container(
+                    width: 180.r,
+                    height: 180.r,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: colors.secondary.withValues(alpha: 0.06),
                     ),
-                    SizedBox(height: 16.h),
-                    RoleCardWidget(
-                      role: UserRole.seller,
-                      isSelected: selectedRole == UserRole.seller,
-                      isOtherSelected: selectedRole == UserRole.buyer,
-                      onTap: () => _controller.onRoleSelected(UserRole.seller),
-                      icon: Icons.storefront_rounded,
-                      title: s.roleSellerTitle,
-                      subtitle: s.roleSellerSubtitle,
-                      features: [
-                        s.roleSellerFeature1,
-                        s.roleSellerFeature2,
-                        s.roleSellerFeature3,
-                      ],
-                    ),
-                    const Spacer(),
-                    if (selectedRole != null)
-                      FadeTransition(
-                        opacity: _controller.buttonOpacity,
-                        child: SlideTransition(
-                          position: _controller.buttonSlide,
-                          child: AppTextButton.maxCustom(
-                            text: s.roleContinue,
-                            bgColor: selectedRole == UserRole.buyer
-                                ? colors.secondary
-                                : colors.accent,
-                            txtColor: colors.white,
-                            onPressed: () =>
-                                _controller.onContinue(context, selectedRole),
+                  ),
+                ),
+                SafeArea(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 20.w),
+                    child: Column(
+                      children: [
+                        // Scrollable header + cards
+                        Expanded(
+                          child: SingleChildScrollView(
+                            physics: const BouncingScrollPhysics(),
+                            child: Column(
+                              children: [
+                                SizedBox(height: 28.h),
+                                // Brand icon
+                                Container(
+                                  width: 60.r,
+                                  height: 60.r,
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      colors: [
+                                        colors.primary,
+                                        colors.primaryLight,
+                                      ],
+                                      begin: Alignment.topLeft,
+                                      end: Alignment.bottomRight,
+                                    ),
+                                    borderRadius: BorderRadius.circular(18.r),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: colors.primary
+                                            .withValues(alpha: 0.35),
+                                        blurRadius: 16,
+                                        offset: const Offset(0, 6),
+                                      ),
+                                    ],
+                                  ),
+                                  child: Icon(
+                                    Icons.medical_information_rounded,
+                                    color: Colors.white,
+                                    size: 30.r,
+                                  ),
+                                ),
+                                SizedBox(height: 16.h),
+                                Text(
+                                  s.roleSelectionTitle,
+                                  textAlign: TextAlign.center,
+                                  style: AppTextStyle.s22_w700(
+                                      color: colors.textColor),
+                                ),
+                                SizedBox(height: 6.h),
+                                Text(
+                                  s.roleSelectionSubtitle,
+                                  textAlign: TextAlign.center,
+                                  style: AppTextStyle.s14_w400(
+                                      color: colors.subTextGreyColor),
+                                ),
+                                SizedBox(height: 22.h),
+                                RoleCardWidget(
+                                  role: UserRole.buyer,
+                                  isSelected: selectedRole == UserRole.buyer,
+                                  isOtherSelected:
+                                      selectedRole == UserRole.seller,
+                                  onTap: () => _controller
+                                      .onRoleSelected(UserRole.buyer),
+                                  icon: Icons.shopping_bag_rounded,
+                                  title: s.roleBuyerTitle,
+                                  subtitle: s.roleBuyerSubtitle,
+                                  features: [
+                                    s.roleBuyerFeature1,
+                                    s.roleBuyerFeature2,
+                                    s.roleBuyerFeature3,
+                                  ],
+                                ),
+                                SizedBox(height: 12.h),
+                                RoleCardWidget(
+                                  role: UserRole.seller,
+                                  isSelected: selectedRole == UserRole.seller,
+                                  isOtherSelected:
+                                      selectedRole == UserRole.buyer,
+                                  onTap: () => _controller
+                                      .onRoleSelected(UserRole.seller),
+                                  icon: Icons.storefront_rounded,
+                                  title: s.roleSellerTitle,
+                                  subtitle: s.roleSellerSubtitle,
+                                  features: [
+                                    s.roleSellerFeature1,
+                                    s.roleSellerFeature2,
+                                    s.roleSellerFeature3,
+                                  ],
+                                ),
+                                SizedBox(height: 16.h),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                    SizedBox(height: 32.h),
-                  ],
+                        // Fixed button section — no layout shift
+                        AnimatedSize(
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeOut,
+                          child: selectedRole != null
+                              ? Padding(
+                                  padding:
+                                      EdgeInsets.only(bottom: 24.h, top: 8.h),
+                                  child: FadeTransition(
+                                    opacity: _controller.buttonOpacity,
+                                    child: SlideTransition(
+                                      position: _controller.buttonSlide,
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(30.r),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: buttonColor
+                                                  .withValues(alpha: 0.38),
+                                              blurRadius: 16,
+                                              offset: const Offset(0, 6),
+                                            ),
+                                          ],
+                                        ),
+                                        child: AppTextButton.maxCustom(
+                                          text: s.roleContinue,
+                                          bgColor: buttonColor,
+                                          txtColor: colors.white,
+                                          onPressed: () =>
+                                              _controller.onContinue(
+                                                  context, selectedRole),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                )
+                              : SizedBox(height: 24.h),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
+              ],
             ),
           );
         },

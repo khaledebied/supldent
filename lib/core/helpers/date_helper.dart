@@ -28,6 +28,10 @@ class DateHelper {
       ) {
     showModalBottomSheet(
       context: context,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
       builder: (BuildContext builder) {
         return cupertinoDatePicker(context, onConfirm, title);
       },
@@ -43,7 +47,7 @@ class DateHelper {
       height: 370,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
-        color: context.colors.primary,
+        color: context.colors.white,
         borderRadius: BorderRadius.only(
           topLeft: const Radius.circular(20).r,
           topRight: const Radius.circular(20).r,
@@ -55,11 +59,11 @@ class DateHelper {
             onTap: () {
               Navigator.pop(context);
             },
-            child: const Align(
+            child: Align(
                 alignment: Alignment.topRight,
                 child: Icon(
                   Icons.clear,
-                  color: Colors.white,
+                  color: context.colors.textColor,
                 )),
           ),
           Text(
@@ -67,7 +71,7 @@ class DateHelper {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w700,
-              color: context.colors.white,
+              color: context.colors.textColor,
             ),
           ),
           Gaps.vGap20,

@@ -47,124 +47,186 @@ class _LoginPageState extends State<LoginPage> {
           }
         },
         child: Scaffold(
-          backgroundColor: colors.white,
-          body: SafeArea(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 28.w),
-              child: SizedBox(
-                height: MediaQuery.of(context).size.height -
-                    MediaQuery.of(context).padding.top -
-                    MediaQuery.of(context).padding.bottom,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    SizedBox(height: 48.h),
-
-                    Image.asset(Res.removeBgLogo, width: 140.w),
-
-                    SizedBox(height: 28.h),
-
-                    Text(
-                      t.loginWelcomeTitle,
-                      style: AppTextStyle.s24_w700(color: colors.textColor),
-                      textAlign: TextAlign.center,
+          backgroundColor: colors.background,
+          body: Stack(
+            children: [
+              // Subtle gradient backdrop — same as role selection
+              Positioned.fill(
+                child: Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        colors.primary.withValues(alpha: 0.1),
+                        colors.background,
+                      ],
+                      stops: const [0.0, 0.45],
                     ),
-
-                    SizedBox(height: 8.h),
-
-                    Text(
-                      t.loginWelcomeSubtitle,
-                      style: AppTextStyle.s14_w400(
-                          color: colors.subTextGreyColor),
-                      textAlign: TextAlign.center,
-                    ),
-
-                    SizedBox(height: 48.h),
-
-                    BlocBuilder<LoginCubit, BaseState<void>>(
-                      builder: (context, state) {
-                        final isLoading = state.isLoading;
-                        return Column(
-                          children: [
-                            SocialLoginButtonWidget(
-                              label: t.loginWithGoogle,
-                              isLoading: isLoading,
-                              onPressed: isLoading
-                                  ? null
-                                  : () => _controller.cubit.signInWithGoogle(),
-                              icon: const GoogleIconWidget(),
-                              backgroundColor: colors.white,
-                              textColor: colors.textColor,
-                              borderColor: colors.disableGray,
-                            ),
-                            SizedBox(height: 16.h),
-                            SocialLoginButtonWidget(
-                              label: t.loginWithApple,
-                              isLoading: isLoading,
-                              onPressed: isLoading
-                                  ? null
-                                  : () => _controller.cubit.signInWithApple(),
-                              icon: SvgPicture.asset(
-                                Res.apple,
-                                width: 22.r,
-                                height: 22.r,
-                                colorFilter: const ColorFilter.mode(
-                                    Colors.white, BlendMode.srcIn),
-                              ),
-                              backgroundColor: const Color(0xFF1C1C1E),
-                              textColor: Colors.white,
-                              borderColor: Colors.transparent,
-                            ),
-                          ],
-                        );
-                      },
-                    ),
-
-                    SizedBox(height: 32.h),
-
-                    OrDividerWidget(label: t.loginOr, colors: colors),
-
-                    SizedBox(height: 24.h),
-
-                    SizedBox(
-                      width: double.infinity,
-                      height: 45.h,
-                      child: TextButton(
-                        onPressed: () =>
-                            _controller.continueAsGuest(context),
-                        style: TextButton.styleFrom(
-                          foregroundColor: colors.primary,
-                          backgroundColor:
-                              colors.primary.withValues(alpha: 0.06),
-                          padding: EdgeInsets.zero,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(30.r),
-                          ),
-                        ),
-                        child: Text(
-                          t.loginContinueAsGuest,
-                          style: AppTextStyle.s16_w500(color: colors.primary),
-                        ),
-                      ),
-                    ),
-
-                    const Spacer(),
-
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 8.w),
-                      child: Text(
-                        t.loginTerms,
-                        textAlign: TextAlign.center,
-                        style: AppTextStyle.s12_w400(
-                            color: colors.subTextGreyColor),
-                      ),
-                    ),
-
-                    SizedBox(height: 24.h),
-                  ],
+                  ),
                 ),
               ),
-            ),
+              // Top-right decorative circle
+              Positioned(
+                top: -80.r,
+                right: -80.r,
+                child: Container(
+                  width: 220.r,
+                  height: 220.r,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: colors.primary.withValues(alpha: 0.06),
+                  ),
+                ),
+              ),
+              // Bottom-left decorative circle
+              Positioned(
+                bottom: -60.r,
+                left: -60.r,
+                child: Container(
+                  width: 180.r,
+                  height: 180.r,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: colors.secondary.withValues(alpha: 0.06),
+                  ),
+                ),
+              ),
+              // Content
+              SafeArea(
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.symmetric(horizontal: 28.w),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: MediaQuery.of(context).size.height -
+                          MediaQuery.of(context).padding.top -
+                          MediaQuery.of(context).padding.bottom,
+                    ),
+                    child: IntrinsicHeight(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          SizedBox(height: 48.h),
+
+                          // Logo in a white rounded card
+                          Container(
+                            width: 76.r,
+                            height: 76.r,
+                            decoration: BoxDecoration(
+                              color: colors.white,
+                              borderRadius: BorderRadius.circular(20.r),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: colors.primary.withValues(alpha: 0.15),
+                                  blurRadius: 18,
+                                  offset: const Offset(0, 6),
+                                ),
+                              ],
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(20.r),
+                              child: Padding(
+                                padding: EdgeInsets.all(12.r),
+                                child: Image.asset(Res.removeBgLogo),
+                              ),
+                            ),
+                          ),
+
+                          SizedBox(height: 20.h),
+
+                          Text(
+                            t.loginWelcomeTitle,
+                            style:
+                                AppTextStyle.s22_w700(color: colors.textColor),
+                            textAlign: TextAlign.center,
+                          ),
+
+                          SizedBox(height: 8.h),
+
+                          Text(
+                            t.loginWelcomeSubtitle,
+                            style: AppTextStyle.s14_w400(
+                                color: colors.subTextGreyColor),
+                            textAlign: TextAlign.center,
+                          ),
+
+                          SizedBox(height: 40.h),
+
+                          BlocBuilder<LoginCubit, BaseState<void>>(
+                            builder: (context, state) {
+                              final isLoading = state.isLoading;
+                              return Column(
+                                children: [
+                                  SocialLoginButtonWidget(
+                                    label: t.loginWithGoogle,
+                                    isLoading: isLoading,
+                                    onPressed: isLoading
+                                        ? null
+                                        : () =>
+                                            _controller.cubit.signInWithGoogle(),
+                                    icon: const GoogleIconWidget(),
+                                    backgroundColor: colors.white,
+                                    textColor: colors.textColor,
+                                    borderColor: colors.disableGray,
+                                  ),
+                                  SizedBox(height: 14.h),
+                                  SocialLoginButtonWidget(
+                                    label: t.loginWithApple,
+                                    isLoading: isLoading,
+                                    onPressed: isLoading
+                                        ? null
+                                        : () =>
+                                            _controller.cubit.signInWithApple(),
+                                    icon: SvgPicture.asset(
+                                      Res.apple,
+                                      width: 22.r,
+                                      height: 22.r,
+                                      colorFilter: const ColorFilter.mode(
+                                          Colors.white, BlendMode.srcIn),
+                                    ),
+                                    backgroundColor: const Color(0xFF1C1C1E),
+                                    textColor: Colors.white,
+                                    borderColor: Colors.transparent,
+                                  ),
+                                ],
+                              );
+                            },
+                          ),
+
+                          SizedBox(height: 28.h),
+
+                          OrDividerWidget(label: t.loginOr, colors: colors),
+
+                          SizedBox(height: 20.h),
+
+                          AppTextButton.maxCustom(
+                            text: t.loginContinueAsGuest,
+                            bgColor: colors.primary.withValues(alpha: 0.07),
+                            txtColor: colors.primary,
+                            onPressed: () =>
+                                _controller.continueAsGuest(context),
+                          ),
+
+                          const Spacer(),
+
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 8.w),
+                            child: Text(
+                              t.loginTerms,
+                              textAlign: TextAlign.center,
+                              style: AppTextStyle.s12_w400(
+                                  color: colors.subTextGreyColor),
+                            ),
+                          ),
+
+                          SizedBox(height: 24.h),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),

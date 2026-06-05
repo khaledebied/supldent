@@ -75,39 +75,41 @@ class RecentOrdersSectionWidget extends StatelessWidget {
               final statusColor = _statusColor(order.status, colors);
               return Column(
                 children: [
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                        horizontal: 16.w, vertical: 12.h),
-                    child: Row(
-                      children: [
-                        Icon(Icons.chevron_left_rounded,
-                            color: colors.subTextGreyColor, size: 20.r),
-                        const Spacer(),
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 8.w, vertical: 3.h),
-                          decoration: BoxDecoration(
-                            color: statusColor.withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(6.r),
+                  GestureDetector(
+                    onTap: () => context.router
+                        .push(OrderDetailsRoute(orderId: order.id)),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 16.w, vertical: 12.h),
+                      child: Row(
+                        children: [
+                          Icon(Icons.chevron_left_rounded,
+                              color: colors.subTextGreyColor, size: 20.r),
+                          const Spacer(),
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 8.w, vertical: 3.h),
+                            decoration: BoxDecoration(
+                              color: statusColor.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(6.r),
+                            ),
+                            child: Text(
+                              _statusLabel(order.status),
+                              style: AppTextStyle.s10_w500(color: statusColor),
+                            ),
                           ),
-                          child: Text(
-                            _statusLabel(order.status),
-                            style: AppTextStyle.s10_w500(color: statusColor),
+                          SizedBox(width: 8.w),
+                          Text(
+                            '${order.totalAmount.toStringAsFixed(0)} ج.م',
+                            style: AppTextStyle.s13_w500(color: colors.textColor),
                           ),
-                        ),
-                        SizedBox(width: 8.w),
-                        Text(
-                          '${order.totalAmount.toStringAsFixed(0)} ج.م',
-                          style:
-                              AppTextStyle.s13_w500(color: colors.textColor),
-                        ),
-                        SizedBox(width: 8.w),
-                        Text(
-                          order.orderNumber,
-                          style:
-                              AppTextStyle.s14_w700(color: colors.textColor),
-                        ),
-                      ],
+                          SizedBox(width: 8.w),
+                          Text(
+                            order.orderNumber,
+                            style: AppTextStyle.s14_w700(color: colors.textColor),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                   if (idx < recent.length - 1)

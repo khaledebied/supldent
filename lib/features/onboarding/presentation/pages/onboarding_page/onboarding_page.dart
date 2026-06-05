@@ -41,72 +41,158 @@ class _OnboardingPageState extends State<OnboardingPage> {
         },
         builder: (context, state) {
           final currentPage = state.data.currentPage;
+          final isLast =
+              currentPage == OnboardingPageController.slideCount - 1;
+
           return PopScope(
             canPop: false,
             onPopInvokedWithResult: (_, __) async =>
                 _controller.navigateBack(currentPage),
             child: Scaffold(
-              backgroundColor: colors.white,
-              body: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
+              backgroundColor: colors.background,
+              body: Stack(
                 children: [
-                  SizedBox(height: 48.h),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: TextButton(
-                      onPressed: _controller.skip,
-                      style: TextButton.styleFrom(
-                        foregroundColor: colors.primary,
-                        backgroundColor: Colors.transparent,
+                  // Subtle gradient backdrop
+                  Positioned.fill(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            colors.primary.withValues(alpha: 0.07),
+                            colors.background,
+                          ],
+                          stops: const [0.0, 0.5],
+                        ),
                       ),
-                      child: Text(
-                        Translate.s.skip,
-                        style: AppTextStyle.s14_w500(color: colors.primary),
+                    ),
+                  ),
+                  // Top-right decorative circle
+                  Positioned(
+                    top: -70.r,
+                    right: -70.r,
+                    child: Container(
+                      width: 200.r,
+                      height: 200.r,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: colors.primary.withValues(alpha: 0.05),
                       ),
                     ),
                   ),
-                  Gaps.vGap15,
-                  Expanded(
-                    child: PageView.builder(
-                      controller: _controller.pageController,
-                      onPageChanged: _controller.onPageChanged,
-                      itemCount: OnboardingPageController.slideCount,
-                      itemBuilder: (_, index) =>
-                          OnboardingSlideWidget(slideIndex: index),
+                  // Bottom-left decorative circle
+                  Positioned(
+                    bottom: -50.r,
+                    left: -50.r,
+                    child: Container(
+                      width: 160.r,
+                      height: 160.r,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: colors.secondary.withValues(alpha: 0.05),
+                      ),
                     ),
                   ),
-                  SizedBox(height: 32.h),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 28.w),
-                    child: SlideTextWidget(
-                      currentPage: currentPage,
-                      colors: colors,
-                    ),
-                  ),
-                  Gaps.vGap32,
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 28.w),
-                    child: Row(
+                  // Main content
+                  SafeArea(
+                    child: Column(
                       children: [
-                        Expanded(
-                          child: DotIndicatorWidget(
-                            count: OnboardingPageController.slideCount,
-                            currentIndex: currentPage,
-                            accentColor: colors.primary,
-                            onTap: _controller.onPageChanged,
+                        // Header row
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 20.w, vertical: 8.h),
+                          child: Row(
+                            children: [
+                              // Slide counter pill
+                              Container(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 12.w, vertical: 6.h),
+                                decoration: BoxDecoration(
+                                  color: colors.primary.withValues(alpha: 0.1),
+                                  borderRadius: BorderRadius.circular(20.r),
+                                ),
+                                child: Text(
+                                  '${currentPage + 1} / ${OnboardingPageController.slideCount}',
+                                  style: AppTextStyle.s12_w600(
+                                      color: colors.primary),
+                                ),
+                              ),
+                              const Spacer(),
+                              // Skip button
+                              AppTextButton.minCustom(
+                                text: Translate.s.skip,
+                                bgColor: Colors.transparent,
+                                txtColor: colors.primary,
+                                onPressed: _controller.skip,
+                                maxHeight: 36,
+                              ),
+                            ],
                           ),
                         ),
-                        CircleNextButtonWidget(
-                          isLast: currentPage ==
-                              OnboardingPageController.slideCount - 1,
-                          primaryColor: colors.primary,
-                          onPressed: () =>
-                              _controller.navigateNext(currentPage),
+                        // Illustration area
+                        Expanded(
+                          child: PageView.builder(
+                            controller: _controller.pageController,
+                            onPageChanged: _controller.onPageChanged,
+                            itemCount: OnboardingPageController.slideCount,
+                            itemBuilder: (_, index) =>
+                                OnboardingSlideWidget(slideIndex: index),
+                          ),
                         ),
+                        SizedBox(height: 16.h),
+                        // Animated slide text
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 28.w),
+                          child: AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 350),
+                            switchInCurve: Curves.easeOut,
+                            switchOutCurve: Curves.easeIn,
+                            transitionBuilder: (child, animation) =>
+                                FadeTransition(
+                              opacity: animation,
+                              child: SlideTransition(
+                                position: Tween<Offset>(
+                                  begin: const Offset(0, 0.15),
+                                  end: Offset.zero,
+                                ).animate(animation),
+                                child: child,
+                              ),
+                            ),
+                            child: SlideTextWidget(
+                              key: ValueKey(currentPage),
+                              currentPage: currentPage,
+                              colors: colors,
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 32.h),
+                        // Bottom nav: dots + button
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 28.w),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: DotIndicatorWidget(
+                                  count: OnboardingPageController.slideCount,
+                                  currentIndex: currentPage,
+                                  accentColor: colors.primary,
+                                  onTap: _controller.onPageChanged,
+                                ),
+                              ),
+                              CircleNextButtonWidget(
+                                isLast: isLast,
+                                primaryColor: colors.primary,
+                                onPressed: () =>
+                                    _controller.navigateNext(currentPage),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(height: 36.h),
                       ],
                     ),
                   ),
-                  SizedBox(height: 40.h),
                 ],
               ),
             ),

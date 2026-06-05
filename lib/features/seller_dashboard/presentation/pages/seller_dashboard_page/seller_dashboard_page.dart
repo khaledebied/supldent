@@ -57,24 +57,24 @@ class _SellerDashboardPageState extends State<SellerDashboardPage> {
                                     bloc: _controller.bloc,
                                     periodCubit: _controller.periodCubit,
                                   ),
-                                  const StubTabWidget(label: 'منتجاتي'),
-                                  const StubTabWidget(label: 'الطلبات'),
-                                  const StubTabWidget(label: 'حسابي'),
+                                  const SellerProductsPage(showBack: false),
+                                  SellerAllOrdersPage(
+                                    isEmbedded: true,
+                                    newOrdersCountCubit:
+                                        _controller.newOrdersCountCubit,
+                                  ),
+                                  const SellerProfilePage(),
                                 ],
                               ),
                             ),
-                            BlocBuilder<SellerDashboardBloc,
-                                BaseState<SellerDashboardEntity>>(
-                              bloc: _controller.bloc,
-                              builder: (ctx, state) {
-                                final pendingCount = state.maybeWhen(
-                                  success: (_, e) => e?.pendingOrdersCount ?? 0,
-                                  orElse: () => 0,
-                                );
+                            BlocBuilder<GenericBloc<int>, GenericState<int>>(
+                              bloc: _controller.newOrdersCountCubit,
+                              builder: (ctx, countState) {
                                 return SellerBottomNavWidget(
                                   currentIndex: currentTab,
-                                  pendingCount: pendingCount,
-                                  onTap: _controller.tabCubit.onUpdateData,
+                                  pendingCount: countState.data,
+                                  onTap: (index) =>
+                                      _controller.onTabTap(context, index),
                                 );
                               },
                             ),

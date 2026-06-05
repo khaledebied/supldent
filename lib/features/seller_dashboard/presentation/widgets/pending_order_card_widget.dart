@@ -1,5 +1,7 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
 import 'package:flutter_tdd/core/theme/colors/app_colors.dart';
 import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
 import 'package:flutter_tdd/features/seller_dashboard/domain/entity/order_entity.dart';
@@ -27,7 +29,9 @@ class PendingOrderCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
 
-    return Container(
+    return GestureDetector(
+      onTap: () => context.router.push(OrderDetailsRoute(orderId: order.id)),
+      child: Container(
       margin: EdgeInsets.only(bottom: 12.h),
       decoration: BoxDecoration(
         color: colors.white,
@@ -142,6 +146,7 @@ class PendingOrderCardWidget extends StatelessWidget {
           ],
         ),
       ),
+    ),
     );
   }
 }
