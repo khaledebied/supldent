@@ -66,6 +66,16 @@ import 'package:flutter_tdd/features/seller_inventory/presentation/pages/seller_
     as _i30;
 import 'package:flutter_tdd/features/seller_payouts/presentation/pages/seller_payouts_page/seller_payouts_page_imports.dart'
     as _i31;
+import 'package:flutter_tdd/features/buyer_home/presentation/pages/buyer_home_page/buyer_home_page_imports.dart'
+    as _i32;
+import 'package:flutter_tdd/features/catalog/presentation/pages/catalog_page/catalog_page_widgets_imports.dart'
+    as _i33;
+import 'package:flutter_tdd/features/catalog/presentation/pages/search_page/search_page_imports.dart'
+    as _i34;
+import 'package:flutter_tdd/features/buyer_home/presentation/pages/categories_page/categories_page_imports.dart'
+    as _i35;
+import 'package:flutter_tdd/features/buyer_home/domain/entity/category_entity.dart'
+    as _i36;
 
 abstract class $AppRouter extends _i25.RootStackRouter {
   $AppRouter({super.navigatorKey});
@@ -254,6 +264,40 @@ abstract class $AppRouter extends _i25.RootStackRouter {
       return _i25.AutoRoutePage<dynamic>(
         routeData: routeData,
         child: const _i31.SellerPayoutsPage(),
+      );
+    },
+    BuyerHomeRoute.name: (routeData) {
+      return _i25.AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: const _i32.BuyerHomePage(),
+      );
+    },
+    CatalogRoute.name: (routeData) {
+      final args = routeData.argsAs<CatalogRouteArgs>(
+          orElse: () => const CatalogRouteArgs());
+      return _i25.AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: _i33.CatalogPage(
+          key: args.key,
+          categoryId: args.categoryId,
+          categoryTitle: args.categoryTitle,
+        ),
+      );
+    },
+    SearchRoute.name: (routeData) {
+      return _i25.AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: const _i34.SearchPage(),
+      );
+    },
+    CategoriesRoute.name: (routeData) {
+      final args = routeData.argsAs<CategoriesRouteArgs>();
+      return _i25.AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: _i35.CategoriesPage(
+          key: args.key,
+          categories: args.categories,
+        ),
       );
     },
   };
@@ -772,4 +816,107 @@ class SellerPayoutsRoute extends _i25.PageRouteInfo<void> {
   static const String name = 'SellerPayoutsRoute';
 
   static const _i25.PageInfo<void> page = _i25.PageInfo<void>(name);
+}
+
+/// generated route for
+/// [_i32.BuyerHomePage]
+class BuyerHomeRoute extends _i25.PageRouteInfo<void> {
+  const BuyerHomeRoute({List<_i25.PageRouteInfo>? children})
+      : super(
+          BuyerHomeRoute.name,
+          initialChildren: children,
+        );
+
+  static const String name = 'BuyerHomeRoute';
+
+  static const _i25.PageInfo<void> page = _i25.PageInfo<void>(name);
+}
+
+/// generated route for
+/// [_i33.CatalogPage]
+class CatalogRoute extends _i25.PageRouteInfo<CatalogRouteArgs> {
+  CatalogRoute({
+    _i26.Key? key,
+    String? categoryId,
+    String? categoryTitle,
+    List<_i25.PageRouteInfo>? children,
+  }) : super(
+          CatalogRoute.name,
+          args: CatalogRouteArgs(
+            key: key,
+            categoryId: categoryId,
+            categoryTitle: categoryTitle,
+          ),
+          initialChildren: children,
+        );
+
+  static const String name = 'CatalogRoute';
+
+  static const _i25.PageInfo<CatalogRouteArgs> page =
+      _i25.PageInfo<CatalogRouteArgs>(name);
+}
+
+class CatalogRouteArgs {
+  const CatalogRouteArgs({this.key, this.categoryId, this.categoryTitle});
+
+  final _i26.Key? key;
+  final String? categoryId;
+  final String? categoryTitle;
+
+  @override
+  String toString() {
+    return 'CatalogRouteArgs{key: $key, categoryId: $categoryId, categoryTitle: $categoryTitle}';
+  }
+}
+
+/// generated route for
+/// [_i34.SearchPage]
+class SearchRoute extends _i25.PageRouteInfo<void> {
+  const SearchRoute({List<_i25.PageRouteInfo>? children})
+      : super(
+          SearchRoute.name,
+          initialChildren: children,
+        );
+
+  static const String name = 'SearchRoute';
+
+  static const _i25.PageInfo<void> page = _i25.PageInfo<void>(name);
+}
+
+/// generated route for
+/// [_i35.CategoriesPage]
+class CategoriesRoute extends _i25.PageRouteInfo<CategoriesRouteArgs> {
+  CategoriesRoute({
+    _i26.Key? key,
+    required List<_i36.CategoryEntity> categories,
+    List<_i25.PageRouteInfo>? children,
+  }) : super(
+          CategoriesRoute.name,
+          args: CategoriesRouteArgs(
+            key: key,
+            categories: categories,
+          ),
+          initialChildren: children,
+        );
+
+  static const String name = 'CategoriesRoute';
+
+  static const _i25.PageInfo<CategoriesRouteArgs> page =
+      _i25.PageInfo<CategoriesRouteArgs>(name);
+}
+
+class CategoriesRouteArgs {
+  const CategoriesRouteArgs({
+    this.key,
+    required this.categories,
+  });
+
+  final _i26.Key? key;
+
+  final List<_i36.CategoryEntity> categories;
+
+  @override
+  String toString() {
+    return 'CategoriesRouteArgs{key: $key, categories: $categories}';
+  }
 }

@@ -12,7 +12,7 @@ class LoginPageController {
   }
 
   void continueAsGuest(BuildContext context) {
-    context.router.replaceAll([const HomeRoute()]);
+    context.router.replaceAll([const BuyerHomeRoute()]);
   }
 
   void dispose() {

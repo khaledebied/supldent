@@ -16,5 +16,7 @@ class AppRouter extends $AppRouter {
     ...sellerProfileRoute,
     ...sellerInventoryRoute,
     ...sellerPayoutsRoute,
+    ...buyerHomeRoute,
+    ...catalogRoute,
   ];
 }

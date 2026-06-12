@@ -1,0 +1,29 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_tdd/core/bloc/generic_cubit/generic_cubit.dart';
+import 'package:flutter_tdd/core/helpers/di.dart';
+import 'package:flutter_tdd/core/theme/colors/app_colors.dart';
+import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
+import 'package:flutter_tdd/features/buyer_home/domain/use_cases/add_to_cart_use_case.dart';
+import 'package:flutter_tdd/features/buyer_home/presentation/manager/add_to_cart_cubit/add_to_cart_cubit.dart';
+import 'package:flutter_tdd/core/widgets/product_card_widget.dart';
+import 'package:flutter_tdd/features/catalog/domain/entity/products_page_entity.dart';
+import 'package:flutter_tdd/features/catalog/domain/entity/search_result_entity.dart';
+import 'package:flutter_tdd/features/catalog/domain/use_cases/get_suggestions_use_case.dart';
+import 'package:flutter_tdd/features/catalog/domain/use_cases/search_products_use_case.dart';
+import 'package:flutter_tdd/features/catalog/presentation/manager/search_bloc/search_bloc.dart';
+import 'package:flutter_tdd/features/catalog/presentation/manager/search_bloc/search_state.dart';
+import 'package:flutter_tdd/features/catalog/presentation/manager/search_history_cubit/search_history_cubit.dart';
+import 'package:flutter_tdd/features/catalog/presentation/widgets/catalog_shimmer_widget.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+part 'search_page.dart';
+part 'search_page_controller.dart';
+part 'widgets/search_bar_widget.dart';
+part 'widgets/search_history_widget.dart';
+part 'widgets/search_suggestions_widget.dart';
+part 'widgets/search_results_widget.dart';

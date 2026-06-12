@@ -112,6 +112,34 @@ import 'package:flutter_tdd/features/seller_inventory/domain/use_cases/bulk_upda
     as _i_inv_bulk;
 import 'package:flutter_tdd/features/seller_inventory/presentation/manager/inventory_bloc/inventory_bloc.dart'
     as _i_inv_bloc;
+import 'package:flutter_tdd/features/buyer_home/data/data_source/home_remote_data_source.dart'
+    as _i_home_ds;
+import 'package:flutter_tdd/features/buyer_home/data/data_source/home_remote_data_source_impl.dart'
+    as _i_home_ds_impl;
+import 'package:flutter_tdd/features/buyer_home/data/repositories/home_repository_impl.dart'
+    as _i_home_repo_impl;
+import 'package:flutter_tdd/features/buyer_home/domain/repositories/home_repository.dart'
+    as _i_home_repo;
+import 'package:flutter_tdd/features/buyer_home/domain/use_cases/get_home_use_case.dart'
+    as _i_home_get;
+import 'package:flutter_tdd/features/buyer_home/domain/use_cases/add_to_cart_use_case.dart'
+    as _i_home_cart;
+import 'package:flutter_tdd/features/buyer_home/domain/use_cases/toggle_favorite_use_case.dart'
+    as _i_home_fav;
+import 'package:flutter_tdd/features/catalog/data/data_source/catalog_remote_data_source.dart'
+    as _i_cat_ds;
+import 'package:flutter_tdd/features/catalog/data/data_source/catalog_remote_data_source_impl.dart'
+    as _i_cat_ds_impl;
+import 'package:flutter_tdd/features/catalog/data/repositories/catalog_repository_impl.dart'
+    as _i_cat_repo_impl;
+import 'package:flutter_tdd/features/catalog/domain/repositories/catalog_repository.dart'
+    as _i_cat_repo;
+import 'package:flutter_tdd/features/catalog/domain/use_cases/get_products_use_case.dart'
+    as _i_cat_get;
+import 'package:flutter_tdd/features/catalog/domain/use_cases/get_suggestions_use_case.dart'
+    as _i_cat_suggest;
+import 'package:flutter_tdd/features/catalog/domain/use_cases/search_products_use_case.dart'
+    as _i_cat_search;
 import 'package:flutter_tdd/features/seller_payouts/data/data_source/seller_payouts_remote_data_source.dart'
     as _i_pay_ds;
 import 'package:flutter_tdd/features/seller_payouts/data/data_source/seller_payouts_remote_data_source_impl.dart'
@@ -295,6 +323,54 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i_txn_bloc.TransactionListBloc>(
       () => _i_txn_bloc.TransactionListBloc(
         gh<_i_pay_txn.GetTransactionsUseCase>(),
+      ),
+    );
+    // ── Buyer Home ───────────────────────────────────────────────────────────
+    gh.factory<_i_home_ds.HomeRemoteDataSource>(
+      () => _i_home_ds_impl.HomeRemoteDataSourceImpl(),
+    );
+    gh.factory<_i_home_repo.HomeRepository>(
+      () => _i_home_repo_impl.HomeRepositoryImpl(
+        gh<_i_home_ds.HomeRemoteDataSource>(),
+      ),
+    );
+    gh.factory<_i_home_get.GetHomeUseCase>(
+      () => _i_home_get.GetHomeUseCase(
+        gh<_i_home_repo.HomeRepository>(),
+      ),
+    );
+    gh.factory<_i_home_cart.AddToCartUseCase>(
+      () => _i_home_cart.AddToCartUseCase(
+        gh<_i_home_repo.HomeRepository>(),
+      ),
+    );
+    gh.factory<_i_home_fav.ToggleFavoriteUseCase>(
+      () => _i_home_fav.ToggleFavoriteUseCase(
+        gh<_i_home_repo.HomeRepository>(),
+      ),
+    );
+    // ── Catalog ──────────────────────────────────────────────────────────────
+    gh.factory<_i_cat_ds.CatalogRemoteDataSource>(
+      () => _i_cat_ds_impl.CatalogRemoteDataSourceImpl(),
+    );
+    gh.factory<_i_cat_repo.CatalogRepository>(
+      () => _i_cat_repo_impl.CatalogRepositoryImpl(
+        gh<_i_cat_ds.CatalogRemoteDataSource>(),
+      ),
+    );
+    gh.factory<_i_cat_get.GetProductsUseCase>(
+      () => _i_cat_get.GetProductsUseCase(
+        gh<_i_cat_repo.CatalogRepository>(),
+      ),
+    );
+    gh.factory<_i_cat_search.SearchProductsUseCase>(
+      () => _i_cat_search.SearchProductsUseCase(
+        gh<_i_cat_repo.CatalogRepository>(),
+      ),
+    );
+    gh.factory<_i_cat_suggest.GetSuggestionsUseCase>(
+      () => _i_cat_suggest.GetSuggestionsUseCase(
+        gh<_i_cat_repo.CatalogRepository>(),
       ),
     );
     return this;

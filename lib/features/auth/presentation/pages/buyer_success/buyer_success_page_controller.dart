@@ -4,6 +4,6 @@ class BuyerSuccessPageController {
   const BuyerSuccessPageController();
 
   void onContinue(BuildContext context) {
-    context.router.replaceAll([const HomeRoute()]);
+    context.router.replaceAll([const BuyerHomeRoute()]);
   }
 }

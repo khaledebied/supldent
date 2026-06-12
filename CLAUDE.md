@@ -74,9 +74,72 @@ Use `BaseBloc<T>` (`lib/core/bloc/base_bloc/`) for full loading/success/failure 
 Global providers are wired in `lib/core/helpers/general_providers.dart` and injected at app root in `lib/my_app.dart`.
 
 ### Cubit logic [IMPORTANT]
-- use GENERIC CUBIT for simple UI state that doesn't require the full loading/success/failure lifecycle. This helps keep the state management consistent across the codebase and makes it easier for other developers to understand which state management approach is being used in each feature.
-- Dont add logic in the bloc/cubit file, instead create a controller file for each page in the page directory and add the logic there, this separation of concerns helps keep the code organized and maintainable.
-- all logic and parameters related to the page should be in the controller file, while the page.dart file should only contain the UI code for the page. This separation of concerns helps keep the code organized and maintainable.
+
+**Rule: ALL blocs and cubits are pure state holders — zero business logic inside them.**
+
+Use `GenericCubit<T>` (aliased as `GenericBloc<T>`) for all state. Create a named subclass per feature so types are distinct for `BlocProvider` / `context.read<>()`:
+
+```dart
+// Pure state holder — NO methods beyond what GenericBloc provides
+class CatalogBloc extends GenericBloc<CatalogState> {
+  CatalogBloc() : super(CatalogState.loading);
+}
+```
+
+For features that need loading + data + error in one builder, create a dedicated state class:
+
+```dart
+class CatalogState {
+  final bool isLoading;
+  final bool hasError;
+  final ProductsPageEntity data;
+  const CatalogState({...});
+  static const CatalogState loading = CatalogState(isLoading: true);
+  CatalogState copyWith({...}) => ...;
+}
+```
+
+The controller is the ONLY place that calls use cases and updates state:
+
+```dart
+class CatalogPageController {
+  late final CatalogBloc catalogBloc;
+  // ... other cubits created directly (no getIt for pure state holders)
+  // ... only AddToCartCubit (shared, with dependencies) comes from getIt
+
+  void init() {
+    catalogBloc = CatalogBloc();           // created directly
+    cartCubit   = getIt<AddToCartCubit>(); // from DI — has use case dependencies
+    _loadProducts();
+  }
+
+  Future<void> _loadProducts() async {
+    catalogBloc.onUpdateData(CatalogState.loading);
+    final result = await getIt<GetProductsUseCase>()(params);
+    result.when(
+      isSuccess: (data) => catalogBloc.onUpdateData(CatalogState(data: data!)),
+      isError:   (_)    => catalogBloc.onUpdateData(CatalogState.error),
+    );
+  }
+}
+```
+
+**DI registration:** Only register classes that have injected dependencies (use cases, repositories, data sources). Pure state-holder blocs/cubits are created directly by the controller — do NOT register them in `di.config.dart`.
+
+**Routing pattern:** Every feature router uses `var featureRoute = <AutoRoute>[...]` (a mutable list) and is spread into `AppRouter.routes` with `...featureRoute`. Never use `final` or `const` for route lists.
+
+```dart
+// feature/presentation/manager/router/router.dart
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
+
+var catalogRoute = <AutoRoute>[
+  AdaptiveRoute(page: CatalogRoute.page),
+  AdaptiveRoute(page: SearchRoute.page),
+];
+```
+
+**Page pattern:** `MultiBlocProvider` wraps the `Scaffold`, providing all cubits via `BlocProvider.value`. The page owns no logic — all callbacks delegate to `_controller`.
 
 ### HTTP & error handling
 
@@ -90,7 +153,26 @@ Annotate with `@injectable`, `@singleton`, or `@lazySingleton`. After any annota
 
 ### Routing
 
-Annotate page classes with `@RoutePage()`. Declare routes in the nearest `router.dart` for that feature (`presentation/manager/router/router.dart`), then reference it in `lib/core/routes/router.dart`. Run `build_runner` to regenerate `*.gr.dart`. Never push routes with raw `Navigator.push` — always use the generated typed routes.
+Annotate page classes with `@RoutePage()`. Declare routes in the nearest `router.dart` for that feature (`presentation/manager/router/router.dart`), then **spread** into `lib/core/routes/router.dart`. Never use raw `Navigator.push` — always use typed routes.
+
+**Every feature router MUST follow this exact pattern:**
+```dart
+// Import only auto_route + gr.dart (never import page files directly)
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
+
+var featureNameRoute = <AutoRoute>[   // var, not final/const; list, not single object
+  AdaptiveRoute(page: SomeRoute.page),
+  AdaptiveRoute(page: AnotherRoute.page),
+];
+```
+
+Then in `lib/core/routes/router.dart`:
+```dart
+...featureNameRoute,   // always spread, never add as single item
+```
+
+Run `build_runner` to regenerate `*.gr.dart` after any `@RoutePage` change. For manual registration, add to `router_imports.gr.dart`: import alias `_iN`, pagesMap entry, and route class at end of file.
 
 ## review notes [IMPORTANT]
 - Be sure you are use a reusable widget instead of creating a new one, check the core widgets in `lib/core/widgets/` before creating a new widget, this promotes consistency and reduces code duplication across the codebase.
@@ -140,7 +222,8 @@ Reusable widgets live in `lib/core/widgets/`. Prefer them over custom implementa
 - `AppTextButton` / `LoadingButton` — buttons (see Button conventions below)
 - `AsyncButton` — button with built-in async loading state (see Button conventions below)
 - `AppOrderCard` — order list card with status colour stripe, buyer info, amount
-- `AppProductCard` — product list card with swipe-delete/pause, 3-dot menu, confirm dialog
+- `AppProductCard` — seller product list card with swipe-delete/pause, 3-dot menu, confirm dialog
+- `ProductCardWidget` — buyer-facing product card with image, rating, price, animated cart button (`lib/core/widgets/product_card_widget.dart`); uses `CartButtonState` from `lib/core/enums/cart_button_state.dart`
 - `AppFilterChip` — single animated filter chip (active colour + shadow)
 - `AppFilterChipList<T>` — generic horizontal scrollable row of filter chips
 - `StockBadgeWidget` — coloured stock availability label (متاح / محدود / نفذ)
@@ -515,3 +598,92 @@ All enums live in `lib/core/enums/` — one file per enum, imported wherever nee
 
 keep this file updated with any architectural changes or new patterns introduced in the codebase.
 It serves as the single source of truth for how to work with this project effectively.
+
+## Buyer Home Feature [BUYER CYCLE]
+
+`lib/features/buyer_home/` is the first buyer-facing screen. It implements the full 3-layer clean architecture:
+
+```
+buyer_home/
+  data/
+    data_source/  home_remote_data_source + impl (mock data, replace with real API)
+    repositories/ home_repository_impl
+  domain/
+    entity/       HomeEntity, BannerEntity, CategoryEntity, ProductEntity
+    repositories/ HomeRepository (abstract)
+    use_cases/    GetHomeUseCase, AddToCartUseCase, ToggleFavoriteUseCase
+  presentation/
+    manager/
+      home_bloc/        HomeBloc (BaseBloc<HomeEntity>) — loads all home data
+      banner_cubit/     BannerCubit (GenericBloc<BannerState>) — auto-scroll timer (4s), pauses on swipe, resumes after 3s
+      add_to_cart_cubit/ AddToCartCubit (GenericBloc<Map<String,CartButtonState>>) — per-product idle/loading/added
+      router/           buyerHomeRoute → BuyerHomeRoute
+    pages/buyer_home_page/  BuyerHomePage, controller, imports barrel
+    widgets/
+      home_header_widget.dart       — teal gradient header with greeting + bell
+      search_bar_widget.dart        — floating white card (read-only, navigates on tap)
+      featured_banner_widget.dart   — PageView banners with auto-scroll, pagination dots
+      category_chip_widget.dart     — 80×80 white card with colored icon circle
+      product_card_widget.dart      — grid card with image, rating, price, cart button
+      deals_section_widget.dart     — horizontal scroll + live countdown timer (Timer.periodic)
+      home_shimmer_widget.dart      — full-page shimmer skeleton
+      buyer_bottom_nav_widget.dart  — 4-tab custom nav (teal active dot + icon + label)
+```
+
+**Route:** `BuyerHomeRoute` — callers (splash, login, buyer_success) navigate to `BuyerHomeRoute()` not `HomeRoute()`.
+
+**DI:** All buyer_home classes manually registered in `di.config.dart` under `// ── Buyer Home` section.
+
+**Cart button states:** `idle → loading → added (2s) → idle`. Managed entirely by `AddToCartCubit`; no `isLoading` in the page state.
+
+**Background pattern:** All buyer pages use Pattern 1 (subtle gradient backdrop) from CLAUDE.md with primary→background gradient (stops 0.0→0.35) + two decorative circles. The home header uses its own full teal gradient (primary→primaryLight) for the app bar strip.
+
+## Catalog & Search Feature [BUYER CYCLE]
+
+`lib/features/catalog/` implements US-B02 (product catalog) and US-B03 (search) with 3-layer clean architecture.
+
+```
+catalog/
+  data/
+    data_source/  CatalogRemoteDataSource + impl (mock, 12 products, filter/sort/paginate)
+    repositories/ CatalogRepositoryImpl
+  domain/
+    entity/       FilterEntity, ProductsPageEntity, SearchResultEntity, CatalogParamsEntity
+    repositories/ CatalogRepository (abstract)
+    use_cases/    GetProductsUseCase, SearchProductsUseCase, GetSuggestionsUseCase
+  presentation/
+    manager/
+      catalog_bloc/           CatalogBloc (BaseBloc<ProductsPageEntity>) — load/loadMore/refresh/applyFilter/changeSort
+      search_bloc/            SearchBloc (BaseBloc<SearchResultEntity>) — 300ms debounce, suggest/search/clear
+      filter_cubit/           FilterCubit (GenericBloc<FilterEntity>) — price/rating/brands/inStock/verified
+      sort_cubit/             SortCubit (GenericBloc<SortOption>) — wraps SortOption enum
+      search_history_cubit/   SearchHistoryCubit (GenericBloc<List<String>>) — persists to SharedPreferences, max 10 items
+      router/                 catalogRoute, searchRoute (final AutoRoute, NOT const)
+    pages/
+      catalog_page/           CatalogPage + controller + widgets_imports barrel
+        widgets/              catalog_header_widget.dart (sort/filter toolbar)
+      search_page/            SearchPage + controller + imports barrel
+        widgets/              search_bar_widget, search_history_widget, search_suggestions_widget, search_results_widget
+    widgets/                  (feature-level, reused by both pages)
+      product_grid_widget.dart        — 2-col grid, load-more button
+      filter_bottom_sheet.dart        — price range slider, rating chips, brand toggles, stock/verified toggles
+      sort_bottom_sheet.dart          — radio-style option list
+      applied_filters_chips_widget.dart — horizontal scroll chips showing active filters
+      catalog_shimmer_widget.dart     — animated shimmer grid skeleton
+```
+
+**Reuses from buyer_home:** `ProductEntity` (domain entity), `ProductCardWidget`, `AddToCartCubit` (new instance per page).
+
+**Routes:** `CatalogRoute` (optional `categoryId`, `categoryTitle` params), `SearchRoute`. Both registered in `lib/core/routes/router_imports.gr.dart` as `_i33` / `_i34`. Added to `AppRouter.routes` as single entries (not spread lists).
+
+**DI:** All catalog classes manually registered in `di.config.dart` under `// ── Catalog` section.
+
+**SortOption enum:** `lib/core/enums/sort_option.dart` — `relevant, priceLow, priceHigh, newest, rating`. Has `.label` (Arabic) and `.apiValue` string getters.
+
+**Search flow:** idle → (typing 300ms debounce) → suggesting (chips) → (submit/tap suggestion) → results or empty. `SearchHistoryCubit` persists queries; max 10, newest first. Cleared per-item or all at once.
+
+**Filter bottom sheet:** `FilterBottomSheet.show(context, initialFilter, onApply)` — StatefulWidget, owns local `_filter` state, calls `onApply` only on confirm button. Never mutates CatalogBloc directly; caller's `onApply` drives `FilterCubit` + `CatalogBloc.applyFilter`.
+
+**Background pattern:** Both CatalogPage and SearchPage use Pattern 1 (subtle gradient backdrop) — primary→background stops 0.0→0.35 + two decorative circles.
+
+**Timer disposal:** `BannerCubit.close()` cancels both `_autoScrollTimer` and `_resumeTimer`. `DealsSectionWidget` is a `StatefulWidget` that cancels its `Timer.periodic` in `dispose()` — this is the only StatefulWidget allowed for timer ownership; banner state itself is in `BannerCubit`.

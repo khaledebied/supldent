@@ -15,7 +15,7 @@ class SplashPageController {
       case SplashStatus.navigateToRoleSelection:
         context.router.replaceAll([const RoleSelectionRoute()]);
       case SplashStatus.navigateToHome:
-        context.router.replaceAll([const HomeRoute()]);
+        context.router.replaceAll([const BuyerHomeRoute()]);
       case SplashStatus.navigateToSellerDashboard:
         context.router.replaceAll([const SellerDashboardRoute()]);
       case SplashStatus.navigateToSellerPending:
